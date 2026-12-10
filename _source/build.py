@@ -1,0 +1,549 @@
+# -*- coding: utf-8 -*-
+"""Збирає статичний сайт у dist/. Запуск: python3 src/build.py"""
+import html, os, re, shutil, json
+from datetime import date
+from data import *
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(HERE, "..")
+E = html.escape
+MONTHS = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"]
+
+def fdate(s):
+    y, m, d_ = map(int, s.split("-")); return f"{d_} {MONTHS[m-1]} {y}"
+
+def clean(s):
+    s = s.replace(" — ", " – ").replace("—", "–").replace("·", "")
+    return s
+
+# ---------- svg ----------
+MARK_LO = "M95.1,85.4h0s-38.2,38.1-38.2,38.1h-9.8L8.8,85.3h0s-8.8,6-8.8,6v23.7c.7,1.6,1.2,3,1.9,4.5l44.8,44.8c.9,0,9.6,0,10.5,0l44.8-44.8c.7-1.6,1.2-3,1.9-4.5v-23.7l-8.8-6Z"
+MARK_UP = "M57.2,0C57.1,0,46.9,0,46.7,0L0,68.8l8.8,6,40.8-17.2c0,0,4.7,0,4.8,0l40.8,17.2,8.8-6L57.2,0Z"
+WORD = ["M157.3,37h12.4l16.3,37.5v2.3h-10.8l-2.6-6.5h-18.1l-2.6,6.5h-10.5v-2.3l16-37.5ZM158.1,61.3h10.8l-5-12.2h-.9l-4.9,12.2Z",
+"M188.4,67.2c.4,0,1.1.1,1.6.1,1.4,0,2.6-.6,2.7-3.2l.6-17.9h27.2v30.6h-10.3v-21.1h-7.5l-.2,9.1c-.2,7.1-3.4,12.4-9.1,12.4s-3.2-.2-5-.4v-9.6Z",
+"M228.9,46.2h10.3v7.8h4c10.2,0,15.6,4.8,15.6,11.4s-5.4,11.4-15.6,11.4h-14.3v-30.6ZM243.6,62.7h-4.4v5.4h4.4c3.1,0,4.4-1.2,4.4-2.7s-1.3-2.7-4.4-2.7Z",
+"M293.3,76.8h-10.3v-9.2h-3.7l-6.1,9.2h-10.8v-1.3l7.3-9.7c-4-1.9-6.2-5-6.2-8.8,0-6.6,5.8-10.7,15.6-10.7h14.3v30.6ZM283,61v-6.1h-4.4c-3.1,0-4.4,1.5-4.4,3.1s1.3,3.1,4.4,3.1h4.4Z",
+"M321.9,65.4h-9.8v11.4h-10.3v-30.6h10.3v10.8h9.8v-10.8h10.3v30.6h-10.3v-11.4Z",
+"M372.4,64.6v2c-1.6,5.8-8.2,11-16.7,11s-16.9-6.2-16.9-16,7.2-16,16.9-16,15.1,5.1,16.7,11v2h-10.8c-1-2.1-3.1-3.3-5.9-3.3-3.9,0-6.5,2.4-6.5,6.4s2.6,6.4,6.5,6.4,4.9-1.2,5.9-3.3h10.8Z",
+"M145.9,102.3h22.3c8.2,0,14.3,4.3,14.3,11.1s-1.7,6-4.3,8v.6c3.1,2,5.1,5,5.1,8.6,0,7-6.2,11.4-14.4,11.4h-23v-39.8ZM156.3,111.3v6.1h11.9c2.3,0,3.9-1.2,3.9-3.1s-1.5-3-3.9-3h-11.9ZM156.3,126.5v6.5h12.6c2.3,0,3.9-1.2,3.9-3.3s-1.5-3.2-3.9-3.2h-12.6Z",
+"M222.9,130.6v2c-1.9,5.8-8.3,10.3-16.7,10.3s-16.9-6.2-16.9-16,7.2-16,16.9-16,15.3,5,16.7,13v4.4h-23.1c.5,3.4,2.9,5.4,6.4,5.4s4.7-.9,5.9-2.9h10.8ZM200.4,122.7h11.6c-1-2.1-2.9-3.4-5.8-3.4s-4.8,1.2-5.8,3.4Z",
+"M246.4,142.1h-10.3v-21.1h-9.3v-9.6h28.8v9.6h-9.2v21.1Z",
+"M293.1,130.6v2c-1.9,5.8-8.3,10.3-16.7,10.3s-16.9-6.2-16.9-16,7.2-16,16.9-16,15.3,5,16.7,13v4.4h-23.1c.5,3.4,2.9,5.4,6.4,5.4s4.7-.9,5.9-2.9h10.8ZM270.6,122.7h11.6c-1-2.1-2.9-3.4-5.8-3.4s-4.8,1.2-5.8,3.4Z",
+"M299.8,111.5h10.3v2.9c2.3-2.3,5.5-3.7,9.1-3.7,7.9,0,13.7,6.2,13.7,16s-5.8,16-13.7,16-6.8-1.3-9.1-3.6v12.4h-10.3v-40.1ZM309.7,126.8c0,4,2.5,6.4,6.4,6.4s6.4-2.4,6.4-6.4-2.5-6.4-6.4-6.4-6.4,2.4-6.4,6.4Z",
+"M371,142.1h-10.3v-2.9c-2.4,2.3-5.5,3.6-9.1,3.6-7.9,0-13.7-6.2-13.7-16s5.8-16,13.7-16,6.7,1.3,9.1,3.7v-2.9h10.3v30.6ZM361,126.8c0-4-2.5-6.4-6.4-6.4s-6.4,2.4-6.4,6.4,2.5,6.4,6.4,6.4,6.4-2.4,6.4-6.4Z",
+"M399.5,130.6h-9.8v11.4h-10.3v-30.6h10.3v10.8h9.8v-10.8h10.3v30.6h-10.3v-11.4Z",
+"M423.3,97.8c3.2,0,5.2,2,5.2,5.2s-2,5.2-5.2,5.2-5.3-2-5.3-5.2,2.1-5.2,5.3-5.2ZM418.2,111.5h10.3v30.6h-10.3v-30.6Z",
+"M436.8,111.5h14.3c8.9,0,15.5,3.2,15.5,8.8s-2,5-4.6,6.2v.6c2.5.9,5,2.9,5,5.9,0,5.3-5.8,9.2-15.6,9.2h-14.6v-30.6ZM451.7,119.8h-4.6v4.2h5.4c2.1,0,3.3-.9,3.3-2.1s-1.5-2.1-4.1-2.1ZM452.9,129.5h-5.8v4.2h4.7c2.9,0,4.4-.7,4.4-2.1s-1.3-2.1-3.4-2.1Z"]
+
+def ic(name):
+    P = {
+     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+     "chev": '<path d="m6 9 6 6 6-6"/>',
+     "back": '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+     "out": '<path d="M7 17 17 7M8 7h9v9"/>',
+     "copy": '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+     "x": '<path d="M18 6 6 18M6 6l12 12"/>',
+     "play": '<path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/>',
+     "heart": '<path stroke-width="2" d="M12 20c-.3 0-.5-.1-.7-.2C8.8 17.9 3.5 14 3.5 9.4c0-2.6 2-4.6 4.4-4.6 1.7 0 3.2.9 4.1 2.3.9-1.4 2.4-2.3 4.1-2.3 2.4 0 4.4 2 4.4 4.6 0 4.6-5.3 8.5-7.8 10.4-.2.1-.4.2-.7.2Z"/>',
+     "link": '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+     "cal": '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+     "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+     "file": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    }[name]
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P}</svg>'
+
+
+from data_en import *
+MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+def fdate_en(s):
+    y, m, d_ = map(int, s.split("-")); return f"{MONTHS_EN[m-1]} {d_}, {y}"
+
+def L(uk, en):
+    """inline text in both languages (already escaped)"""
+    return f'<span class="lu">{uk}</span><span class="le" lang="en">{en}</span>'
+def LE(uk, en): return L(E(clean(uk)), E(en))
+def LB(uk, en, tag="div", cls="", attrs=""):
+    c = (" " + cls) if cls else ""
+    return f'<{tag} class="lu{c}" {attrs}>{uk}</{tag}><{tag} class="le{c}" lang="en" {attrs}>{en}</{tag}>'
+def DT(s): return L(fdate(s), fdate_en(s))
+
+MARK_UP_CLS = f'<path class="mk-up" d="{MARK_UP}"/>'
+LOGO_UA = ('<svg viewBox="0 0 467 164.4" aria-hidden="true">'
+           f'<path class="wm" d="{MARK_LO}"/>{MARK_UP_CLS}' + "".join(f'<path class="wm" d="{p}"/>' for p in WORD) + "</svg>")
+LOGO_EN = f'<svg viewBox="0 0 104 165" aria-hidden="true"><path class="wm" d="{MARK_LO}"/>{MARK_UP_CLS}</svg><b>Veterans<br>Alliance</b>'
+LOGO = f'<span class="lu">{LOGO_UA}</span><span class="le logo-en">{LOGO_EN}</span>'
+MARK_SMALL = f'<svg viewBox="0 0 104 165" aria-hidden="true"><path fill="currentColor" d="{MARK_LO}"/><path fill="#3B4AF0" d="{MARK_UP}"/></svg>'
+FAV = "data:image/svg+xml," + f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -2 164 168'><path fill='#272A36' d='{MARK_LO}'/><path fill='#3B4AF0' d='{MARK_UP}'/></svg>".replace("#", "%23")
+
+# ---------- images ----------
+def img_src(key, R):
+    local = os.path.join(DIST, "img", key + ".webp")
+    return (R + "img/" + key + ".webp") if os.path.exists(local) else ORIG + IMG[key]
+_DIMS = {}
+def ratio(key):
+    if key not in _DIMS:
+        p = os.path.join(DIST, "img", key + ".webp")
+        try:
+            from PIL import Image
+            w, h = Image.open(p).size; _DIMS[key] = w / h
+        except Exception:
+            _DIMS[key] = 1.5
+    return _DIMS[key]
+def srcset(key, R, sizes):
+    base = os.path.join(DIST, "img", key)
+    if not os.path.exists(base + ".webp"): return ""
+    from PIL import Image
+    w = Image.open(base + ".webp").size[0]
+    parts = [f"{R}img/{key}-{t}.webp {t}w" for t in (480, 960) if os.path.exists(f"{base}-{t}.webp")]
+    if not parts: return ""
+    parts.append(f"{R}img/{key}.webp {w}w")
+    return f' srcset="{", ".join(parts)}" sizes="{sizes}"'
+
+def media(key, R, alt="", cls="", eager=False, extra="", mode=None, sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 640px"):
+    """mode: None (css box, cover), "natural" (box takes the photo's own ratio, no crop),
+    "fit" (css box, whole photo shown over a blurred copy), "auto" (fit for portrait-ish photos, else cover)"""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    r = ratio(key); style = ""; bg = ""
+    if mode == "natural":
+        style = f' style="aspect-ratio:{r:.4f}"'
+    if mode == "fit" or (mode == "auto" and r < 1.4):
+        cls += " fit"
+        small = f"{R}img/{key}-480.webp" if os.path.exists(os.path.join(DIST, "img", key + "-480.webp")) else img_src(key, R)
+        bg = f'<img class="bg" src="{small}" alt="" aria-hidden="true" loading="lazy" decoding="async">'
+    return (f'<div class="media {cls}"{style} {extra}>{bg}<img src="{img_src(key, R)}"{srcset(key, R, sizes)} data-orig="{ORIG + IMG[key]}" '
+            f'alt="{E(alt)}" {load} decoding="async"></div>')
+
+DIR_IC = {
+ "mizhnarodna-spivpracya": '<circle cx="12" cy="12" r="8.75"/><ellipse cx="12" cy="12" rx="3.75" ry="8.75"/><path d="M3.6 9h16.8M3.6 15h16.8"/>',
+ "stiykist-ta-vidnovlennya": '<path d="M2.5 19.25 9 8.75l3.75 6 2.5-3.5 6.25 8z"/><path d="m7.1 11.8 1.9 1.45 1.6-1.1"/><circle cx="17.5" cy="5.25" r="1.75"/>',
+ "rozvytok-lyudskoho-kapitalu": '<path d="M12 7.25C10 5.75 7 5.25 3.25 5.75v12.5c3.75-.5 6.75 0 8.75 1.5 2-1.5 5-2 8.75-1.5V5.75C17 5.25 14 5.75 12 7.25Z"/><path d="M12 7.25v12.5"/>',
+ "biz": '<rect x="3" y="7.25" width="18" height="12.5" rx="2.25"/><path d="M8.75 7.25V5.5a1.5 1.5 0 0 1 1.5-1.5h3.5a1.5 1.5 0 0 1 1.5 1.5v1.75M3 12.5h18M10.75 12.5v1.75h2.5V12.5"/>',
+ "humanitarna-dopomoha": '<path d="M12 12.25 8.9 9.2a2.2 2.2 0 0 1 3.1-3.1 2.2 2.2 0 0 1 3.1 3.1Z"/><path d="M2.75 15.25h2.75l3.25 2h3.5a1.4 1.4 0 0 1 0 2.8H8.5"/><path d="m12.4 20 5.35-2.45a1.45 1.45 0 0 1 1.55 2.4L14 22.25H6.75l-4-1.5"/>',
+}
+def dir_icon(slug): return f'<svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{DIR_IC[slug]}</svg>'
+SOC = {
+ "facebook": '<path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z"/>',
+ "instagram": '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor"/>',
+ "linkedin": '<path fill="currentColor" d="M4.5 9h3v11h-3zM6 3.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10 9h2.9v1.5c.4-.8 1.5-1.7 3.1-1.7 3.2 0 3.8 2.1 3.8 4.8V20h-3v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H10z"/>',
+}
+def socials(cls="soc"):
+    return f'<div class="{cls}">' + "".join(f'<a href="{CONTACTS[k]}" rel="noopener" aria-label="{k.capitalize()}"><svg viewBox="0 0 24 24" aria-hidden="true">{v}</svg></a>' for k, v in SOC.items()) + "</div>"
+
+def u_news(n, R): return f"{R}novyny/{n['slug']}.html"
+def u_dir(dd, R): return f"{R}napryamky/{dd['slug']}.html"
+def den(dd): return DIRECTIONS_EN[dd["slug"]]
+def nen(n): return NEWS_EN[n["slug"]]
+
+NAV = [("dialnist.html", "Діяльність", "Our work"), ("pro-nas.html", "Про нас", "About us"), ("novyny.html", "Новини", "News")]
+DONATE = L("Підтримати", "Donate")
+HOME = L("Головна", "Home")
+
+def langbtn(cls="lang"):
+    return f'<button class="{cls}" type="button" data-lang-toggle aria-label="Switch language / Змінити мову"><span class="lu">EN</span><span class="le">UA</span></button>'
+
+def header(R, cur, on_hero=False):
+    items = []
+    for href, uk, en in NAV:
+        ac = ' aria-current="page"' if cur == href else ""
+        if href == "dialnist.html":
+            arr = f'<svg class="dd-arr" viewBox="0 0 104 75" aria-hidden="true"><path fill="currentColor" d="{MARK_UP}"/></svg>'
+            sub = "".join(f'<a href="{u_dir(dd, R)}"><span>{LE(dd["title"], den(dd)["title"])}</span>{arr}</a>' for dd in DIRECTIONS)
+            items.append(f'<div class="dd"><button type="button" aria-haspopup="true">{L(uk, en)}{ic("chev")}</button>'
+                         f'<div class="dd-menu">{sub}<a class="all" href="{R}dialnist.html">{L("Усі напрями діяльності", "All areas of work")}</a></div></div>')
+        else:
+            items.append(f'<a href="{R}{href}"{ac}>{L(uk, en)}</a>')
+    mob = []
+    for href, uk, en in NAV:
+        mob.append(f'<a href="{R}{href}">{L(uk, en)}</a>')
+        if href == "dialnist.html":
+            mob += [f'<a class="sub" href="{u_dir(dd, R)}">{LE(dd["title"], den(dd)["title"])}</a>' for dd in DIRECTIONS]
+    return f'''<a class="sr" href="#main">{L("Перейти до змісту", "Skip to content")}</a>
+<header class="hdr{' on-hero' if on_hero else ''}"><div class="wrap">
+<a class="logo" href="{R}index.html" aria-label="Альянс Ветеранів / Veterans Alliance">{LOGO}</a>
+<nav class="nav" aria-label="Menu">{"".join(items)}</nav>
+<div class="hdr-cta">{langbtn()}
+<a class="btn btn-blue" href="{R}pidtrymaty.html">{DONATE}</a>
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i><span></span><span></span></i></button></div>
+</div></header>
+<div class="mm" role="dialog" aria-modal="true" aria-label="Menu">
+<div class="mm-top"><a class="logo" href="{R}index.html">{LOGO}</a><div style="display:flex;align-items:center;gap:8px">{langbtn("lang lang-m")}<button class="mm-close" type="button" aria-label="Close">{ic("x")}</button></div></div>
+<nav>{"".join(mob)}</nav>
+<div class="mm-foot"><a class="btn btn-white" href="{R}pidtrymaty.html">{DONATE}</a>
+<p>{CONTACTS["general"]}<br>{CONTACTS["phone"]}</p>{socials()}</div></div>'''
+
+def footer(R):
+    dirs = "".join(f'<li><a href="{u_dir(dd, R)}">{LE(dd["title"], den(dd)["title"])}</a></li>' for dd in DIRECTIONS)
+    big = f'<svg class="ftr-mark" viewBox="0 0 104 165" aria-hidden="true"><path d="{MARK_UP}"/><path d="{MARK_LO}"/></svg>'
+    return f'''<footer class="ftr"><canvas data-birds="foot" aria-hidden="true"></canvas>{big}<div class="wrap">
+<div class="ftr-top">
+<p class="ftr-slogan">{L("Обʼєднані<br><span>заради життя</span>", "United<br><span>for life</span>")}</p>
+<div class="ftr-act"><a class="btn btn-white" href="{R}pidtrymaty.html">{ic("heart")}{DONATE}</a>
+<a class="btn btn-ghost" href="mailto:{CONTACTS["general"]}">{L("Написати нам", "Write to us")}</a></div>
+</div>
+<div class="ftr-grid">
+<div class="ftr-brand"><a class="logo" href="{R}index.html">{LOGO}</a><p>{L("Громадська організація і благодійний фонд, які очолюють ветерани.", "An NGO and a charitable foundation led by veterans.")}</p></div>
+<div><h4>{L("Діяльність", "Our work")}</h4><ul>{dirs}</ul></div>
+<div><h4>{L("Організація", "Organization")}</h4><ul><li><a href="{R}pro-nas.html">{L("Про нас", "About us")}</a></li><li><a href="{R}novyny.html">{L("Новини", "News")}</a></li>
+<li><a href="{R}pidtrymaty.html">{L("Реквізити", "Bank details")}</a></li><li><a href="{R}zvitnist.html">{L("Звітність", "Reports")}</a></li><li><a href="{R}kontakty.html">{L("Контакти", "Contacts")}</a></li></ul></div>
+<div><h4>{L("Звʼязок", "Get in touch")}</h4><ul><li><a href="mailto:{CONTACTS["general"]}">{CONTACTS["general"]}</a></li>
+<li><a href="tel:{CONTACTS["tel"]}">{CONTACTS["phone"]}</a></li><li>{L(CONTACTS["address"], ADDRESS_EN)}</li>
+</ul>{socials()}</div>
+</div>
+<div class="ftr-bot"><span>© 2027 {L("ГО «Альянс Ветеранів»", "NGO Veterans Alliance")}</span>
+<span class="made">{L("Сайт розроблено за підтримки", "Website developed with the support of")} <a class="perseus" href="https://perseus.company/" rel="noopener">Perseus Agency{ic("out")}</a></span></div>
+</div></footer>'''
+
+def page(R, t_uk, t_en, desc, body, cur="", on_hero=False):
+    return f'''<!DOCTYPE html>
+<html lang="uk" class="no-js"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{{if(localStorage.getItem('va-lang')==='en'){{document.documentElement.dataset.lang='en';document.documentElement.lang='en'}}}}catch(e){{}}</script>
+<title>{E(t_uk)}</title><meta name="title-uk" content="{E(t_uk)}"><meta name="title-en" content="{E(t_en)}">
+<meta name="description" content="{E(desc)}">
+<meta property="og:title" content="{E(t_uk)}"><meta property="og:description" content="{E(desc)}">
+<meta name="theme-color" content="#272A36"><link rel="icon" href="{FAV}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{R}assets/style.css">
+</head><body>
+{header(R, cur, on_hero)}
+<main id="main">{body}</main>
+{footer(R)}
+<script src="{R}assets/site.js"></script>
+</body></html>'''
+
+def kicker(uk, en): return f'<span class="kicker">{L(E(uk), E(en))}</span>'
+
+def lead_of(n, en=False):
+    src = nen(n) if en else n
+    if src.get("lead"): return src["lead"]
+    return next(b for b in src["body"] if isinstance(b, str))
+
+def news_card(n, R, feat=False, d=0):
+    cats = " ".join(n["cats"])
+    return (f'<a class="card rv{" feat" if feat else ""}" data-d="{d}" data-cats="{cats}" href="{u_news(n, R)}">'
+            f'<div class="card-ph">{media(n["img"], R, n["title"], mode="auto")}<span class="tag">{LE(CATS[n["cats"][0]], CATS_EN[n["cats"][0]])}</span></div>'
+            f'<div class="card-b"><h3>{LE(n["title"], nen(n)["title"])}</h3><p>{LE(lead_of(n), lead_of(n, True))}</p>'
+            f'<div class="card-f"><time datetime="{n["date"]}">{ic("cal")}{DT(n["date"])}</time><span class="more">{L("Читати", "Read")}{ic("arrow")}</span></div></div></a>')
+
+def vet_card(p, pe, R, d=0):
+    return f'''<article class="vet rv" data-d="{d}"><div class="vet-ph">{media(p["img"], R, p["name"])}</div>
+<div class="vet-b"><div class="role">{LE(p["role"], pe[1])}</div><h3>{LE(p["name"], pe[0])}</h3>
+<ul>{"".join(f"<li>{LE(a, b)}</li>" for a, b in zip(p["about"], pe[2]))}</ul></div></article>'''
+
+def cta(R):
+    return f'''<section class="band-tight"><div class="wrap"><div class="cta rv"><canvas data-birds="cta" aria-hidden="true"></canvas>
+<h2 class="t-h2">{L("Підтримайте ветеранів, які повертаються до життя", "Support veterans on their way back to life")}</h2>
+<p>{L("Ваша підтримка допомагає розвивати програми реабілітації, адаптивного спорту та допомоги дітям, які постраждали від війни. Реквізити для гривневих і валютних переказів, а також онлайн-оплата карткою.",
+     "Your support helps us grow rehabilitation, adaptive sports and programmes for children affected by the war. Bank details for UAH and foreign currency transfers, plus online card payment.")}</p>
+<div class="hero-act"><a class="btn btn-white" href="{R}pidtrymaty.html">{ic("heart")}{DONATE}</a>
+<a class="btn btn-ghost" href="{R}kontakty.html#partnership">{L("Стати партнером", "Become a partner")}</a></div></div></div></section>'''
+
+def crumbs(R, *parts):
+    out = [f'<a href="{R}index.html">{HOME}</a>']
+    for p in parts:
+        out.append("<span>/</span>" + p)
+    return f'<nav class="crumbs">{"".join(out)}</nav>'
+
+def paras(lst): return "".join(f"<p>{E(clean(p))}</p>" for p in lst)
+
+# ================= PAGES =================
+def p_home():
+    R = ""
+    leaders = list(zip(PEOPLE["Наші ветерани"][:2], PEOPLE_EN["Наші ветерани"][1][:2]))
+    lh = "".join(vet_card(p, pe, R, i*100) for i, (p, pe) in enumerate(leaders))
+    def fsrc(f):
+        kind, slug = f["src"].split("/")
+        return f'{R}{"novyny" if kind == "news" else "napryamky"}/{slug}.html'
+    facts = "".join(f'''<div class="fact"><b><span data-n="{f["n"]}">{f["n"]}</span>{L(f["suf"], FACTS_SUF_EN[i])}</b><p>{LE(f["t"], FACTS_EN[i])}</p>
+<a href="{fsrc(f)}">{L("Джерело", "Source")}</a></div>''' for i, f in enumerate(FACTS))
+    dirs = "".join(f'''<a class="dir rv" data-i="{i}" data-d="{i*60}" href="{u_dir(dd, R)}">{media(dd["cover"], R, dd["title"], mode="natural")}
+<div class="dir-txt"><h3><span>{LE(dd["title"], den(dd)["title"])}</span>{ic("arrow")}</h3><p>{LE(dd["short"], den(dd)["short"])}</p></div></a>''' for i, dd in enumerate(DIRECTIONS))
+    stage = "".join(media(dd["cover"], R, "") for dd in DIRECTIONS)
+    gal = "".join(f'''<a class="g-item" href="{u_news(n, R)}" draggable="false" style="--r:{ratio(n["slide"]):.4f}">{media(n["slide"], R, n["title"])}
+<div class="g-cap"><time>{DT(n["date"])}</time><b>{LE(n["title"], nen(n)["title"])}</b></div><span class="g-go">{ic("arrow")}</span></a>''' for n in NEWS if n.get("slide"))
+    f0 = NEWS[0]
+    rows = "".join(f'''<a class="nrow rv" data-d="{i*80}" href="{u_news(n, R)}"><div class="nrow-ph">{media(n["img"], R, n["title"], mode="auto")}</div>
+<div class="nrow-b"><span class="ncat">{LE(CATS[n["cats"][0]], CATS_EN[n["cats"][0]])}</span><h3>{LE(n["title"], nen(n)["title"])}</h3><time datetime="{n["date"]}">{ic("cal")}{DT(n["date"])}</time></div></a>''' for i, n in enumerate(NEWS[1:4]))
+    cards = f'''<div class="nhome"><a class="nf rv" href="{u_news(f0, R)}">{media(f0["img"], R, f0["title"])}
+<div class="nf-b"><span class="tag">{LE(CATS[f0["cats"][0]], CATS_EN[f0["cats"][0]])}</span><h3>{LE(f0["title"], nen(f0)["title"])}</h3><p>{LE(lead_of(f0), lead_of(f0, True))}</p>
+<div class="nf-f"><time datetime="{f0["date"]}">{ic("cal")}{DT(f0["date"])}</time><span class="more">{L("Читати", "Read")}{ic("arrow")}</span></div></div></a>
+<div class="nlist">{rows}</div></div>'''
+    partners = "".join(f'''<a class="partner" href="{url}" rel="noopener"><div class="logo-img"><img src="{img_src(k, R)}" data-orig="{ORIG+IMG[k]}" alt="" loading="lazy"></div><span>{LE(name, PARTNERS_EN[i])}</span></a>''' for i, (name, url, k) in enumerate(PARTNERS))
+    body = f'''
+<section class="hero" aria-label="{SLOGAN}">
+<div class="hero-glow" aria-hidden="true"><i></i><i></i></div>
+<canvas class="clouds" data-clouds aria-hidden="true"></canvas>
+<canvas class="back" data-birds="back" aria-hidden="true"></canvas>
+<div class="mark-big" aria-hidden="true"><svg viewBox="-2 -2 108 169"><g class="gu"><path class="up" pathLength="1" d="{MARK_UP}"/><path class="shine" pathLength="1" d="{MARK_UP}"/></g><g class="gl"><path class="lo" pathLength="1" d="{MARK_LO}"/><path class="shine s2" pathLength="1" d="{MARK_LO}"/></g></svg></div>
+<div class="wrap hero-in">
+<div class="hero-txt">
+<span class="kicker fade-up">{L("Громадська організація ветеранів", "A veteran-led organization")}</span>
+<h1 class="t-display"><span class="lu"><span><i>Обʼєднані</i></span><span><i>заради життя</i></span></span><span class="le" lang="en"><span><i>United</i></span><span><i>for life</i></span></span></h1>
+<p class="t-lead fade-up">{L("Ветерани, які пройшли війну, допомагають пораненим побратимам і цивільним повернутися до повноцінного життя. Реабілітація, адаптивний спорт, міжнародне право і допомога дітям.",
+  "Veterans who have been through the war help wounded comrades and civilians return to a full life. Rehabilitation, adaptive sports, international law and help for children.")}</p>
+<div class="hero-act fade-up"><a class="btn btn-white" href="pidtrymaty.html">{ic("heart")}{DONATE}</a><a class="btn btn-ghost" href="dialnist.html">{L("Наша діяльність", "Our work")}</a></div>
+</div></div>
+</section>
+
+<section class="band" id="intro"><div class="wrap">
+<div class="intro2">
+<div class="rv">{kicker("Обʼєднання «Альянс Ветеранів»", "Veterans Alliance")}<p class="statement">{LE(ABOUT_LEAD, ABOUT_LEAD_EN)}</p></div>
+<div class="intro-side rv" data-d="120"><p class="t-lead">{LE(MISSION, MISSION_EN)}</p>
+<a class="link" href="pro-nas.html">{L("Про організацію і команду", "About the organization and team")}{ic("arrow")}</a></div>
+</div>
+<div class="vets two">{lh}</div>
+</div></section>
+
+<section class="gallery-band"><div class="wrap">
+<div class="sec-head rv"><div>{kicker("Моменти", "Moments")}<h2 class="t-h2" style="margin-top:16px">{L("Як це виглядає насправді", "What it looks like on the ground")}</h2></div>
+<div class="g-ctrl"><button class="g-btn" data-g="-1" aria-label="Previous">{ic("back")}</button><button class="g-btn" data-g="1" aria-label="Next">{ic("arrow")}</button></div></div></div>
+<div class="gallery" tabindex="0" aria-label="Gallery">{gal}</div></section>
+
+<section class="band-tight white"><div class="wrap">
+<div class="sec-head rv"><h2 class="t-h2">{L("Що вже зроблено", "What has been done")}</h2></div>
+<div class="facts rv">{facts}</div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head rv"><div>{kicker("Діяльність", "Our work")}<h2 class="t-h2" style="margin-top:16px">{L("Чотири напрями роботи", "Four areas of work")}</h2></div>
+<p class="t-lead" style="font-size:17px">{LE(DIRECTIONS_INTRO[0], DIRECTIONS_INTRO_EN[0])}</p></div>
+<div class="dirs-wrap"><div class="dirs">{dirs}</div><div class="dir-stage" aria-hidden="true">{stage}</div></div>
+</div></section>
+
+<section class="band inkband"><div class="wrap video">
+<div class="rv">{kicker("Відео", "Video")}<h2 class="t-h2" style="margin-top:16px">{L("Ветерани для людей", "Veterans for people")}</h2>
+<p class="t-lead" style="margin-top:20px">{L("Головний принцип нашої організації. Подивіться відео про те, як працює «Альянс Ветеранів».", "The main principle of our organization. Watch a video about how Veterans Alliance works.")}</p></div>
+<a class="vthumb rv" data-d="80" data-yt="4ZjQpsnVt4k" href="{CONTACTS["youtube"]}" rel="noopener">{media("video", R, "Video", mode="natural")}
+<span class="play"><i>{ic("play")}</i>{L("Дивитися відео", "Watch the video")}</span></a>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head rv"><h2 class="t-h2">{L("Новини", "News")}</h2><a class="link" href="novyny.html">{L("Усі новини", "All news")}{ic("arrow")}</a></div>
+{cards}</div></section>
+
+<section class="band-tight"><div class="wrap">
+<div class="sec-head rv"><h2 class="t-h2">{L("Партнери", "Partners")}</h2><p class="t-small">{L("Організації, громади і компанії, з якими ми реалізуємо програми.", "Organizations, communities and companies we run our programmes with.")}</p></div>
+<div class="partners rv">{partners}</div></div></section>
+{cta(R)}'''
+    return page(R, "Альянс Ветеранів, обʼєднані заради життя", "Veterans Alliance, united for life", ABOUT_LEAD, body, "", on_hero=True)
+
+def p_directions():
+    R = ""
+    secs = "".join(f'''<article class="block rv">{media(dd["cover"], R, dd["title"], mode="natural")}
+<div><h2 class="t-h2">{LE(dd["title"], den(dd)["title"])}</h2>{LB(paras(dd["intro"]), paras(den(dd)["intro"]), cls="txt")}
+<p style="margin-top:28px"><a class="btn btn-line" href="{u_dir(dd, R)}">{L("Детальніше", "Learn more")}{ic("arrow")}</a></p></div></article>''' for dd in DIRECTIONS)
+    body = f'''<section class="phero"><div class="wrap split wide">
+<div>{crumbs(R, L("Діяльність", "Our work"))}
+<h1 class="t-h1">{L("Напрями діяльності", "Areas of work")}</h1>
+<p class="t-lead">{LE(DIRECTIONS_INTRO[0], DIRECTIONS_INTRO_EN[0])}</p><p class="t-lead" style="margin-top:16px">{LE(DIRECTIONS_INTRO[1], DIRECTIONS_INTRO_EN[1])}</p></div>
+</div><div class="wrap">{media("d-hero", R, "Альянс Ветеранів", eager=True, mode="natural", cls="banner", sizes="(max-width: 1340px) 100vw, 1280px")}</div></section>
+<section class="band"><div class="wrap blocks">{secs}</div></section>{cta(R)}'''
+    return page(R, "Діяльність, Альянс Ветеранів", "Our work, Veterans Alliance", DIRECTIONS_INTRO[0], body, "dialnist.html")
+
+def p_direction(dd):
+    R = "../"; de = den(dd)
+    blocks = "".join(f'''<article class="block rv">{media(b["img"], R, b["title"], mode="natural")}<div><h2 class="t-h2">{LE(b["title"], be["title"])}</h2>
+{LB(paras(b["p"]), paras(be["p"]), cls="txt")}
+<p style="margin-top:28px"><a class="btn btn-blue" href="{R}pidtrymaty.html">{ic("heart")}{DONATE}</a></p></div></article>''' for b, be in zip(dd["blocks"], de["blocks"]))
+    rel = [n for n in NEWS if dd["cat"] in n["cats"]][:3]
+    reln = (f'''<section class="band white"><div class="wrap"><div class="sec-head rv"><h2 class="t-h2">{L("Новини напряму", "News from this area")}</h2>
+<a class="link" href="{R}novyny.html#{dd["cat"]}">{L("Усі новини напряму", "All news from this area")}{ic("arrow")}</a></div><div class="cards">{"".join(news_card(n, R, d=i*80) for i, n in enumerate(rel))}</div></div></section>''') if rel else ""
+    others = "".join(f'<a href="{u_dir(o, R)}">{media(o["cover"], R)}<span>{LE(o["title"], den(o)["title"])}</span>{ic("arrow")}</a>' for o in DIRECTIONS if o is not dd)
+    intro = LB("".join(f'<p class="t-lead">{E(clean(p))}</p>' for p in dd["intro"]), "".join(f'<p class="t-lead">{E(p)}</p>' for p in de["intro"]))
+    body = f'''<section class="phero"><div class="wrap split wide">
+<div>{crumbs(R, f'<a href="{R}dialnist.html">{L("Діяльність", "Our work")}</a>')}
+<h1 class="t-h1">{LE(dd["title"], de["title"])}</h1>{intro}
+<div class="hero-act"><a class="btn btn-blue" href="{R}pidtrymaty.html">{ic("heart")}{L("Підтримати напрям", "Support this work")}</a></div></div>
+</div><div class="wrap">{media(dd["hero"], R, dd["title"], eager=True, mode="natural", cls="banner", sizes="(max-width: 1340px) 100vw, 1280px")}</div></section>
+{f'<section class="band"><div class="wrap blocks">{blocks}</div></section>' if blocks else ''}
+{reln}
+<section class="band-tight"><div class="wrap"><h2 class="t-h3" style="margin-bottom:20px">{L("Інші напрями", "Other areas")}</h2><div class="dir-nav">{others}</div></div></section>
+{cta(R)}'''
+    return page(R, f'{dd["title"]}, Альянс Ветеранів', f'{de["title"]}, Veterans Alliance', dd["intro"][0], body, "dialnist.html")
+
+def p_about():
+    R = ""
+    groups = ""
+    for gi, (g, ppl) in enumerate(PEOPLE.items()):
+        g_en, ppl_en = PEOPLE_EN[g]
+        if gi == 0:
+            cards = "".join(vet_card(p, pe, R, i*100) for i, (p, pe) in enumerate(zip(ppl, ppl_en)))
+            groups += f'<div class="group"><div class="g-rule rv"><h2>{LE(g, g_en)}</h2><span class="line" aria-hidden="true"></span></div><div class="vets three">{cards}</div></div>'
+            continue
+        cards = ""
+        for i, (p, pe) in enumerate(zip(ppl, ppl_en)):
+            cards += f'''<div class="person rv" data-d="{(i%3)*70}"><div class="pp">{media(p["img"], R, p["name"])}</div><div class="pb"><h3>{LE(p["name"], pe[0])}</h3><div class="role">{LE(p["role"], pe[1])}</div></div></div>'''
+        groups += f'<div class="group gsplit"><div class="g-rule rv"><h2>{LE(g, g_en)}</h2><span class="line" aria-hidden="true"></span></div><div class="people">{cards}</div></div>'
+    big = f'<svg class="mm-mark" viewBox="0 0 104 165" aria-hidden="true"><path d="{MARK_UP}"/><path d="{MARK_LO}"/></svg>'
+    body = f'''<section class="phero about-hero"><div class="wrap">
+{crumbs(R, L("Про нас", "About us"))}
+<div class="ah-grid"><h1 class="t-display">{L("Обʼєднані<br>заради життя", "United<br>for life")}</h1>
+<p class="t-lead">{LE(ABOUT_LEAD, ABOUT_LEAD_EN)}</p></div>
+{media("slide-hub", R, "Альянс Ветеранів", eager=True, mode="natural", cls="banner", sizes="(max-width: 1340px) 100vw, 1280px")}</div></section>
+<section class="band-tight"><div class="wrap mi">
+<div class="mi-card blue rv">{big}<span class="mi-k">{L("Місія", "Mission")}</span><p>{LE(MISSION, MISSION_EN)}</p></div>
+<div class="mi-card rv" data-d="100"><span class="mi-k">{L("Наш вплив", "Our impact")}</span><p>{LE(IMPACT, IMPACT_EN)}</p>
+<a class="link" href="dialnist.html">{L("Напрями діяльності", "Areas of work")}{ic("arrow")}</a></div></div></section>
+<section class="band"><div class="wrap">{groups}</div></section>{cta(R)}'''
+    return page(R, "Про нас, Альянс Ветеранів", "About us, Veterans Alliance", MISSION, body, "pro-nas.html")
+
+def p_news():
+    R = ""
+    used = {c for n in NEWS for c in n["cats"]}
+    cnt = {c: sum(c in n["cats"] for n in NEWS) for c in used}
+    chips = f'<button class="chip" data-f="all" aria-pressed="true">{L("Усі", "All")}<small>{len(NEWS)}</small></button>' + "".join(
+        f'<button class="chip" data-f="{c}" aria-pressed="false">{LE(CATS[c], CATS_EN[c])}<small>{cnt[c]}</small></button>' for c in CATS if c in used)
+    cards = "".join(news_card(n, R, feat=(i == 0), d=min(i, 3)*60) for i, n in enumerate(NEWS))
+    body = f'''<section class="phero" style="padding-bottom:32px"><div class="wrap">
+{crumbs(R, L("Новини", "News"))}<h1 class="t-h1">{L("Новини", "News")}</h1>
+<p class="t-lead">{L("Програми, партнерства і люди «Альянсу Ветеранів». Від нових до старих.", "Programmes, partnerships and people of Veterans Alliance. Newest first.")}</p></div></section>
+<section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap"><div class="chips" role="group" aria-label="Filter">{chips}</div>
+<div class="cards">{cards}</div></div></section>{cta(R)}'''
+    return page(R, "Новини, Альянс Ветеранів", "News, Veterans Alliance", "Новини громадської організації «Альянс Ветеранів»", body, "novyny.html")
+
+def prose(body, en=False):
+    out = []
+    for b in body:
+        if isinstance(b, str): out.append(f"<p>{E(b if en else clean(b))}</p>")
+        elif "list" in b: out.append(f'<h3>{E(b["list"])}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in b["items"])}</ul>')
+        elif "quote" in b: out.append(f'<blockquote><p>{"“" if en else "«"}{E(b["quote"])}{"”" if en else "»"}</p><cite>{E(b["who"])}</cite></blockquote>')
+    return "".join(out)
+
+def words(body):
+    return sum(len((b if isinstance(b, str) else " ".join(b.get("items", [])) + b.get("quote", "")).split()) for b in body)
+
+def p_article(i, n):
+    R = "../"; ne = nen(n)
+    rel = [x for x in NEWS if x is not n and set(x["cats"]) & set(n["cats"])][:3]
+    if len(rel) < 3: rel += [x for x in NEWS if x is not n and x not in rel][:3 - len(rel)]
+    prev_ = NEWS[i+1] if i + 1 < len(NEWS) else None
+    next_ = NEWS[i-1] if i > 0 else None
+    pn = (f'<a href="{u_news(prev_, R)}">{media(prev_["img"], R, mode="auto")}<div><small>{ic("back")}{L("Попередня", "Previous")}</small><b>{LE(prev_["title"], nen(prev_)["title"])}</b></div></a>' if prev_ else "<span></span>") + \
+         (f'<a class="nx" href="{u_news(next_, R)}"><div><small>{L("Наступна", "Next")}{ic("arrow")}</small><b>{LE(next_["title"], nen(next_)["title"])}</b></div>{media(next_["img"], R, mode="auto")}</a>' if next_ else "")
+    pills = "".join(f'<a class="cat-pill" href="{R}novyny.html#{c}">{LE(CATS[c], CATS_EN[c])}</a>' for c in n["cats"])
+    mins_uk = max(1, round(words(n["body"]) / 180)); mins_en = max(1, round(words(ne["body"]) / 200))
+    portrait = ratio(n["img"]) < 1.2
+    head = f'''{crumbs(R, f'<a href="{R}novyny.html">{L("Новини", "News")}</a>')}
+<div class="pills">{pills}</div>
+<h1 class="t-h1">{LE(n["title"], ne["title"])}</h1>'''
+    meta = f'''<div class="art-meta">
+<span class="mi">{ic("cal")}<time datetime="{n["date"]}">{DT(n["date"])}</time></span>
+<span class="mi">{ic("clock")}{L(f"{mins_uk} хв читання", f"{mins_en} min read")}</span>
+<button class="copy" data-copy="__url__">{ic("link")}{L("Копіювати посилання", "Copy link")}</button></div>'''
+    if portrait:
+        hero = f'''<div class="art-split"><div class="art-hd">{head}{meta}</div>
+{media(n["img"], R, n["title"], cls="art-portrait", eager=True, mode="natural")}</div>'''
+    else:
+        hero = f'''<div class="art-head">{head}</div>{media(n["img"], R, n["title"], cls="art-cover", eager=True, mode="natural", sizes="(max-width: 1340px) 100vw, 1280px")}{meta}'''
+    relc = "".join(news_card(x, R, d=k*80) for k, x in enumerate(rel))
+    body = f'''<div class="read-bar" aria-hidden="true"><i></i></div>
+<section class="phero art-hero" style="padding-bottom:0"><div class="wrap">{hero}
+<div class="art">{LB(prose(n["body"]), prose(ne["body"], True), cls="prose")}
+<aside class="art-side">
+<div class="side-card"><h4>{L("Підтримати роботу Альянсу", "Support Veterans Alliance")}</h4><p>{L("Реабілітація, адаптивний спорт і допомога дітям тримаються на вашій підтримці.", "Rehabilitation, adaptive sports and help for children rely on your support.")}</p>
+<a class="btn btn-white" href="{R}pidtrymaty.html">{ic("heart")}{DONATE}</a></div>
+<a class="link" href="{R}novyny.html">{ic("back")}{L("Усі новини", "All news")}</a>
+</aside></div>
+<nav class="pn" aria-label="News">{pn}</nav></div></section>
+<section class="band"><div class="wrap"><div class="sec-head rv"><h2 class="t-h2">{L("Читайте також", "Read also")}</h2><a class="link" href="{R}novyny.html">{L("Усі новини", "All news")}{ic("arrow")}</a></div>
+<div class="cards">{relc}</div></div></section>'''
+    return page(R, clean(n["title"]), ne["title"], clean(lead_of(n))[:180], body, "novyny.html")
+
+def p_support():
+    R = ""
+    orgtabs = "".join(f'<button role="tab" id="t-{o["id"]}" aria-controls="o-{o["id"]}" aria-selected="{"true" if i == 0 else "false"}">{LE(o["short"], ORGS_EN[o["id"]][1])}</button>' for i, o in enumerate(ORGS))
+    LBL = {"iban": ("Номер рахунку, IBAN", "Account number, IBAN"), "cur": ("Валюта платежу", "Payment currency"),
+           "ben": ("Отримувач", "Beneficiary"), "edr": ("Код ЄДРПОУ", "EDRPOU code"), "addr": ("Юридична адреса", "Legal address"),
+           "bank": ("Банк отримувача", "Beneficiary bank"), "swift": ("SWIFT BIC", "SWIFT BIC"),
+           "corr": ("Банк-кореспондент", "Correspondent bank"), "cswift": ("SWIFT банку-кореспондента", "Correspondent bank SWIFT")}
+    def row(lbl, val, lang, mono=False, copy=True):
+        cp = f'<button class="copy" data-copy="{E(val)}">{ic("copy")}{"Копіювати" if lang == "uk" else "Copy"}</button>' if copy else ""
+        return f'<div class="row"><dt>{LBL[lbl][0 if lang == "uk" else 1]}</dt><dd class="{"mono" if mono else ""}"><span>{E(val)}</span>{cp}</dd></div>'
+    panels = ""
+    for i, o in enumerate(ORGS):
+        name_en = ORGS_EN[o["id"]][0]
+        curtabs = "".join(f'<button role="tab" aria-controls="c-{o["id"]}-{c}" aria-selected="{"true" if c == "UAH" else "false"}">{c}</button>' for c in ["UAH", "EUR", "USD", "GBP"])
+        curs = ""
+        for c in ["UAH", "EUR", "USD", "GBP"]:
+            def rows(lang):
+                nm = o["name"] if lang == "uk" else name_en
+                r = row("iban", o["iban"], lang, True) + row("cur", c, lang, copy=False) + row("ben", nm, lang)
+                if c == "UAH": r += row("edr", o["edrpou"], lang, True)
+                r += row("addr", CONTACTS["address"] if lang == "uk" else ADDRESS_EN, lang)
+                if c != "UAH":
+                    r += row("bank", f'{BANK["name"]}, {BANK["addr"]}' if lang == "uk" else BANK_EN, lang) + row("swift", BANK["swift"], lang, True)
+                    r += row("corr", CORR[c][0] if lang == "uk" else CORR_EN[c], lang) + row("cswift", CORR[c][1], lang, True)
+                return r
+            curs += f'<div class="cur{" on" if c == "UAH" else ""}" id="c-{o["id"]}-{c}" role="tabpanel">{LB(rows("uk"), rows("en"), tag="dl", cls="rows")}</div>'
+        panels += f'''<div class="org{" on" if i == 0 else ""}" id="o-{o["id"]}" role="tabpanel" aria-labelledby="t-{o["id"]}">
+<div class="req"><h2 class="t-h3" style="margin-bottom:16px">{L("Реквізити " + E(o["name"]), "Bank details, " + E(name_en))}</h2><div class="seg" role="tablist" aria-label="Currency">{curtabs}</div>{curs}</div>
+<div class="paybox"><h3 class="t-h3">{L("Онлайн-переказ карткою", "Online card payment")}</h3><p>{L("Оплата в гривнях через захищену платіжну сторінку PayHub для " + E(o["name"]) + ".", "Payment in UAH via the secure PayHub page of " + E(name_en) + ".")}</p>
+<a class="btn btn-white" href="{o["pay"]}" rel="noopener">{L("Перейти до оплати", "Go to payment")}{ic("out")}</a></div></div>'''
+    body = f'''<section class="phero"><div class="wrap">
+{crumbs(R, L("Підтримати", "Donate"))}
+<h1 class="t-h1" style="max-width:16ch">{L("Ми будемо вдячні за будь-яку підтримку", "We would appreciate any support you can give")}</h1>
+<p class="t-lead">{L("Оберіть організацію, валюту і скопіюйте потрібні поля. Для переказу в гривнях карткою є онлайн-оплата.", "Choose the organization and currency, then copy the fields you need. Card payments in UAH can be made online.")}</p></div></section>
+<section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap">
+<div class="seg orgs" role="tablist" aria-label="Organization">{orgtabs}</div>{panels}
+<p class="t-small" style="margin-top:24px">{L("Хочете підтримати конкретну програму або стати партнером? Напишіть на", "Want to support a specific programme or become a partner? Write to")} <a class="link" href="mailto:{CONTACTS["partnership"]}">{CONTACTS["partnership"]}</a></p>
+</div></section>'''
+    return page(R, "Підтримати, Альянс Ветеранів", "Donate, Veterans Alliance", "Реквізити для підтримки ГО «Альянс Ветеранів» та БО «МБФ «Альянс Ветеранів»", body, "pidtrymaty.html")
+
+def p_contacts():
+    R = ""
+    def card(uk, en, val, href, big=False):
+        return f'''<div class="ccard rv{" big" if big else ""}"><small>{L(uk, en)}</small><a href="{href}"><b>{E(val)}</b></a>
+<button class="copy" data-copy="{E(val)}">{ic("copy")}{L("Копіювати", "Copy")}</button></div>'''
+    body = f'''<section class="phero"><div class="wrap">
+{crumbs(R, L("Контакти", "Contacts"))}
+<h1 class="t-h1" style="max-width:14ch">{L("Ми будемо раді обговорити співпрацю", "We would be glad to discuss cooperation")}</h1>
+<p class="t-lead">{L("Пишіть на адресу, яка підходить під ваш запит, і ми відповімо.", "Write to the address that fits your request and we will get back to you.")}</p></div></section>
+<section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap cgrid">
+{card("Загальні запити", "General enquiries", CONTACTS["general"], "mailto:" + CONTACTS["general"], True)}
+{card("Співпраця і партнерства", "Cooperation and partnerships", CONTACTS["partnership"], "mailto:" + CONTACTS["partnership"]).replace('class="ccard rv"', 'class="ccard rv" id="partnership"', 1)}
+{card("Запити від медіа", "Media enquiries", CONTACTS["media"], "mailto:" + CONTACTS["media"])}
+{card("Телефон", "Phone", CONTACTS["phone"], "tel:" + CONTACTS["tel"])}
+<div class="ccard rv"><small>{L("Юридична адреса", "Legal address")}</small><b>{L(CONTACTS["address"], ADDRESS_EN)}</b></div>
+<div class="ccard rv soc-card"><small>{L("Соцмережі", "Social media")}</small>{socials("soc dark")}</div>
+</div></section>
+<section class="band white" id="join"><div class="wrap">
+<div class="sec-head rv"><div><h2 class="t-h2">{L("Як стати партнером", "How to partner with us")}</h2></div>
+<p class="t-lead" style="font-size:17px">{L("Організація запрошує до співпраці бізнес, донорів, ветеранів, тренерів і спортсменів. Ось де ваша участь працює найкраще.", "The organization welcomes cooperation with businesses, donors, veterans, coaches and athletes. Here is where your involvement works best.")}</p></div>
+<div class="ways">
+<div class="way rv"><span class="dd-ic">{dir_icon("biz")}</span><h3>{L("Бізнес", "Business")}</h3><p>{L("Працевлаштування ветеранів і політики підтримки ветеранів у компанії. Ми допомагаємо їх розробити та впровадити.", "Hiring veterans and veteran support policies in your company. We help design and implement them.")}</p><a class="link" href="{R}napryamky/stiykist-ta-vidnovlennya.html">{L("Напрям «Стійкість та відновлення»", "Resilience and recovery")}{ic("arrow")}</a></div>
+<div class="way rv" data-d="80"><span class="dd-ic">{dir_icon("humanitarna-dopomoha")}</span><h3>{L("Донори і фонди", "Donors and foundations")}</h3><p>{L("Підтримка програм реабілітації, адаптивного спорту, повернення депортованих дітей та Recovery Camp.", "Support for rehabilitation, adaptive sports, the return of deported children and the Recovery Camp.")}</p><a class="link" href="{R}pidtrymaty.html">{L("Реквізити", "Bank details")}{ic("arrow")}</a></div>
+<div class="way rv" data-d="160"><span class="dd-ic">{dir_icon("stiykist-ta-vidnovlennya")}</span><h3>{L("Тренери, спортсмени, ветерани", "Coaches, athletes, veterans")}</h3><p>{L("Розвиток адаптивного гірськолижного спорту і хабу в Бориславі, наставництво за принципом «рівний–рівному».", "Developing adaptive skiing and the hub in Boryslav, peer-to-peer mentorship.")}</p><a class="link" href="{R}novyny.html#resilience">{L("Новини програм", "Programme news")}{ic("arrow")}</a></div>
+</div>
+<p style="margin-top:32px"><a class="btn btn-blue" href="mailto:{CONTACTS["partnership"]}">{L("Написати про партнерство", "Write about a partnership")}{ic("arrow")}</a></p>
+</div></section>'''
+    return page(R, "Контакти, Альянс Ветеранів", "Contacts, Veterans Alliance", "Контакти ГО «Альянс Ветеранів»", body, "kontakty.html")
+
+def p_reports():
+    R = ""
+    body = f'''<section class="phero"><div class="wrap">
+{crumbs(R, L("Звітність", "Reports"))}
+<h1 class="t-h1">{L("Звітність", "Reports")}</h1>
+<p class="t-lead">{L("Річні та фінансові звіти ГО «Альянс Ветеранів» і БО «МБФ «Альянс Ветеранів».", "Annual and financial reports of NGO Veterans Alliance and the charitable foundation Veterans Alliance.")}</p></div></section>
+<section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap">
+<div class="empty rv"><h2 class="t-h3">{L("Звіти зʼявляться тут", "Reports will appear here")}</h2>
+<p>{L("Розділ готовий до публікації документів: кожен звіт буде карткою з роком, коротким підсумком і файлом для завантаження.", "This section is ready for documents: each report will be a card with the year, a short summary and a file to download.")}</p>
+<a class="btn btn-line" href="pidtrymaty.html">{L("Реквізити організацій", "Bank details")}{ic("arrow")}</a></div></div></section>'''
+    return page(R, "Звітність, Альянс Ветеранів", "Reports, Veterans Alliance", "Звітність ГО «Альянс Ветеранів»", body, "zvitnist.html")
+
+def build():
+    for sub in ("assets", "napryamky", "novyny"):
+        os.makedirs(os.path.join(DIST, sub), exist_ok=True)
+    st = os.path.join(HERE, "static")
+    with open(os.path.join(DIST, "assets", "style.css"), "w") as f:
+        f.write(open(os.path.join(st, "style.css")).read() + "\n" + open(os.path.join(st, "components.css")).read())
+    shutil.copy(os.path.join(st, "site.js"), os.path.join(DIST, "assets", "site.js"))
+    out = {"index.html": p_home(), "dialnist.html": p_directions(), "pro-nas.html": p_about(), "novyny.html": p_news(),
+           "pidtrymaty.html": p_support(), "kontakty.html": p_contacts(), "zvitnist.html": p_reports()}
+    for dd in DIRECTIONS: out[f"napryamky/{dd['slug']}.html"] = p_direction(dd)
+    for i, n in enumerate(NEWS): out[f"novyny/{n['slug']}.html"] = p_article(i, n)
+    for k, v in out.items():
+        with open(os.path.join(DIST, k), "w") as f: f.write(v)
+    print(len(out), "pages")
+
+if __name__ == "__main__":
+    build()

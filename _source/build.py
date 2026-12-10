@@ -200,7 +200,7 @@ def header(R, cur, on_hero=False):
 def footer(R):
     dirs = "".join(f'<li><a href="{u_dir(dd, R)}">{LE(dd["title"], den(dd)["title"])}</a></li>' for dd in DIRECTIONS)
     big = f'<svg class="ftr-mark" viewBox="-1 -1 106 167" aria-hidden="true"><path d="{MARK_UP}"/><path d="{MARK_LO}"/></svg>'
-    return f'''<footer class="ftr"><canvas data-birds="foot" aria-hidden="true"></canvas><div class="wrap">
+    return f'''<footer class="ftr"><canvas data-birds="foot" aria-hidden="true"></canvas>{big}<div class="wrap">
 <div class="ftr-top">
 <p class="ftr-slogan">{L("Обʼєднані<br><span>заради життя</span>", "United<br><span>for life</span>")}</p>
 <div class="ftr-act"><a class="btn btn-white" href="{R}pidtrymaty.html">{ic("heart")}{DONATE}</a>
@@ -214,7 +214,7 @@ def footer(R):
 <div class="ftr-contact"><h4>{L("Звʼязок", "Get in touch")}</h4><ul><li><a href="mailto:{CONTACTS["general"]}">{CONTACTS["general"]}</a></li>
 <li><a href="tel:{CONTACTS["tel"]}">{CONTACTS["phone"]}</a></li><li>{L(CONTACTS["address"], ADDRESS_EN)}</li>
 </ul>{socials()}</div>
-{big}</div>
+</div>
 <div class="ftr-bot"><span>© 2024–2027 {L("ГО «Альянс Ветеранів»", "NGO Veterans Alliance")}</span>
 <span class="made">{L("Сайт розроблено за підтримки", "Website developed with the support of")} <a class="isy" href="https://isychenko.com/" rel="noopener" aria-label="Isychenko">{ISY}{ic("out").replace("<svg ", '<svg class="ic-out" ', 1)}</a></span></div>
 </div></footer>'''

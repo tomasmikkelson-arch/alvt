@@ -889,3 +889,18 @@ html:not([data-lang=en]) .mm-lang [data-lang-set=uk],html[data-lang=en] .mm-lang
   .row .copy .copy-t{display:none}
   .row .copy svg{margin:0}
 }
+
+/* ===== round 11 ===== */
+/* the mark fades out with the text while the first screen scrolls away, instead of being cut by its edge */
+.mark-big{opacity:calc(1 - var(--p,0) * 1.35)}
+/* phones: the title stays heavy but a size smaller and a touch lighter */
+@media (max-width:599px){
+  .hero .t-display{font-size:min(72px,calc((100vw - 2 * var(--pad)) / 5.35));font-weight:550;letter-spacing:-.035em}
+  .hero-in{padding-top:136px}
+}
+/* phones and tablets: no outline mark in the footer; room for the browser toolbar under the last line */
+@media (max-width:959px){
+  .ftr-mark{display:none}
+  .ftr{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .made{font-size:clamp(11.5px,3.2vw,14px)}
+}

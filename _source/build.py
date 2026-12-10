@@ -215,10 +215,11 @@ def footer(R):
 <li><a href="tel:{CONTACTS["tel"]}">{CONTACTS["phone"]}</a></li><li>{L(CONTACTS["address"], ADDRESS_EN)}</li>
 </ul>{socials()}</div>
 {big}</div>
-<div class="ftr-bot"><span>© 2027 {L("ГО «Альянс Ветеранів»", "NGO Veterans Alliance")}</span>
+<div class="ftr-bot"><span>© 2024–2027 {L("ГО «Альянс Ветеранів»", "NGO Veterans Alliance")}</span>
 <span class="made">{L("Сайт розроблено за підтримки", "Website developed with the support of")} <a class="isy" href="https://isychenko.com/" rel="noopener" aria-label="Isychenko">{ISY}{ic("out").replace("<svg ", '<svg class="ic-out" ', 1)}</a></span></div>
 </div></footer>'''
 
+ASSET_V = "0"          # версія css/js, щоб браузер не брав старі файли з кешу
 LANG = "uk"            # дерево, яке зараз збирається: "uk" (корінь) або "en" (/en/)
 CUR = {"path": "index.html"}
 META = {}              # шлях -> SEO-дані, заповнює seo_meta()
@@ -230,12 +231,12 @@ def page(R, t_uk, t_en, desc, body, cur="", on_hero=False):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 {seo.head(m, CUR["path"], LANG, R, SEO_C)}
 <link rel="preload" href="{R}fonts/Onest-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{R}assets/style.css">
+<link rel="stylesheet" href="{R}assets/style.css?v={ASSET_V}">
 </head><body>
 {header(R, cur, on_hero)}
 <main id="main">{body}</main>
 {footer(R)}
-<script src="{R}assets/site.js" defer></script>
+<script src="{R}assets/site.js?v={ASSET_V}" defer></script>
 </body></html>'''
 
 def kicker(uk, en): return f'<span class="kicker">{L(E(uk), E(en))}</span>'
@@ -685,13 +686,15 @@ def p_404():
     return page(R, "", "", "", body)
 
 def build():
-    global LANG, META
+    global LANG, META, ASSET_V
     for sub in ("assets", "napryamky", "novyny", "en/napryamky", "en/novyny", "img/og"):
         os.makedirs(os.path.join(DIST, sub), exist_ok=True)
     st = os.path.join(HERE, "static")
     with open(os.path.join(DIST, "assets", "style.css"), "w") as f:
         f.write(open(os.path.join(st, "style.css")).read() + "\n" + open(os.path.join(st, "components.css")).read())
     shutil.copy(os.path.join(st, "site.js"), os.path.join(DIST, "assets", "site.js"))
+    import hashlib
+    ASSET_V = hashlib.sha1(open(os.path.join(DIST, "assets", "style.css"), "rb").read() + open(os.path.join(DIST, "assets", "site.js"), "rb").read()).hexdigest()[:8]
     META = seo_meta()
     for m in META.values():
         if m.get("og"): og_crop(m["og"])

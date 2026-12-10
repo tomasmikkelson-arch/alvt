@@ -216,7 +216,7 @@ def footer(R):
 </ul>{socials()}</div>
 </div>
 <div class="ftr-bot"><span>© 2024–2027 {L("ГО «Альянс Ветеранів»", "NGO Veterans Alliance")}</span>
-<span class="made">{L("Сайт розроблено за підтримки", "Website developed with the support of")} <a class="isy" href="https://isychenko.com/" rel="noopener" aria-label="Isychenko">{ISY}{ic("out").replace("<svg ", '<svg class="ic-out" ', 1)}</a></span></div>
+<span class="made">{L("Сайт розроблено за підтримки", "Website developed with the support of")} <a class="isy" href="https://isychenko.com/" rel="noopener" aria-label="Isychenko">{ISY}</a></span></div>
 </div></footer>'''
 
 ASSET_V = "0"          # версія css/js, щоб браузер не брав старі файли з кешу

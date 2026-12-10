@@ -50,6 +50,8 @@ def ic(name):
      "link": '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
      "cal": '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
      "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+     "mail": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/>',
+     "phone": '<path d="M6.6 3.5h2.6l1.5 4.2-2 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2 4.2 1.5v2.6a2 2 0 0 1-2.1 2A15.8 15.8 0 0 1 4.5 5.6a2 2 0 0 1 2.1-2.1Z"/>',
      "file": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
     }[name]
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P}</svg>'
@@ -168,29 +170,37 @@ def header(R, cur, on_hero=False):
                          f'<div class="dd-menu">{sub}<a class="all" href="{R}dialnist.html">{L("Усі напрями діяльності", "All areas of work")}</a></div></div>')
         else:
             items.append(f'<a href="{R}{href}"{ac}>{L(uk, en)}</a>')
-    mob = []
-    for href, uk, en in NAV:
-        mob.append(f'<a href="{R}{href}">{L(uk, en)}</a>')
-        if href == "dialnist.html":
-            mob += [f'<a class="sub" href="{u_dir(dd, R)}">{LE(dd["title"], den(dd)["title"])}</a>' for dd in DIRECTIONS]
+    def row(href, uk, en):
+        ac = ' aria-current="page"' if cur == href else ""
+        return f'<a class="mm-row mm-anim" href="{R}{href}"{ac}><span>{L(uk, en)}</span>{ic("arrow")}</a>'
+    dirs_m = "".join(f'<a class="mm-dir" href="{u_dir(dd, R)}"><span class="mm-ic">{dir_icon(dd["slug"])}</span><span>{LE(dd["title"], den(dd)["title"])}</span></a>' for dd in DIRECTIONS)
+    mobile = f'''<div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="Menu">
+<div class="mm-top"><a class="logo" href="{R}index.html" aria-label="Альянс Ветеранів / Veterans Alliance">{LOGO}</a>
+<div class="mm-tools"><div class="mm-lang" role="group" aria-label="Language / Мова"><button type="button" data-lang-set="uk">UA</button><button type="button" data-lang-set="en">EN</button></div>
+<button class="mm-close" type="button" aria-label="Close">{ic("x")}</button></div></div>
+<nav class="mm-nav" aria-label="Menu">
+<div class="mm-group mm-anim"><button class="mm-row mm-acc" type="button" aria-expanded="false" aria-controls="mm-dirs"><span>{L("Діяльність", "Our work")}</span><i class="mm-plus" aria-hidden="true"></i></button>
+<div class="mm-sub" id="mm-dirs"><div><div class="mm-sub-in">{dirs_m}<a class="mm-all" href="{R}dialnist.html">{L("Усі напрями діяльності", "All areas of work")}{ic("arrow")}</a></div></div></div></div>
+{row("pro-nas.html", "Про нас", "About us")}{row("novyny.html", "Новини", "News")}{row("kontakty.html", "Контакти", "Contacts")}
+</nav>
+<div class="mm-small mm-anim"><a href="{R}pidtrymaty.html">{L("Реквізити", "Bank details")}</a><a href="{R}zvitnist.html">{L("Звітність", "Reports")}</a></div>
+<div class="mm-foot mm-anim"><a class="btn btn-white" href="{R}pidtrymaty.html">{ic("heart")}{DONATE}</a>
+<div class="mm-quick"><a href="mailto:{CONTACTS["general"]}"><span class="mm-qi">{ic("mail")}</span>{CONTACTS["general"]}</a><a href="tel:{CONTACTS["tel"]}"><span class="mm-qi">{ic("phone")}</span>{CONTACTS["phone"]}</a></div>
+{socials()}</div></div>'''
     return f'''<a class="sr" href="#main">{L("Перейти до змісту", "Skip to content")}</a>
 <header class="hdr{' on-hero' if on_hero else ''}"><div class="wrap">
 <a class="logo" href="{R}index.html" aria-label="Альянс Ветеранів / Veterans Alliance">{LOGO}</a>
 <nav class="nav" aria-label="Menu">{"".join(items)}</nav>
 <div class="hdr-cta">{langbtn()}
 <a class="btn btn-blue" href="{R}pidtrymaty.html">{DONATE}</a>
-<button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i><span></span><span></span></i></button></div>
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mm"><i><span></span><span></span></i></button></div>
 </div></header>
-<div class="mm" role="dialog" aria-modal="true" aria-label="Menu">
-<div class="mm-top"><a class="logo" href="{R}index.html">{LOGO}</a><div style="display:flex;align-items:center;gap:8px">{langbtn("lang lang-m")}<button class="mm-close" type="button" aria-label="Close">{ic("x")}</button></div></div>
-<nav>{"".join(mob)}</nav>
-<div class="mm-foot"><a class="btn btn-white" href="{R}pidtrymaty.html">{DONATE}</a>
-<p>{CONTACTS["general"]}<br>{CONTACTS["phone"]}</p>{socials()}</div></div>'''
+{mobile}'''
 
 def footer(R):
     dirs = "".join(f'<li><a href="{u_dir(dd, R)}">{LE(dd["title"], den(dd)["title"])}</a></li>' for dd in DIRECTIONS)
-    big = f'<svg class="ftr-mark" viewBox="0 0 104 165" aria-hidden="true"><path d="{MARK_UP}"/><path d="{MARK_LO}"/></svg>'
-    return f'''<footer class="ftr"><canvas data-birds="foot" aria-hidden="true"></canvas>{big}<div class="wrap">
+    big = f'<svg class="ftr-mark" viewBox="-1 -1 106 167" aria-hidden="true"><path d="{MARK_UP}"/><path d="{MARK_LO}"/></svg>'
+    return f'''<footer class="ftr"><canvas data-birds="foot" aria-hidden="true"></canvas><div class="wrap">
 <div class="ftr-top">
 <p class="ftr-slogan">{L("Обʼєднані<br><span>заради життя</span>", "United<br><span>for life</span>")}</p>
 <div class="ftr-act"><a class="btn btn-white" href="{R}pidtrymaty.html">{ic("heart")}{DONATE}</a>
@@ -201,10 +211,10 @@ def footer(R):
 <div><h4>{L("Діяльність", "Our work")}</h4><ul>{dirs}</ul></div>
 <div><h4>{L("Організація", "Organization")}</h4><ul><li><a href="{R}pro-nas.html">{L("Про нас", "About us")}</a></li><li><a href="{R}novyny.html">{L("Новини", "News")}</a></li>
 <li><a href="{R}pidtrymaty.html">{L("Реквізити", "Bank details")}</a></li><li><a href="{R}zvitnist.html">{L("Звітність", "Reports")}</a></li><li><a href="{R}kontakty.html">{L("Контакти", "Contacts")}</a></li></ul></div>
-<div><h4>{L("Звʼязок", "Get in touch")}</h4><ul><li><a href="mailto:{CONTACTS["general"]}">{CONTACTS["general"]}</a></li>
+<div class="ftr-contact"><h4>{L("Звʼязок", "Get in touch")}</h4><ul><li><a href="mailto:{CONTACTS["general"]}">{CONTACTS["general"]}</a></li>
 <li><a href="tel:{CONTACTS["tel"]}">{CONTACTS["phone"]}</a></li><li>{L(CONTACTS["address"], ADDRESS_EN)}</li>
 </ul>{socials()}</div>
-</div>
+{big}</div>
 <div class="ftr-bot"><span>© 2027 {L("ГО «Альянс Ветеранів»", "NGO Veterans Alliance")}</span>
 <span class="made">{L("Сайт розроблено за підтримки", "Website developed with the support of")} <a class="isy" href="https://isychenko.com/" rel="noopener" aria-label="Isychenko">{ISY}{ic("out").replace("<svg ", '<svg class="ic-out" ', 1)}</a></span></div>
 </div></footer>'''
@@ -219,8 +229,7 @@ def page(R, t_uk, t_en, desc, body, cur="", on_hero=False):
 <html lang="{LANG}"{' data-lang="en"' if LANG == "en" else ""} class="no-js"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 {seo.head(m, CUR["path"], LANG, R, SEO_C)}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="{R}fonts/Onest-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{R}assets/style.css">
 </head><body>
 {header(R, cur, on_hero)}
@@ -289,13 +298,14 @@ def p_home():
     partners = "".join(f'''<a class="partner" href="{url}" rel="noopener"><div class="logo-img"><img src="{img_src(k, R)}" data-orig="{ORIG+IMG[k]}" alt="" loading="lazy"></div><span>{LE(name, PARTNERS_EN[i])}</span></a>''' for i, (name, url, k) in enumerate(PARTNERS))
     body = f'''
 <section class="hero" aria-label="{SLOGAN}">
+<div class="hero-glow" aria-hidden="true"><i></i><i></i></div>
 <canvas class="clouds" data-clouds aria-hidden="true"></canvas>
 <canvas class="back" data-birds="back" aria-hidden="true"></canvas>
 <div class="mark-big" aria-hidden="true"><svg viewBox="-2 -2 108 169"><g class="gu"><path class="up" pathLength="1" d="{MARK_UP}"/><path class="shine" pathLength="1" d="{MARK_UP}"/></g><g class="gl"><path class="lo" pathLength="1" d="{MARK_LO}"/><path class="shine s2" pathLength="1" d="{MARK_LO}"/></g></svg></div>
 <div class="wrap hero-in">
 <div class="hero-txt">
 <span class="kicker fade-up">{L("Громадська організація ветеранів", "A veteran-led organization")}</span>
-<h1 class="t-display"><span class="lu"><span><i>Обʼєднані</i></span><span><i>заради життя</i></span></span><span class="le" lang="en"><span><i>United</i></span><span><i>for life</i></span></span></h1>
+<h1 class="t-display"><span class="lu"><span><i>Обʼєднані</i></span><span class="l2"><i>заради</i></span> <span class="l3"><i>життя</i></span></span><span class="le" lang="en"><span><i>United</i></span><span><i>for life</i></span></span></h1>
 <p class="t-lead fade-up">{L("Ветерани, які пройшли війну, допомагають пораненим побратимам і цивільним повернутися до повноцінного життя. Реабілітація, адаптивний спорт, міжнародне право і допомога дітям.",
   "Veterans who have been through the war help wounded comrades and civilians return to a full life. Rehabilitation, adaptive sports, international law and help for children.")}</p>
 <div class="hero-act fade-up"><a class="btn btn-white" href="pidtrymaty.html">{ic("heart")}{DONATE}</a><a class="btn btn-ghost" href="dialnist.html">{L("Наша діяльність", "Our work")}</a></div>
@@ -473,7 +483,7 @@ def p_support():
            "bank": ("Банк отримувача", "Beneficiary bank"), "swift": ("SWIFT BIC", "SWIFT BIC"),
            "corr": ("Банк-кореспондент", "Correspondent bank"), "cswift": ("SWIFT банку-кореспондента", "Correspondent bank SWIFT")}
     def row(lbl, val, lang, mono=False, copy=True):
-        cp = f'<button class="copy" data-copy="{E(val)}">{ic("copy")}{"Копіювати" if lang == "uk" else "Copy"}</button>' if copy else ""
+        cp = f'<button class="copy" data-copy="{E(val)}" aria-label="{"Копіювати" if lang == "uk" else "Copy"}">{ic("copy")}<span class="copy-t">{"Копіювати" if lang == "uk" else "Copy"}</span></button>' if copy else ""
         return f'<div class="row"><dt>{LBL[lbl][0 if lang == "uk" else 1]}</dt><dd class="{"mono" if mono else ""}"><span>{E(val)}</span>{cp}</dd></div>'
     panels = ""
     for i, o in enumerate(ORGS):
@@ -652,9 +662,18 @@ def og_crop(key):
     im = im.resize((tw, th), Image.LANCZOS)
     im.save(out, "JPEG", quality=84, optimize=True, progressive=True)
 
+def keep_together(html_text):
+    """Нерозривні пробіли у видимому тексті: «вул. Басейна», «Київ, 01024», «5B Baseina St»."""
+    pairs = [("вул. Басейна", "вул.&nbsp;Басейна"), ("Київ, 01024", "Київ,&nbsp;01024"), ("5B Baseina St", "5B&nbsp;Baseina&nbsp;St"), ("01024, 5B", "01024,&nbsp;5B")]
+    def fix(m):
+        t = m.group(0)
+        for a, b in pairs: t = t.replace(a, b)
+        return t
+    return re.sub(r">[^<]+<", fix, html_text)
+
 def to_en_tree(html_text):
     """Сторінка для /en/: файли сайту лежать на рівень вище."""
-    return re.sub(r'(?<=["\s,])((?:\.\./)*)(?=(?:img/|assets/|favicon\.ico|site\.webmanifest))', r"../\1", html_text)
+    return re.sub(r'(?<=["\s,])((?:\.\./)*)(?=(?:img/|assets/|fonts/|favicon\.ico|site\.webmanifest))', r"../\1", html_text)
 
 def p_404():
     R = seo.SITE + "/"
@@ -686,7 +705,7 @@ def build():
         for path, fn in makers.items():
             CUR["path"] = path
             m = META[path]; m["og_path"] = m["og_path_" + lang]
-            out = fn()
+            out = keep_together(fn())
             target = path if lang == "uk" else "en/" + path
             if lang == "en": out = to_en_tree(out)
             with open(os.path.join(DIST, target), "w") as f: f.write(out)

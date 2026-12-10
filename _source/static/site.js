@@ -40,7 +40,8 @@ const setMenu = open => {
   if (!mm) return;
   mm.classList.toggle('open', open); burger && burger.setAttribute('aria-expanded', open);
   d.body.style.overflow = open ? 'hidden' : '';
-  mm.querySelectorAll('nav a').forEach((a, i) => a.style.transitionDelay = open ? (60 + i * 35) + 'ms' : '0ms');
+  mm.querySelectorAll('.mm-anim').forEach((a, i) => a.style.transitionDelay = open ? (60 + i * 45) + 'ms' : '0ms');
+  if (open) mm.scrollTop = 0;
   if (open) mm.querySelector('.mm-close').focus(); else burger && burger.focus({ preventScroll: true });
 };
 burger && burger.addEventListener('click', () => setMenu(true));
@@ -163,6 +164,9 @@ const setLang = (l, anim) => {
   if (anim && d.startViewTransition && !reduce) d.startViewTransition(apply); else apply();
 };
 d.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', () => setLang(root.dataset.lang === 'en' ? 'uk' : 'en', true)));
+d.querySelectorAll('[data-lang-set]').forEach(b => b.addEventListener('click', () => { const l = b.dataset.langSet; if ((root.dataset.lang === 'en' ? 'en' : 'uk') !== l) setLang(l, true); }));
+/* menu: the list of areas opens in place */
+d.querySelectorAll('.mm-acc').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')));
 
 /* hero scroll progress */
 const hero = d.querySelector('.hero');

@@ -26,6 +26,10 @@ python3 _source/build.py --prod   # робочий сайт на veterans-allian
 
 Прев'ю на GitHub Pages закрите від індексації (`noindex`), щоб копія не конкурувала в Google з чинним сайтом організації. Збірка з `--prod` відкриває індексацію і ставить адреси `https://veterans-alliance.org`. Після запуску на домені варто додати сайт у Google Search Console і надіслати `sitemap.xml`.
 
+## Шрифт
+
+Onest (ліцензія SIL Open Font License, `fonts/OFL.txt`) лежить у `fonts/Onest-var.woff2`: один змінний файл з накресленнями 400–600, латиниця й кирилиця, 35 КБ. Сайт більше не звертається до Google Fonts.
+
 Іконки й обкладинки за замовчуванням перегенеровує `_source/make_icons.py` (потрібні Playwright, Chrome і шрифт Onest).
 
 Дизайн і розробка: Isychenko, https://isychenko.com/

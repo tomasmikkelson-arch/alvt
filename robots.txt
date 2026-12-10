@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tomasmikkelson-arch.github.io/alvt/sitemap.xml

@@ -20,8 +20,19 @@ d.querySelectorAll('img[data-orig]').forEach(img => {
 
 /* header */
 const hdr = d.querySelector('.hdr');
-const onScroll = () => hdr && hdr.classList.toggle('solid', scrollY > 24 || !hdr.classList.contains('on-hero'));
+let lastY = scrollY;
+const onScroll = () => {
+  if (!hdr) return;
+  const y = scrollY, dy = y - lastY;
+  hdr.classList.toggle('solid', y > 24 || !hdr.classList.contains('on-hero'));
+  /* hide while reading down, show as soon as the reader scrolls up */
+  if (y < 120) hdr.classList.remove('hide');
+  else if (dy > 8 && !d.querySelector('.mm.open')) { hdr.classList.add('hide'); d.activeElement && hdr.contains(d.activeElement) && d.activeElement.blur(); }
+  else if (dy < -8) hdr.classList.remove('hide');
+  if (Math.abs(dy) > 8 || y < 120) lastY = y;
+};
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
+hdr && hdr.addEventListener('focusin', () => hdr.classList.remove('hide'));
 
 /* mobile menu */
 const mm = d.querySelector('.mm'), burger = d.querySelector('.burger');
@@ -120,16 +131,37 @@ if (rb) { const upd = () => { const art = d.querySelector('.art'); if (!art) ret
 d.querySelectorAll('[data-year]').forEach(x => x.textContent = new Date().getFullYear());
 
 
-/* language: instant switch, remembered */
+/* language: instant switch in place; every page also has its own address per language
+   (/page.html and /en/page.html), so links and the address follow the switch */
+const cssLink = d.querySelector('link[rel=stylesheet][href*="assets/style.css"]');
+const SITE_ROOT = cssLink ? cssLink.href.replace(/assets\/style\.css.*$/, '') : '';
+const isPage = rest => /^(en\/)?([\w.-]+\/)*([\w.-]+\.html)?([?#].*)?$/.test(rest) && !/^(assets|img)\//.test(rest.replace(/^en\//, ''));
+const toLang = (u, l) => {
+  if (!SITE_ROOT || u.indexOf(SITE_ROOT) !== 0) return u;
+  let rest = u.slice(SITE_ROOT.length);
+  if (!isPage(rest)) return u;
+  rest = rest.replace(/^en\//, '');
+  return SITE_ROOT + (l === 'en' ? 'en/' : '') + rest;
+};
+let absolutized = false;
+const absolutize = () => {
+  if (absolutized) return; absolutized = true;
+  const abs = v => { try { return new URL(v, d.baseURI).href; } catch (e) { return v; } };
+  d.querySelectorAll('[src]').forEach(el => { const v = el.getAttribute('src'); if (v && !/^(data:|https?:|blob:)/.test(v)) el.setAttribute('src', abs(v)); });
+  d.querySelectorAll('[srcset]').forEach(el => el.setAttribute('srcset', el.getAttribute('srcset').split(',').map(x => { const p = x.trim().split(/\s+/); p[0] = abs(p[0]); return p.join(' '); }).join(', ')));
+  d.querySelectorAll('a[href], link[href]').forEach(a => { const v = a.getAttribute('href'); if (v && !/^(#|mailto:|tel:|https?:|javascript:|data:)/.test(v)) a.setAttribute('href', abs(v)); });
+};
 const setLang = (l, anim) => {
   const apply = () => {
     if (l === 'en') { root.dataset.lang = 'en'; root.lang = 'en'; } else { delete root.dataset.lang; root.lang = 'uk'; }
-    const t = d.querySelector(`meta[name=title-${l === 'en' ? 'en' : 'uk'}]`); if (t) d.title = t.content;
+    const t = d.querySelector(`meta[name=title-${l}]`); if (t) d.title = t.content;
+    const ds = d.querySelector(`meta[name=desc-${l}]`), md = d.querySelector('meta[name=description]'); if (ds && md) md.content = ds.content;
   };
-  try { localStorage.setItem('va-lang', l); } catch (e) {}
+  absolutize();
+  d.querySelectorAll('a[href]').forEach(a => { const v = a.getAttribute('href'); if (/^https?:/.test(v)) a.setAttribute('href', toLang(v, l)); });
+  try { history.replaceState(history.state, '', toLang(location.href, l)); } catch (e) {}
   if (anim && d.startViewTransition && !reduce) d.startViewTransition(apply); else apply();
 };
-setLang(root.dataset.lang === 'en' ? 'en' : 'uk', false);
 d.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', () => setLang(root.dataset.lang === 'en' ? 'uk' : 'en', true)));
 
 /* hero scroll progress */

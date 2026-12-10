@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """Збирає статичний сайт у dist/. Запуск: python3 src/build.py"""
-import html, os, re, shutil, json
+import html, os, re, shutil, json, sys
 from datetime import date
 from data import *
+import seo
+seo.configure("--prod" in sys.argv)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "..")
@@ -73,6 +75,8 @@ LOGO_UA = ('<svg viewBox="0 0 467 164.4" aria-hidden="true">'
 LOGO_EN = f'<svg viewBox="0 0 104 165" aria-hidden="true"><path class="wm" d="{MARK_LO}"/>{MARK_UP_CLS}</svg><b>Veterans<br>Alliance</b>'
 LOGO = f'<span class="lu">{LOGO_UA}</span><span class="le logo-en">{LOGO_EN}</span>'
 MARK_SMALL = f'<svg viewBox="0 0 104 165" aria-hidden="true"><path fill="currentColor" d="{MARK_LO}"/><path fill="#3B4AF0" d="{MARK_UP}"/></svg>'
+_ISY = open(os.path.join(HERE, "static", "isychenko.svg")).read()
+ISY = '<svg class="isy-logo" viewBox="0 0 1993 177" aria-hidden="true">' + "".join(f'<path d="{d}"/>' for d in re.findall(r'<path[^>]*?\sd="([^"]+)"', _ISY)) + '</svg>'
 FAV = "data:image/svg+xml," + f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -2 164 168'><path fill='#272A36' d='{MARK_LO}'/><path fill='#3B4AF0' d='{MARK_UP}'/></svg>".replace("#", "%23")
 
 # ---------- images ----------
@@ -89,6 +93,16 @@ def ratio(key):
         except Exception:
             _DIMS[key] = 1.5
     return _DIMS[key]
+_WH = {}
+def dims(key):
+    if key not in _WH:
+        p = os.path.join(DIST, "img", key + ".webp")
+        try:
+            from PIL import Image
+            _WH[key] = Image.open(p).size
+        except Exception:
+            _WH[key] = None
+    return _WH[key]
 def srcset(key, R, sizes):
     base = os.path.join(DIST, "img", key)
     if not os.path.exists(base + ".webp"): return ""
@@ -110,7 +124,9 @@ def media(key, R, alt="", cls="", eager=False, extra="", mode=None, sizes="(max-
         cls += " fit"
         small = f"{R}img/{key}-480.webp" if os.path.exists(os.path.join(DIST, "img", key + "-480.webp")) else img_src(key, R)
         bg = f'<img class="bg" src="{small}" alt="" aria-hidden="true" loading="lazy" decoding="async">'
-    return (f'<div class="media {cls}"{style} {extra}>{bg}<img src="{img_src(key, R)}"{srcset(key, R, sizes)} data-orig="{ORIG + IMG[key]}" '
+    wh = dims(key)
+    wh = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
+    return (f'<div class="media {cls}"{style} {extra}>{bg}<img src="{img_src(key, R)}"{srcset(key, R, sizes)}{wh} data-orig="{ORIG + IMG[key]}" '
             f'alt="{E(alt)}" {load} decoding="async"></div>')
 
 DIR_IC = {
@@ -190,18 +206,19 @@ def footer(R):
 </ul>{socials()}</div>
 </div>
 <div class="ftr-bot"><span>© 2027 {L("ГО «Альянс Ветеранів»", "NGO Veterans Alliance")}</span>
-<span class="made">{L("Сайт розроблено за підтримки", "Website developed with the support of")} <a class="perseus" href="https://perseus.company/" rel="noopener">Perseus Agency{ic("out")}</a></span></div>
+<span class="made">{L("Сайт розроблено за підтримки", "Website developed with the support of")} <a class="isy" href="https://isychenko.com/" rel="noopener" aria-label="Isychenko">{ISY}{ic("out").replace("<svg ", '<svg class="ic-out" ', 1)}</a></span></div>
 </div></footer>'''
 
+LANG = "uk"            # дерево, яке зараз збирається: "uk" (корінь) або "en" (/en/)
+CUR = {"path": "index.html"}
+META = {}              # шлях -> SEO-дані, заповнює seo_meta()
+
 def page(R, t_uk, t_en, desc, body, cur="", on_hero=False):
+    m = META[CUR["path"]]
     return f'''<!DOCTYPE html>
-<html lang="uk" class="no-js"><head>
+<html lang="{LANG}"{' data-lang="en"' if LANG == "en" else ""} class="no-js"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{{if(localStorage.getItem('va-lang')==='en'){{document.documentElement.dataset.lang='en';document.documentElement.lang='en'}}}}catch(e){{}}</script>
-<title>{E(t_uk)}</title><meta name="title-uk" content="{E(t_uk)}"><meta name="title-en" content="{E(t_en)}">
-<meta name="description" content="{E(desc)}">
-<meta property="og:title" content="{E(t_uk)}"><meta property="og:description" content="{E(desc)}">
-<meta name="theme-color" content="#272A36"><link rel="icon" href="{FAV}">
+{seo.head(m, CUR["path"], LANG, R, SEO_C)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{R}assets/style.css">
@@ -209,7 +226,7 @@ def page(R, t_uk, t_en, desc, body, cur="", on_hero=False):
 {header(R, cur, on_hero)}
 <main id="main">{body}</main>
 {footer(R)}
-<script src="{R}assets/site.js"></script>
+<script src="{R}assets/site.js" defer></script>
 </body></html>'''
 
 def kicker(uk, en): return f'<span class="kicker">{L(E(uk), E(en))}</span>'
@@ -272,7 +289,6 @@ def p_home():
     partners = "".join(f'''<a class="partner" href="{url}" rel="noopener"><div class="logo-img"><img src="{img_src(k, R)}" data-orig="{ORIG+IMG[k]}" alt="" loading="lazy"></div><span>{LE(name, PARTNERS_EN[i])}</span></a>''' for i, (name, url, k) in enumerate(PARTNERS))
     body = f'''
 <section class="hero" aria-label="{SLOGAN}">
-<div class="hero-glow" aria-hidden="true"><i></i><i></i></div>
 <canvas class="clouds" data-clouds aria-hidden="true"></canvas>
 <canvas class="back" data-birds="back" aria-hidden="true"></canvas>
 <div class="mark-big" aria-hidden="true"><svg viewBox="-2 -2 108 169"><g class="gu"><path class="up" pathLength="1" d="{MARK_UP}"/><path class="shine" pathLength="1" d="{MARK_UP}"/></g><g class="gl"><path class="lo" pathLength="1" d="{MARK_LO}"/><path class="shine s2" pathLength="1" d="{MARK_LO}"/></g></svg></div>
@@ -311,9 +327,9 @@ def p_home():
 </div></section>
 
 <section class="band inkband"><div class="wrap video">
-<div class="rv">{kicker("Відео", "Video")}<h2 class="t-h2" style="margin-top:16px">{L("Ветерани для людей", "Veterans for people")}</h2>
+<div class="rv"><h2 class="t-h2">{L("Ветерани для людей", "Veterans for people")}</h2>
 <p class="t-lead" style="margin-top:20px">{L("Головний принцип нашої організації. Подивіться відео про те, як працює «Альянс Ветеранів».", "The main principle of our organization. Watch a video about how Veterans Alliance works.")}</p></div>
-<a class="vthumb rv" data-d="80" data-yt="4ZjQpsnVt4k" href="{CONTACTS["youtube"]}" rel="noopener">{media("video", R, "Video", mode="natural")}
+<a class="vthumb rv" data-d="80" data-yt="4ZjQpsnVt4k" href="{CONTACTS["youtube"]}" rel="noopener">{media("video", R, "Ветерани-учасники програми адаптивного гірськолижного спорту на схилі", mode="natural")}
 <span class="play"><i>{ic("play")}</i>{L("Дивитися відео", "Watch the video")}</span></a>
 </div></section>
 
@@ -481,7 +497,7 @@ def p_support():
 <a class="btn btn-white" href="{o["pay"]}" rel="noopener">{L("Перейти до оплати", "Go to payment")}{ic("out")}</a></div></div>'''
     body = f'''<section class="phero"><div class="wrap">
 {crumbs(R, L("Підтримати", "Donate"))}
-<h1 class="t-h1" style="max-width:16ch">{L("Ми будемо вдячні за будь-яку підтримку", "We would appreciate any support you can give")}</h1>
+<h1 class="t-h1">{L("Ми будемо вдячні за будь-яку підтримку", "We would appreciate any support you can give")}</h1>
 <p class="t-lead">{L("Оберіть організацію, валюту і скопіюйте потрібні поля. Для переказу в гривнях карткою є онлайн-оплата.", "Choose the organization and currency, then copy the fields you need. Card payments in UAH can be made online.")}</p></div></section>
 <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap">
 <div class="seg orgs" role="tablist" aria-label="Organization">{orgtabs}</div>{panels}
@@ -496,7 +512,7 @@ def p_contacts():
 <button class="copy" data-copy="{E(val)}">{ic("copy")}{L("Копіювати", "Copy")}</button></div>'''
     body = f'''<section class="phero"><div class="wrap">
 {crumbs(R, L("Контакти", "Contacts"))}
-<h1 class="t-h1" style="max-width:14ch">{L("Ми будемо раді обговорити співпрацю", "We would be glad to discuss cooperation")}</h1>
+<h1 class="t-h1">{L("Ми будемо раді обговорити співпрацю", "We would be glad to discuss cooperation")}</h1>
 <p class="t-lead">{L("Пишіть на адресу, яка підходить під ваш запит, і ми відповімо.", "Write to the address that fits your request and we will get back to you.")}</p></div></section>
 <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap cgrid">
 {card("Загальні запити", "General enquiries", CONTACTS["general"], "mailto:" + CONTACTS["general"], True)}
@@ -504,7 +520,6 @@ def p_contacts():
 {card("Запити від медіа", "Media enquiries", CONTACTS["media"], "mailto:" + CONTACTS["media"])}
 {card("Телефон", "Phone", CONTACTS["phone"], "tel:" + CONTACTS["tel"])}
 <div class="ccard rv"><small>{L("Юридична адреса", "Legal address")}</small><b>{L(CONTACTS["address"], ADDRESS_EN)}</b></div>
-<div class="ccard rv soc-card"><small>{L("Соцмережі", "Social media")}</small>{socials("soc dark")}</div>
 </div></section>
 <section class="band white" id="join"><div class="wrap">
 <div class="sec-head rv"><div><h2 class="t-h2">{L("Як стати партнером", "How to partner with us")}</h2></div>
@@ -530,20 +545,167 @@ def p_reports():
 <a class="btn btn-line" href="pidtrymaty.html">{L("Реквізити організацій", "Bank details")}{ic("arrow")}</a></div></div></section>'''
     return page(R, "Звітність, Альянс Ветеранів", "Reports, Veterans Alliance", "Звітність ГО «Альянс Ветеранів»", body, "zvitnist.html")
 
+# ================= SEO =================
+SEO_C = {
+    "general": CONTACTS["general"], "media": CONTACTS["media"], "partnership": CONTACTS["partnership"], "tel": CONTACTS["tel"],
+    "street_uk": "вул. Басейна, 5Б", "city_uk": "Київ", "street_en": "5B Baseina St", "city_en": "Kyiv", "zip": "01024",
+    "mission": {"uk": MISSION, "en": MISSION_EN},
+    "same_as": [CONTACTS["instagram"], CONTACTS["facebook"], CONTACTS["linkedin"]],
+}
+
+def UE(uk, en): return {"uk": uk, "en": en}
+
+SHORT = {  # короткі заголовки для пошуку: повний заголовок новини лишається на сторінці
+ "n-savka": ("Анастасію Савку нагороджено орденом «За мужність»", "Anastasiia Savka awarded the Order of Courage"),
+ "n-vershyny": ("Проєкт «Вершини мужності» завершено", "The Peaks of Courage project is completed"),
+ "n-reintegration": ("Альянс Ветеранів розбудовує систему реінтеграції ветеранів", "Building a veterans reintegration system"),
+ "n-season": ("Перший сезон адаптивного гірськолижного спорту для ветеранів", "First adaptive skiing season for veterans completed"),
+ "n-hub": ("Перший в Україні хаб адаптивного гірськолижного спорту", "Ukraine’s first Adaptive Skiing Hub for veterans"),
+ "n-usa-vets": ("Українські та американські ветерани разом для реабілітації", "US and Ukrainian veterans team up for rehabilitation"),
+ "n-usa-start": ("У США стартував проєкт реабілітації ветеранів з ампутацією", "US rehab project for veterans with lower-limb amputations"),
+ "n-usa-arrive": ("Команда Adaptive Skiing for Veterans прибула до США", "Adaptive Skiing for Veterans team arrives in the US"),
+ "n-selection": ("Відбір ветеранів та ветеранок на навчання у США", "Selection of veterans for training in the US begins"),
+ "n-memorandum": ("Хаб адаптивного гірськолижного спорту в Бориславі", "Adaptive Skiing Hub for veterans in Boryslav"),
+ "n-paintball": ("«Срібло» на Всеукраїнських змаганнях з адаптивного пейнтболу", "Silver at the All-Ukrainian Adaptive Paintball Championship"),
+ "n-ski": ("Адаптивний гірськолижний спорт в Україні", "Developing adaptive skiing in Ukraine"),
+ "n-nato": ("Ветерани звернулися до генсека НАТО Марка Рютте", "Ukrainian veterans appeal to NATO’s Mark Rutte"),
+ "n-medicine": ("Тактична медицина для дітей і підлітків від ветеранів", "Tactical medicine skills for Ukrainian children and teens"),
+ "n-conference": ("Президент Альянсу Ветеранів на конференції «Повернення»", "Veterans Alliance President at the “Return” conference"),
+ "n-pohorilyi": ("Артема Погорілого нагороджено орденом «За заслуги» ІІІ ступеня", "Artem Pohorilyi awarded the Order of Merit, Third Class"),
+}
+
+def desc_src(n, en=False):
+    """Лід, а якщо він короткий, то лід і наступні абзаци без повторів."""
+    src = nen(n) if en else n
+    out = lead_of(n, en).strip()
+    W = lambda t: set(re.findall(r"\w+", t.lower()))
+    for b in src["body"]:
+        if len(out) >= 140: break
+        if not isinstance(b, str): continue
+        b = b.strip(); head = b[:len(out) + 20]
+        if len(W(out) & W(head)) > 0.5 * max(1, len(W(out))):
+            if len(b) > len(out): out = b
+            continue
+        out = out.rstrip() + ("" if out.rstrip()[-1:] in ".!?…" else ".") + " " + b
+    return clean(out)
+
+def seo_meta():
+    """Заголовки, описи, картинки для соцмереж і хлібні крихти для кожної сторінки."""
+    D = lambda lang: f"img/og/og-default-{lang}.jpg"
+    M = {}
+    M["index.html"] = dict(kind="home", brand=False,
+        t=UE("Альянс Ветеранів: реабілітація і адаптивний спорт для ветеранів", "Veterans Alliance: rehabilitation and adaptive sports for veterans"),
+        d=UE("Ветерани, які пройшли війну, допомагають пораненим побратимам і цивільним повернутися до життя: реабілітація, адаптивний спорт, міжнародне право.",
+             "Veterans who went through the war help wounded comrades and civilians return to a full life: rehabilitation, adaptive sports and international law."))
+    M["dialnist.html"] = dict(kind="collection", t=UE("Діяльність: чотири напрями роботи", "Our work: four areas"),
+        d=UE("Чотири напрями Альянсу Ветеранів: міжнародна співпраця, стійкість та відновлення, розвиток людського капіталу і гуманітарна допомога.",
+             "Four areas of Veterans Alliance work: international cooperation, resilience and recovery, human capital development and humanitarian aid."),
+        crumbs=[(UE("Діяльність", "Our work"), None)], og="d-hero")
+    M["pro-nas.html"] = dict(kind="about", t=UE("Про нас: команда ветеранів", "About us: a veteran-led team"),
+        d=UE("Альянс Ветеранів очолюють ветерани російсько-української війни. Місія, цінності і люди громадської організації та благодійного фонду.",
+             "Veterans Alliance is led by veterans of the Russian-Ukrainian war. The mission, values and people of the NGO and the charitable foundation."),
+        crumbs=[(UE("Про нас", "About us"), None)], og="slide-hub")
+    M["novyny.html"] = dict(kind="collection", t=UE("Новини", "News"),
+        d=UE("Новини Альянсу Ветеранів: адаптивний гірськолижний спорт, реабілітація ветеранів у США, міжнародна співпраця, нагороди та події.",
+             "Veterans Alliance news: adaptive skiing, rehabilitation of veterans in the US, international cooperation, awards and events."),
+        crumbs=[(UE("Новини", "News"), None)])
+    M["pidtrymaty.html"] = dict(kind="support", t=UE("Підтримати ветеранів: реквізити", "Donate: bank details"),
+        d=UE("Реквізити ГО «Альянс Ветеранів» і благодійного фонду для переказів у гривні та валюті, а також онлайн-оплата карткою через PayHub.",
+             "Bank details of NGO Veterans Alliance and its charitable foundation for UAH and foreign currency transfers, plus online card payment via PayHub."),
+        crumbs=[(UE("Підтримати", "Donate"), None)])
+    M["kontakty.html"] = dict(kind="contact", t=UE("Контакти", "Contacts"),
+        d=UE("Пошта для загальних запитів, партнерств і медіа, телефон та адреса Альянсу Ветеранів у Києві. Як стати партнером організації.",
+             "Emails for general, partnership and media enquiries, phone and address of Veterans Alliance in Kyiv. How to become a partner."),
+        crumbs=[(UE("Контакти", "Contacts"), None)])
+    M["zvitnist.html"] = dict(kind="page", t=UE("Звітність", "Reports"),
+        d=UE("Річні та фінансові звіти ГО «Альянс Ветеранів» і благодійного фонду «Альянс Ветеранів».",
+             "Annual and financial reports of NGO Veterans Alliance and the Veterans Alliance charitable foundation."),
+        crumbs=[(UE("Звітність", "Reports"), None)])
+    for dd in DIRECTIONS:
+        de = den(dd)
+        M[f"napryamky/{dd['slug']}.html"] = dict(kind="direction", t=UE(dd["title"], de["title"]),
+            d=UE(seo.cut(clean(dd["short"])), seo.cut(de["short"])), og=dd["cover"],
+            crumbs=[(UE("Діяльність", "Our work"), "dialnist.html"), (UE(dd["title"], de["title"]), None)])
+    for n in NEWS:
+        ne = nen(n); cat = n["cats"][0]
+        M[f"novyny/{n['slug']}.html"] = dict(kind="article", t=UE(clean(n["title"]), ne["title"]), st=UE(*SHORT[n["img"]]),
+            d=UE(seo.cut(desc_src(n)), seo.cut(desc_src(n, True))), og=n["img"], date=n["date"],
+            section=UE(CATS[cat], CATS_EN[cat]), img_full=f"img/{n['img']}.webp", words=words(n["body"]),
+            crumbs=[(UE("Новини", "News"), "novyny.html"), (UE(clean(n["title"]), ne["title"]), None)])
+    for path, m in M.items():
+        m["og_path_uk"] = f"img/og/{m['og']}.jpg" if m.get("og") else D("uk")
+        m["og_path_en"] = f"img/og/{m['og']}.jpg" if m.get("og") else D("en")
+    return M
+
+def og_crop(key):
+    """Обкладинка 1200×630 для соцмереж і пошуку з фото сторінки."""
+    from PIL import Image
+    out = os.path.join(DIST, "img", "og", key + ".jpg")
+    if os.path.exists(out): return
+    src = os.path.join(DIST, "img", key + ".webp")
+    im = Image.open(src).convert("RGB"); w, h = im.size
+    tw, th = 1200, 630
+    if w / h > tw / th:
+        nw = int(h * tw / th); x = (w - nw) // 2; im = im.crop((x, 0, x + nw, h))
+    else:
+        nh = int(w * th / tw); y = max(0, int((h - nh) * 0.3)); im = im.crop((0, y, w, y + nh))
+    im = im.resize((tw, th), Image.LANCZOS)
+    im.save(out, "JPEG", quality=84, optimize=True, progressive=True)
+
+def to_en_tree(html_text):
+    """Сторінка для /en/: файли сайту лежать на рівень вище."""
+    return re.sub(r'(?<=["\s,])((?:\.\./)*)(?=(?:img/|assets/|favicon\.ico|site\.webmanifest))', r"../\1", html_text)
+
+def p_404():
+    R = seo.SITE + "/"
+    body = f'''<section class="phero"><div class="wrap">
+<h1 class="t-h1">{L("Такої сторінки немає", "This page does not exist")}</h1>
+<p class="t-lead">{L("Можливо, адреса змінилася або в ній помилка. Почніть з головної або перегляньте новини.", "The address may have changed or contain a typo. Start from the home page or browse the news.")}</p>
+<div class="hero-act" style="margin-top:32px"><a class="btn btn-blue" href="{R}index.html">{L("На головну", "Home page")}</a><a class="btn btn-line" href="{R}novyny.html">{L("Новини", "News")}</a></div>
+</div></section>'''
+    return page(R, "", "", "", body)
+
 def build():
-    for sub in ("assets", "napryamky", "novyny"):
+    global LANG, META
+    for sub in ("assets", "napryamky", "novyny", "en/napryamky", "en/novyny", "img/og"):
         os.makedirs(os.path.join(DIST, sub), exist_ok=True)
     st = os.path.join(HERE, "static")
     with open(os.path.join(DIST, "assets", "style.css"), "w") as f:
         f.write(open(os.path.join(st, "style.css")).read() + "\n" + open(os.path.join(st, "components.css")).read())
     shutil.copy(os.path.join(st, "site.js"), os.path.join(DIST, "assets", "site.js"))
-    out = {"index.html": p_home(), "dialnist.html": p_directions(), "pro-nas.html": p_about(), "novyny.html": p_news(),
-           "pidtrymaty.html": p_support(), "kontakty.html": p_contacts(), "zvitnist.html": p_reports()}
-    for dd in DIRECTIONS: out[f"napryamky/{dd['slug']}.html"] = p_direction(dd)
-    for i, n in enumerate(NEWS): out[f"novyny/{n['slug']}.html"] = p_article(i, n)
-    for k, v in out.items():
-        with open(os.path.join(DIST, k), "w") as f: f.write(v)
-    print(len(out), "pages")
+    META = seo_meta()
+    for m in META.values():
+        if m.get("og"): og_crop(m["og"])
+    makers = {"index.html": p_home, "dialnist.html": p_directions, "pro-nas.html": p_about, "novyny.html": p_news,
+              "pidtrymaty.html": p_support, "kontakty.html": p_contacts, "zvitnist.html": p_reports}
+    for dd in DIRECTIONS: makers[f"napryamky/{dd['slug']}.html"] = (lambda dd=dd: p_direction(dd))
+    for i, n in enumerate(NEWS): makers[f"novyny/{n['slug']}.html"] = (lambda i=i, n=n: p_article(i, n))
+    count = 0
+    for lang in ("uk", "en"):
+        LANG = lang
+        for path, fn in makers.items():
+            CUR["path"] = path
+            m = META[path]; m["og_path"] = m["og_path_" + lang]
+            out = fn()
+            target = path if lang == "uk" else "en/" + path
+            if lang == "en": out = to_en_tree(out)
+            with open(os.path.join(DIST, target), "w") as f: f.write(out)
+            count += 1
+    # 404: one page, absolute links, never indexed
+    LANG = "uk"; CUR["path"] = "404.html"
+    META["404.html"] = dict(kind="page", index=False, alternates=False, jsonld=False, t=UE("Сторінку не знайдено", "Page not found"),
+                            d=UE("Такої сторінки немає на сайті Альянсу Ветеранів.", "This page does not exist on the Veterans Alliance website."),
+                            og_path="img/og/og-default-uk.jpg")
+    with open(os.path.join(DIST, "404.html"), "w") as f: f.write(p_404())
+    # sitemap, robots, rss, manifest
+    pages = {k: v for k, v in META.items() if k != "404.html"}
+    with open(os.path.join(DIST, "sitemap.xml"), "w") as f: f.write(seo.sitemap(pages))
+    with open(os.path.join(DIST, "robots.txt"), "w") as f: f.write(seo.robots())
+    for lang in ("uk", "en"):
+        items = [(META[f"novyny/{n['slug']}.html"]["t"][lang], f"novyny/{n['slug']}.html", n["date"], META[f"novyny/{n['slug']}.html"]["d"][lang]) for n in NEWS]
+        with open(os.path.join(DIST, ("en/" if lang == "en" else "") + "rss.xml"), "w") as f: f.write(seo.rss(items, lang))
+    with open(os.path.join(DIST, "site.webmanifest"), "w") as f: f.write(seo.manifest())
+    print(count, "pages", "(prod)" if seo.PROD else "(preview, noindex)", seo.SITE)
 
 if __name__ == "__main__":
     build()

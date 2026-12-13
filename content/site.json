@@ -24,14 +24,27 @@
   "partnership": "partnership@veterans-alliance.org",
   "phone": "+38 098 265 90 51",
   "tel": "+380982659051",
-  "instagram": "https://www.instagram.com/veterans__alliance",
-  "facebook": "https://www.facebook.com/profile.php?id=61566555586932",
-  "linkedin": "https://www.linkedin.com/company/veterans-alliance-ukraine",
-  "youtube": "https://www.youtube.com/watch?v=4ZjQpsnVt4k",
   "address": {
    "uk": "вул. Басейна, 5Б, Київ, 01024",
    "en": "01024, 5B Baseina St, Kyiv, Ukraine"
-  }
+  },
+  "socials": [
+   {
+    "type": "facebook",
+    "url": "https://www.facebook.com/profile.php?id=61566555586932",
+    "hidden": false
+   },
+   {
+    "type": "instagram",
+    "url": "https://www.instagram.com/veterans__alliance",
+    "hidden": false
+   },
+   {
+    "type": "linkedin",
+    "url": "https://www.linkedin.com/company/veterans-alliance-ukraine",
+    "hidden": false
+   }
+  ]
  },
  "footer": {
   "years": "2024–2027"
@@ -1396,5 +1409,9 @@
     ]
    }
   }
+ },
+ "video": {
+  "url": "https://www.youtube.com/watch?v=4ZjQpsnVt4k",
+  "img": "video"
  }
 }

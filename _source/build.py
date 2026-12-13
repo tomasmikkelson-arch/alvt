@@ -163,8 +163,17 @@ SOC = {
  "instagram": '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor"/>',
  "linkedin": '<path fill="currentColor" d="M4.5 9h3v11h-3zM6 3.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10 9h2.9v1.5c.4-.8 1.5-1.7 3.1-1.7 3.2 0 3.8 2.1 3.8 4.8V20h-3v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H10z"/>',
 }
+SOC.update({
+ "youtube": '<path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/>',
+ "telegram": '<path fill="currentColor" d="M20.7 4.3 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.7 5.3c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.2-2.2 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.1c.3-1.3-.5-1.8-1.5-1.4zM9.5 14.3l8.4-7.6-6.7 8.6-.3 3.2z"/>',
+ "tiktok": '<path fill="currentColor" d="M16.6 3h-3.2v12.4a2.8 2.8 0 1 1-2-2.7V9.5a6 6 0 1 0 5.2 5.9V9.1a7.6 7.6 0 0 0 4.4 1.4V7.3a4.4 4.4 0 0 1-4.4-4.3z"/>',
+ "x": '<path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/>',
+ "threads": '<path fill="currentColor" d="M16.6 11.2c-.1-.1-.2-.1-.3-.2-.2-2.9-1.8-4.6-4.5-4.6-1.6 0-3 .7-3.8 2l1.5 1c.6-.9 1.5-1.1 2.3-1.1 1 0 1.7.3 2.1.9.3.4.5 1 .6 1.7-.8-.1-1.7-.2-2.6-.1-2.6.2-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.7 2.8.7 1.4-.1 2.5-.6 3.2-1.6.6-.7.9-1.7 1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 3-1 4.5-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5C4.3 17.4 3.7 15.1 3.6 12c.1-3.1.7-5.4 1.9-6.9C6.8 3.5 8.8 2.7 11.4 2.6c2.6 0 4.6.9 6 2.5.7.8 1.2 1.8 1.5 3l1.8-.5c-.4-1.4-1-2.7-1.9-3.7C17 1.9 14.6.8 11.4.8 8.2.8 5.8 1.9 4.2 3.9 2.8 5.7 2 8.4 1.9 12c.1 3.6.9 6.3 2.3 8.1 1.6 2 4 3.1 7.2 3.1 2.8 0 4.8-.8 6.4-2.4 2.1-2.1 2.1-4.8 1.4-6.4-.5-1.2-1.4-2.1-2.6-2.7zm-4.4 4.2c-1.1.1-2.2-.4-2.3-1.4 0-.7.5-1.6 2.5-1.7.8 0 1.5 0 2.1.2-.2 2.4-1.3 2.9-2.3 2.9z"/>',
+ "whatsapp": '<path fill="currentColor" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3a8.1 8.1 0 1 1 6.7 3.6zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.2z"/>',
+})
+SOC_NAMES = {"facebook": "Facebook", "instagram": "Instagram", "linkedin": "LinkedIn", "youtube": "YouTube", "telegram": "Telegram", "tiktok": "TikTok", "x": "X", "threads": "Threads", "whatsapp": "WhatsApp"}
 def socials(cls="soc"):
-    return f'<div class="{cls}">' + "".join(f'<a href="{CONTACTS[k]}" rel="noopener" aria-label="{k.capitalize()}"><svg viewBox="0 0 24 24" aria-hidden="true">{v}</svg></a>' for k, v in SOC.items()) + "</div>"
+    return f'<div class="{cls}">' + "".join(f'<a href="{x["url"]}" rel="noopener" aria-label="{SOC_NAMES.get(x["type"], x["type"])}"><svg viewBox="0 0 24 24" aria-hidden="true">{SOC[x["type"]]}</svg></a>' for x in SOCIALS if x.get("type") in SOC) + "</div>"
 
 def u_news(n, R): return f"{R}novyny/{n['slug']}.html"
 def u_dir(dd, R): return f"{R}napryamky/{dd['slug']}.html"
@@ -359,7 +368,7 @@ def p_home():
 <section class="band inkband"><div class="wrap video">
 <div class="rv"><h2 class="t-h2">{L("Ветерани для людей", "Veterans for people")}</h2>
 <p class="t-lead" style="margin-top:20px">{L("Головний принцип нашої організації. Подивіться відео про те, як працює «Альянс Ветеранів».", "The main principle of our organization. Watch a video about how Veterans Alliance works.")}</p></div>
-<a class="vthumb rv" data-d="80" data-yt="4ZjQpsnVt4k" href="{CONTACTS["youtube"]}" rel="noopener">{media("video", R, "Ветерани-учасники програми адаптивного гірськолижного спорту на схилі", mode="natural")}
+<a class="vthumb rv" data-d="80" data-yt="{VIDEO_ID}" href="{CONTACTS["youtube"] or "#"}" rel="noopener">{media(VIDEO.get("img") or "video", R, "Ветерани-учасники програми адаптивного гірськолижного спорту на схилі", mode="natural")}
 <span class="play"><i>{ic("play")}</i>{L("Дивитися відео", "Watch the video")}</span></a>
 </div></section>
 
@@ -447,12 +456,20 @@ def p_news():
 <div class="cards">{cards}</div></div></section>{cta(R)}'''
     return page(R, "Новини, Альянс Ветеранів", "News, Veterans Alliance", "Новини громадської організації «Альянс Ветеранів»", body, "novyny.html")
 
+def inl(t, en=False):
+    """Текст абзацу: **жирний**, *курсив*; усе інше екранується."""
+    t = E(t if en else clean(t))
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+    return t
 def prose(body, en=False):
     out = []
     for b in body:
-        if isinstance(b, str): out.append(f"<p>{E(b if en else clean(b))}</p>")
-        elif "list" in b: out.append(f'<h3>{E(b["list"])}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in b["items"])}</ul>')
-        elif "quote" in b: out.append(f'<blockquote><p>{"“" if en else "«"}{E(b["quote"])}{"”" if en else "»"}</p><cite>{E(b["who"])}</cite></blockquote>')
+        if isinstance(b, str): out.append(f"<p>{inl(b, en)}</p>")
+        elif "items" in b:
+            tag = "ol" if b.get("ordered") else "ul"
+            out.append((f'<h3>{inl(b["list"], en)}</h3>' if b.get("list") else "") + f'<{tag}>{"".join(f"<li>{inl(x, en)}</li>" for x in b["items"])}</{tag}>')
+        elif "quote" in b: out.append(f'<blockquote><p>{inl(b["quote"], en)}</p>' + (f'<cite>{inl(b["who"], en)}</cite>' if b.get("who") else "") + '</blockquote>')
     return "".join(out)
 
 def words(body):
@@ -599,7 +616,7 @@ SEO_C = {
     "general": CONTACTS["general"], "media": CONTACTS["media"], "partnership": CONTACTS["partnership"], "tel": CONTACTS["tel"],
     "street_uk": "вул. Басейна, 5Б", "city_uk": "Київ", "street_en": "5B Baseina St", "city_en": "Kyiv", "zip": "01024",
     "mission": {"uk": MISSION, "en": MISSION_EN},
-    "same_as": [CONTACTS["instagram"], CONTACTS["facebook"], CONTACTS["linkedin"]],
+    "same_as": [x["url"] for x in SOCIALS],
 }
 
 def UE(uk, en): return {"uk": uk, "en": en}
@@ -636,7 +653,7 @@ def desc_src(n, en=False):
             if len(b) > len(out): out = b
             continue
         out = out.rstrip() + ("" if out.rstrip()[-1:] in ".!?…" else ".") + " " + b
-    return clean(out)
+    return clean(re.sub(r"\*+", "", out))
 
 def seo_meta():
     """Заголовки, описи, картинки для соцмереж і хлібні крихти для кожної сторінки."""
@@ -747,6 +764,10 @@ def build():
         for f in glob.glob(os.path.join(DIST, sub + "novyny", "*.html")):
             if os.path.relpath(f, os.path.join(DIST, sub)).replace(os.sep, "/") not in keep:
                 os.remove(f)
+    # зменшені копії фото, оригінал яких видалили в панелі
+    for f in glob.glob(os.path.join(DIST, "img", "up", "**", "*-[49][86]0.webp"), recursive=True):
+        base = re.sub(r"-(480|960)\.webp$", "", f)
+        if not glob.glob(glob.escape(base) + ".*"): os.remove(f)
     count = 0
     for lang in ("uk", "en"):
         LANG = lang

@@ -20,6 +20,7 @@ const SITE_ROOT = '../';
 let token = sessionStorage.getItem('zg-t') || '';
 let data = null, loadedSha = null, original = '';
 let pending = new Map(); // path -> {blob, base64?}
+let deletes = new Set(); // шляхи файлів, які прибрати з репозиторію
 let previews = new Map(); // key -> objectURL
 let view = 'home';
 let lastActivity = Date.now();
@@ -35,7 +36,7 @@ function h(tag, attrs, ...kids) {
     else if (k === 'checked') el.checked = !!v;
     else el.setAttribute(k, v === true ? '' : String(v));
   }
-  for (const c of kids.flat()) {
+  for (const c of kids.flat(Infinity)) {
     if (c === null || c === undefined || c === false) continue;
     el.append(c instanceof Node ? c : document.createTextNode(String(c)));
   }
@@ -83,6 +84,7 @@ async function publish() {
       const b = await gh(`/repos/${REPO}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: f.base64 || await blobB64(f.blob), encoding: 'base64' }) });
       tree.push({ path, mode: '100644', type: 'blob', sha: b.sha });
     }
+    for (const path of deletes) if (!pending.has(path)) tree.push({ path, mode: '100644', type: 'blob', sha: null });
     const json = JSON.stringify(data, null, 1) + '\n';
     const jb = await gh(`/repos/${REPO}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: utf8b64(json), encoding: 'base64' }) });
     tree.push({ path: CONTENT, mode: '100644', type: 'blob', sha: jb.sha });
@@ -90,7 +92,7 @@ async function publish() {
     const c = await gh(`/repos/${REPO}/git/commits`, { method: 'POST', body: JSON.stringify({ message: 'Панель: оновлено вміст сайту', tree: t.sha, parents: [head.sha] }) });
     await gh(`/repos/${REPO}/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: c.sha }) });
     const after = await gh(`/repos/${REPO}/contents/${CONTENT}?ref=${c.sha}`);
-    loadedSha = after.sha; original = JSON.stringify(data); pending.clear(); markDirty();
+    loadedSha = after.sha; original = JSON.stringify(data); pending.clear(); deletes.clear(); markDirty();
     toast('Збережено. Сайт оновиться приблизно за 2–3 хвилини.', 'ok');
   } catch (e) {
     if (e.message !== '401') toast('Помилка збереження: ' + e.message, 'bad');
@@ -148,11 +150,11 @@ function imgUrl(key) {
 const okUrl = v => !v || /^(https:\/\/|http:\/\/|mailto:|tel:)/i.test(v) || /^(novyny|napryamky|files)\/[\w.\-/]+$/.test(v) || /^[a-z0-9-]+\.html(#[\w-]+)?$/.test(v);
 const okEmail = v => /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v);
 function markDirty() {
-  const n = (JSON.stringify(data) !== original ? 1 : 0) + pending.size;
+  const n = (JSON.stringify(data) !== original ? 1 : 0) + pending.size + deletes.size;
   const d = document.getElementById('dirty');
   if (d) { d.textContent = n ? 'Є незбережені зміни' : 'Усе збережено'; d.classList.toggle('on', !!n); }
 }
-window.addEventListener('beforeunload', e => { if (data && (JSON.stringify(data) !== original || pending.size)) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (data && (JSON.stringify(data) !== original || pending.size || deletes.size)) { e.preventDefault(); e.returnValue = ''; } });
 ['pointerdown', 'keydown'].forEach(t => window.addEventListener(t, () => { lastActivity = Date.now(); }, { passive: true }));
 setInterval(() => { if (token && Date.now() - lastActivity > IDLE_MS) logout('Сесію завершено через бездіяльність.'); }, 60000);
 
@@ -235,7 +237,7 @@ function imagePicker(obj, key, folder, o = {}) {
     const f = file.files[0]; if (!f) return;
     try {
       const r = await addImage(f, folder, { webp: webp.checked, logo: o.logo });
-      obj[key] = r.key; img.src = imgUrl(r.key);
+      const old = obj[key]; obj[key] = r.key; img.src = imgUrl(r.key); forgetImage(old);
       info.textContent = `${r.w}×${r.h}, ${r.ext.toUpperCase()}, ${fmtSize(r.blob.size)}` + (o.orient ? (r.h > r.w * 0.83 ? '. Фото вертикальне: на сторінці новини стане поруч із текстом.' : '. Фото горизонтальне: на сторінці новини стане під заголовком.') : '');
       markDirty(); o.on && o.on();
     } catch (e) { toast(e.message, 'bad'); }
@@ -248,6 +250,176 @@ function imagePicker(obj, key, folder, o = {}) {
         ? 'Логотип автоматично зменшується до 600 px за довшою стороною, на сайті він підлаштовується під розмір інших логотипів. Краще PNG або WebP з прозорим тлом.'
         : 'WebP важить у 2–4 рази менше за JPG при тій самій якості, тож сторінка відкривається швидше, особливо з телефона. Великі фото зменшуються до 2400 px, цього вистачає для будь-якого екрана. Без галочки фото завантажиться як є.'),
       info)));
+}
+/* ---------- модальне підтвердження ---------- */
+function ask(title, msg, okText, danger) {
+  return new Promise(res => {
+    const close = v => { bg.remove(); document.removeEventListener('keydown', key); res(v); };
+    const key = e => { if (e.key === 'Escape') close(false); };
+    const ok = h('button', { class: 'btn ' + (danger ? 'danger' : 'primary'), onclick: () => close(true) }, okText);
+    const bg = h('div', { class: 'modal-bg', onclick: e => { if (e.target === bg) close(false); } },
+      h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true' }, h('h2', {}, title), h('p', {}, msg),
+        h('div', { class: 'actions end' }, h('button', { class: 'btn ghost', onclick: () => close(false) }, 'Скасувати'), ok)));
+    document.addEventListener('keydown', key); document.body.append(bg); ok.focus();
+  });
+}
+/* файли, на які більше ніщо не посилається, прибираються з репозиторію разом зі збереженням */
+function forgetFile(path) {
+  if (!path || !/^(img\/up|files\/reports)\/[\w.\-/]+$/.test(path) || path.includes('..')) return;
+  if (pending.has(path)) pending.delete(path); else deletes.add(path);
+}
+function forgetImage(key) {
+  if (!key || !(data.img[key] || '').startsWith('@')) return;
+  const json = JSON.stringify({ ...data, img: {} });
+  if (json.includes('"' + key + '"')) return; // ще використовується в іншому місці
+  forgetFile('img/' + data.img[key].slice(1)); delete data.img[key];
+  if (previews.has(key)) { URL.revokeObjectURL(previews.get(key)); previews.delete(key); }
+}
+function itemName(it) {
+  const pick = v => typeof v === 'string' ? v : v && (v.uk || v.en);
+  const t = pick(it.title) || pick(it.name) || (it.n !== undefined && (it.n + (pick(it.suf) || '') + ' ' + (pick(it.text) || ''))) || (it.type && (SOC_TYPES.find(x => x[0] === it.type) || [0, it.type])[1]) || '';
+  return String(t).trim().slice(0, 90) || 'Без назви';
+}
+function delButton(arr, i, what, rerender, after) {
+  return h('button', { class: 'iconbtn del', title: 'Видалити', 'aria-label': 'Видалити', onclick: async e => {
+    e.stopPropagation();
+    const ok = await ask('Видалити ' + what + '?', '«' + itemName(arr[i]) + '» зникне з сайту і з панелі після збереження. Якщо хочете лише тимчасово прибрати, вимкніть «Показувати на сайті».', 'Видалити', true);
+    if (!ok) return;
+    const [it] = arr.splice(i, 1); after && after(it);
+    ['img'].forEach(k => it[k] && forgetImage(it[k]));
+    openSet.clear(); markDirty(); rerender();
+  } }, h('span', { class: 'bin', 'aria-hidden': 'true' }));
+}
+/* ---------- вибір дати ---------- */
+const MONTHS = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+const MGEN = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+function dateField(label, obj, key) {
+  const fmt = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? `${+m[3]} ${MGEN[+m[2] - 1]} ${m[1]}` : 'Оберіть дату'; };
+  const btn = h('button', { type: 'button', class: 'datebtn' }, h('span', { class: 'cal-ic', 'aria-hidden': 'true' }), h('span', {}, fmt(obj[key])));
+  let pop = null;
+  const close = () => { if (pop) { pop.remove(); pop = null; document.removeEventListener('pointerdown', outside, true); } };
+  const outside = e => { if (pop && !pop.contains(e.target) && !btn.contains(e.target)) close(); };
+  const open = () => {
+    if (pop) return close();
+    const cur = /^\d{4}-\d{2}-\d{2}$/.test(obj[key] || '') ? obj[key] : iso();
+    let y = +cur.slice(0, 4), m = +cur.slice(5, 7) - 1;
+    pop = h('div', { class: 'datepop' });
+    const draw = () => {
+      clear(pop);
+      const grid = h('div', { class: 'dgrid' }, ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'].map(d => h('b', {}, d)));
+      const first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+      for (let i = 0; i < first; i++) grid.append(h('span'));
+      for (let d = 1; d <= days; d++) {
+        const v = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        grid.append(h('button', { type: 'button', class: (v === obj[key] ? 'on ' : '') + (v === iso() ? 'today' : ''), onclick: () => { obj[key] = v; btn.lastChild.textContent = fmt(v); markDirty(); close(); } }, d));
+      }
+      pop.append(h('div', { class: 'dhead' },
+        h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Попередній місяць', onclick: () => { if (--m < 0) { m = 11; y--; } draw(); } }, '‹'),
+        h('span', {}, MONTHS[m] + ' ' + y),
+        h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Наступний місяць', onclick: () => { if (++m > 11) { m = 0; y++; } draw(); } }, '›')),
+        grid, h('div', { class: 'actions dfoot' }, h('button', { type: 'button', class: 'btn small ghost', onclick: () => { obj[key] = iso(); btn.lastChild.textContent = fmt(obj[key]); markDirty(); close(); } }, 'Сьогодні')));
+    };
+    draw(); btn.after(pop); document.addEventListener('pointerdown', outside, true);
+  };
+  btn.addEventListener('click', open);
+  return h('div', { class: 'field datefield' }, h('label', {}, label), btn);
+}
+/* ---------- редактор тексту новини ---------- */
+// формат у site.json: абзац = рядок з **жирним** і *курсивом*; {list, items, ordered}; {quote, who}
+function inlineNodes(t) {
+  const out = []; const re = /\*\*(.+?)\*\*|(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])/g; let last = 0, m;
+  while ((m = re.exec(t))) { if (m.index > last) out.push(t.slice(last, m.index)); out.push(m[1] !== undefined ? h('strong', {}, m[1]) : h('em', {}, m[2])); last = re.lastIndex; }
+  if (last < t.length) out.push(t.slice(last)); return out;
+}
+function inlineText(node) {
+  let s = '';
+  node.childNodes.forEach(c => {
+    if (c.nodeType === 3) s += c.nodeValue;
+    else if (c.nodeType === 1) {
+      const tg = c.tagName; const inner = inlineText(c);
+      if (tg === 'BR') s += ' ';
+      else if ((tg === 'B' || tg === 'STRONG') && inner.trim()) s += '**' + inner.trim() + '** ';
+      else if ((tg === 'I' || tg === 'EM') && inner.trim()) s += '*' + inner.trim() + '* ';
+      else s += inner;
+    }
+  });
+  return s.replace(/\s+/g, ' ').replace(/\*\* ([.,;:!?»)])/g, '**$1').replace(/\* ([.,;:!?»)])/g, '*$1');
+}
+function bodyToDom(body) {
+  const nodes = (body || []).map(b => {
+    if (typeof b === 'string') return h('p', {}, inlineNodes(b));
+    if (b.items) {
+      const l = h(b.ordered ? 'ol' : 'ul', {}, b.items.map(i => h('li', {}, inlineNodes(i))));
+      return b.list ? [h('p', {}, h('strong', {}, b.list.replace(/:$/, '') + ':')), l] : l;
+    }
+    if (b.quote !== undefined) return h('blockquote', {}, h('p', {}, inlineNodes(b.quote)), h('p', { class: 'who' }, inlineNodes(b.who || '')));
+    return null;
+  }).flat().filter(Boolean);
+  return nodes.length ? nodes : [h('p', {}, h('br'))];
+}
+function domToBody(ed) {
+  const out = [];
+  ed.childNodes.forEach(n => {
+    if (n.nodeType === 3) { const t = n.nodeValue.trim(); if (t) out.push(t); return; }
+    if (n.nodeType !== 1) return;
+    if (n.tagName === 'UL' || n.tagName === 'OL') {
+      const items = [...n.querySelectorAll('li')].map(li => inlineText(li).trim()).filter(Boolean);
+      if (!items.length) return;
+      const prev = out[out.length - 1], m = typeof prev === 'string' && /^\*\*([^*]+?):?\*\*:?$/.exec(prev.trim());
+      if (m) out.pop();
+      out.push({ list: m ? m[1] : '', items, ordered: n.tagName === 'OL' });
+    } else if (n.tagName === 'BLOCKQUOTE') {
+      const ps = [...n.children]; const whoEl = n.querySelector('.who');
+      const q = ps.filter(p => p !== whoEl).map(inlineText).join(' ').trim();
+      if (q) out.push({ quote: q, who: whoEl ? inlineText(whoEl).trim() : '' });
+    } else { const t = inlineText(n).trim(); if (t) out.push(t); }
+  });
+  return out;
+}
+function editor(label, lang, obj) {
+  const ed = h('div', { class: 'rte', contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': label + ' ' + lang, spellcheck: 'true', lang: lang === 'UA' ? 'uk' : 'en' });
+  ed.append(...bodyToDom(obj.v));
+  const sync = () => { obj.v = domToBody(ed); obj.on && obj.on(obj.v); markDirty(); };
+  const block = () => { let n = getSelection().anchorNode; if (!n || !ed.contains(n)) return null; while (n && n.parentNode !== ed) n = n.parentNode; return n; };
+  const textOf = b => b.tagName === 'UL' || b.tagName === 'OL' ? [...b.children].map(li => [...li.childNodes]) : b.tagName === 'BLOCKQUOTE' ? [[...b.children].flatMap(p => [...p.childNodes])] : [[...b.childNodes]];
+  const place = el => { const r = document.createRange(); r.selectNodeContents(el); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  const setBlock = kind => {
+    ed.focus(); const b = block(); if (!b || b.nodeType !== 1) return;
+    const parts = textOf(b); let nw;
+    if (kind === 'p') { nw = parts.map(ch => h('p', {}, ch.length ? ch : h('br'))); }
+    else if (kind === 'quote') { nw = [h('blockquote', {}, h('p', {}, parts.flat().length ? parts.flat() : h('br')), h('p', { class: 'who' }))]; }
+    else { const tag = kind; if (b.tagName === tag.toUpperCase()) nw = parts.map(ch => h('p', {}, ch.length ? ch : h('br'))); else nw = [h(tag, {}, parts.map(ch => h('li', {}, ch.length ? ch : h('br'))))]; }
+    b.replaceWith(...nw); place(nw[nw.length - 1].lastElementChild && kind === 'quote' ? nw[0].firstChild : nw[nw.length - 1]); sync();
+  };
+  const tb = (txt, title, fn, cls) => h('button', { type: 'button', class: 'tb ' + (cls || ''), title, 'aria-label': title, onmousedown: e => e.preventDefault(), onclick: fn }, txt);
+  const bar = h('div', { class: 'rte-bar' },
+    tb('B', 'Жирний (Ctrl+B)', () => { ed.focus(); document.execCommand('bold'); sync(); }, 'b'),
+    tb('I', 'Курсив (Ctrl+I)', () => { ed.focus(); document.execCommand('italic'); sync(); }, 'i'),
+    h('span', { class: 'sep' }),
+    tb('Абзац', 'Звичайний абзац', () => setBlock('p')),
+    tb('• Список', 'Маркований список', () => setBlock('ul')),
+    tb('1. Список', 'Нумерований список', () => setBlock('ol')),
+    tb('« Цитата', 'Цитата: перший рядок текст, другий автор', () => setBlock('quote')));
+  try { document.execCommand('defaultParagraphSeparator', false, 'p'); document.execCommand('styleWithCSS', false, false); } catch (e) {}
+  ed.addEventListener('input', () => {
+    [...ed.childNodes].forEach(n => { if (n.nodeType === 3 && n.nodeValue.trim()) { const p = h('p'); n.replaceWith(p); p.append(n); place(p); } if (n.nodeType === 1 && n.tagName === 'DIV') { const p = h('p', {}, [...n.childNodes]); n.replaceWith(p); place(p); } });
+    if (!ed.firstChild) ed.append(h('p', {}, h('br')));
+    sync();
+  });
+  ed.addEventListener('paste', e => { e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t); });
+  ed.addEventListener('drop', e => e.preventDefault());
+  ed.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.shiftKey) return;
+    const b = block(); if (!b || b.tagName !== 'BLOCKQUOTE') return;
+    e.preventDefault();
+    let n = getSelection().anchorNode; while (n && n.parentNode !== b) n = n.parentNode;
+    let who = b.querySelector('.who');
+    if (n && n !== who) { if (!who) { who = h('p', { class: 'who' }); b.append(who); } place(who); }
+    else { const p = h('p', {}, h('br')); b.after(p); place(p); }
+    sync();
+  });
+  ed.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['b', 'i', 'u'].includes(e.key.toLowerCase())) { e.preventDefault(); if (e.key.toLowerCase() !== 'u') { document.execCommand(e.key.toLowerCase() === 'b' ? 'bold' : 'italic'); sync(); } } });
+  return h('div', { class: 'field' }, h('label', {}, h('span', {}, h('span', { class: 'lang' }, lang), label)), h('div', { class: 'rte-wrap' }, bar, ed));
 }
 function moveButtons(arr, i, rerender) {
   return h('span', { class: 'actions' },
@@ -272,7 +444,8 @@ const head = (thumb, title, sub, item, extra, logo) => [
 /* ---------- розділи ---------- */
 const VIEWS = {
   home: ['Головна: Моменти', renderGallery],
-  facts: ['Головна: цифри', renderFacts],
+  video: ['Головна: Відео', renderVideo],
+  facts: ['Головна: Цифри', renderFacts],
   partners: ['Партнери і донори', renderPartners],
   news: ['Новини', renderNews],
   people: ['Люди', renderPeople],
@@ -288,10 +461,10 @@ function renderGallery(main) {
   const newsOpts = [['', 'Без посилання'], ...data.news.map(n => ['novyny/' + n.slug + '.html', (n.date || '') + '  ' + (n.title.uk || '').slice(0, 70)])];
   main.append(h('div', { class: 'toolbar' }, h('button', { class: 'btn primary', onclick: () => { data.gallery.unshift({ img: '', title: U(), date: iso(), href: '', hidden: false }); openSet.add('g0'); markDirty(); re(); } }, '+ Додати фото')));
   const list = h('div', { class: 'list' });
-  data.gallery.forEach((g, i) => list.append(card('g' + i, head(g.img, g.title.uk, g.date, g, moveButtons(data.gallery, i, re)), () => [
+  data.gallery.forEach((g, i) => list.append(card('g' + i, head(g.img, g.title.uk, g.date, g, [moveButtons(data.gallery, i, re), delButton(data.gallery, i, 'фото з «Моментів»', re)]), () => [
     imagePicker(g, 'img', 'gallery', { on: re }),
     bi('Підпис', g, 'title', { max: 110, hint: 'Коротко, до 110 символів' }),
-    h('div', { class: 'row2' }, text('Дата', g, 'date', { type: 'date' }),
+    h('div', { class: 'row2' }, dateField('Дата', g, 'date'),
       select('Куди веде фото', { v: newsOpts.some(o => o[0] === g.href) ? g.href : '' }, 'v', newsOpts, null)),
     text('Або власне посилання', g, 'href', { type: 'url', ph: 'https://…', check: okUrl, hint: 'Новину можна обрати вище, тоді це поле заповниться саме' }),
     showToggle(g, re)
@@ -305,10 +478,11 @@ function renderFacts(main) {
   const re = () => renderView();
   const srcOpts = [['', 'Без посилання'], ...data.news.map(n => ['news/' + n.slug, 'Новина: ' + (n.title.uk || '').slice(0, 60)]), ...(data.raw.DIRECTIONS || []).map(d => ['directions/' + d.slug, 'Напрям: ' + d.title])];
   main.append(h('h1', {}, 'Що вже зроблено'), h('p', { class: 'lead' }, 'Цифри на головній. Число набігає від нуля, коли блок зʼявляється на екрані. Найкраще виглядають 3–4 цифри.'),
-    h('div', { class: 'toolbar' }, h('button', { class: 'btn primary', onclick: () => { data.facts.push({ n: 0, suf: U('+', '+'), text: U(), src: '', hidden: false }); openSet.add('f' + (data.facts.length - 1)); markDirty(); re(); } }, '+ Додати цифру')));
+    h('div', { class: 'toolbar' }, h('button', { class: 'btn primary', onclick: () => { data.facts.push({ n: 0, suf: U('', ''), text: U(), src: '', hidden: false }); openSet.add('f' + (data.facts.length - 1)); markDirty(); re(); } }, '+ Додати цифру')));
   const list = h('div', { class: 'list' });
-  data.facts.forEach((f, i) => list.append(card('f' + i, head(undefined, (f.n ?? '') + (f.suf.uk || '') + '  ' + (f.text.uk || ''), '', f, moveButtons(data.facts, i, re)), () => [
-    h('div', { class: 'row2' }, text('Число', f, 'n', { type: 'number', hint: 'Тільки цифри, наприклад 160' }), bi('Після числа', f, 'suf', { hint: 'Наприклад «+» або «-й»' })),
+  data.facts.forEach((f, i) => list.append(card('f' + i, head(undefined, (f.n ?? '') + (f.suf.uk || '') + '  ' + (f.text.uk || ''), '', f, [moveButtons(data.facts, i, re), delButton(data.facts, i, 'цифру', re)]), () => [
+    text('Число', f, 'n', { type: 'number', hint: 'Тільки цифри, наприклад 160' }),
+    bi('Після числа (необовʼязково)', f, 'suf', { max: 4, hint: 'Знак одразу після числа: 160 і «+» дадуть «160+», 1 і «-й» дадуть «1-й». Якщо нічого не треба, лишіть порожнім', hintEn: 'Англійською, наприклад «+» або «st». Можна лишити порожнім' }),
     bi('Підпис', f, 'text', { max: 90 }),
     select('Джерело (посилання під цифрою)', f, 'src', srcOpts),
     showToggle(f, re)
@@ -321,7 +495,7 @@ function renderPartners(main) {
   main.append(h('h1', {}, 'Партнери і донори'), h('p', { class: 'lead' }, 'Сітка логотипів на головній. Логотип будь-якого розміру підлаштується під решту. Якщо останній логотип лишається в рядку сам, він займе весь рядок.'),
     h('div', { class: 'toolbar' }, h('button', { class: 'btn primary', onclick: () => { data.partners.push({ name: U(), url: '', img: '', hidden: false }); openSet.add('p' + (data.partners.length - 1)); markDirty(); re(); } }, '+ Додати партнера')));
   const list = h('div', { class: 'list' });
-  data.partners.forEach((p, i) => list.append(card('p' + i, head(p.img, p.name.uk, p.url, p, moveButtons(data.partners, i, re), true), () => [
+  data.partners.forEach((p, i) => list.append(card('p' + i, head(p.img, p.name.uk, p.url, p, [moveButtons(data.partners, i, re), delButton(data.partners, i, 'партнера', re)], true), () => [
     imagePicker(p, 'img', 'partners', { logo: true, label: 'Логотип', on: re }),
     bi('Назва під логотипом', p, 'name', { max: 60 }),
     text('Сайт партнера', p, 'url', { type: 'url', ph: 'https://…', check: okUrl }),
@@ -330,21 +504,6 @@ function renderPartners(main) {
   main.append(list);
 }
 
-const BODY_HELP = 'Абзаци розділяйте порожнім рядком.\nСписок: рядки, що починаються з «- ». Перший рядок із двокрапкою стане заголовком списку.\nЦитата: рядки з «> », автор у рядку з «~ ».\n\nПриклад:\nВимоги до кандидатів:\n- посвідчення учасника бойових дій\n- закордонний паспорт\n\n> Ми хочемо, щоб голос ветеранів почули\n~ Олександр Швачка, президент';
-function bodyToText(b) {
-  return (b || []).map(x => typeof x === 'string' ? x : x.items ? (x.list ? x.list + ':\n' : '') + x.items.map(i => '- ' + i).join('\n') : x.quote ? '> ' + x.quote + (x.who ? '\n~ ' + x.who : '') : '').join('\n\n');
-}
-function textToBody(t) {
-  return t.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean).map(b => {
-    const ls = b.split('\n').map(s => s.trim()).filter(Boolean);
-    if (ls.some(l => l.startsWith('- '))) {
-      const title = !ls[0].startsWith('- ') ? ls[0].replace(/:$/, '') : '';
-      return { list: title, items: ls.filter(l => l.startsWith('- ')).map(l => l.slice(2).trim()) };
-    }
-    if (ls[0].startsWith('> ')) return { quote: ls.filter(l => l.startsWith('> ')).map(l => l.slice(2)).join(' '), who: (ls.find(l => l.startsWith('~ ')) || '').slice(2) };
-    return ls.join(' ');
-  });
-}
 function renderNews(main) {
   const re = () => renderView();
   const cats = data.cats.uk;
@@ -360,14 +519,10 @@ function renderNews(main) {
     clear(list);
     data.news.forEach((n, i) => {
       if (q && !(n.title.uk + ' ' + n.title.en).toLowerCase().includes(q)) return;
-      list.append(card('n' + i, head(n.img, n.title.uk, (n.date || '') + '  ' + (n.cats || []).map(c => cats[c]).join(', '), n), () => {
-        const bt = { uk: bodyToText(n.body.uk), en: bodyToText(n.body.en) };
-        const bodyBox = h('div', { class: 'row2' });
-        ['uk', 'en'].forEach(l => {
-          const ta = h('textarea', { class: 'tall', value: bt[l] });
-          ta.addEventListener('input', () => { n.body[l] = textToBody(ta.value); markDirty(); });
-          bodyBox.append(h('div', { class: 'field' }, h('label', {}, h('span', {}, h('span', { class: 'lang' }, l === 'uk' ? 'UA' : 'EN'), 'Текст новини')), ta));
-        });
+      list.append(card('n' + i, head(n.img, n.title.uk, (n.date || '') + '  ' + (n.cats || []).map(c => cats[c]).join(', '), n, delButton(data.news, i, 'новину', re, it => { const before = data.gallery.length; data.gallery = data.gallery.filter(g => g.href !== 'novyny/' + it.slug + '.html'); if (data.gallery.length !== before) toast('Фото цієї новини прибрано й з «Моментів»'); })), () => {
+        const bodyBox = h('div', { class: 'row2' },
+          editor('Текст новини', 'UA', { v: n.body.uk, on: v => { n.body.uk = v; } }),
+          editor('Текст новини', 'EN', { v: n.body.en, on: v => { n.body.en = v; } }));
         const catBox = h('div', { class: 'actions' }, Object.entries(cats).map(([k, v]) => {
           const c = h('input', { type: 'checkbox', checked: (n.cats || []).includes(k) });
           c.addEventListener('change', () => { n.cats = Object.keys(cats).filter(kk => kk === k ? c.checked : (n.cats || []).includes(kk)); markDirty(); });
@@ -377,10 +532,10 @@ function renderNews(main) {
         return [
           n._new ? h('div', { class: 'note' }, 'Нова новина спершу прихована. Заповніть поля, увімкніть «Показувати на сайті» і натисніть «Зберегти на сайті».') : null,
           bi('Заголовок', n, 'title', { max: 90, hard: 140, hint: 'До 90 символів, так він повністю влазить у картку', on: () => { if (n._new) n.slug = slugify(n.title.uk); } }),
-          h('div', { class: 'row2' }, text('Дата', n, 'date', { type: 'date' }), h('div', { class: 'field' }, h('label', {}, 'Категорії'), catBox)),
+          h('div', { class: 'row2' }, dateField('Дата', n, 'date'), h('div', { class: 'field' }, h('label', {}, 'Категорії'), catBox)),
           imagePicker(n, 'img', 'news', { orient: true, on: re }),
           bi('Лід, коротко про головне', n, 'lead', { area: true, max: 220 }),
-          bodyBox, h('pre', { class: 'help' }, BODY_HELP),
+          bodyBox, h('div', { class: 'note' }, 'Виділіть слова і натисніть B або I, щоб зробити їх жирними чи курсивом. Кнопки «Список» і «Цитата» змінюють абзац, у якому стоїть курсор. У цитаті перший рядок це слова, другий (сірий) це хто їх сказав, його можна лишити порожнім. Текст, вставлений з Word чи сайту, вставляється без чужого оформлення.'),
           h('div', { class: 'actions' }, showToggle(n, re),
             n.slug ? h('a', { class: 'btn ghost small', href: SITE_ROOT + 'novyny/' + n.slug + '.html', target: '_blank', rel: 'noopener' }, 'Відкрити на сайті') : null,
             !inGallery && n.img ? h('button', { class: 'btn small', onclick: () => { data.gallery.unshift({ img: n.img, title: U(n.title.uk, n.title.en), date: n.date, href: 'novyny/' + n.slug + '.html', hidden: false }); markDirty(); toast('Додано в «Моменти» на головній'); re(); } }, 'Додати в «Моменти»') : null)
@@ -401,7 +556,7 @@ function renderPeople(main) {
   const g = data.people[peopleTab];
   main.append(h('div', { class: 'toolbar' }, h('button', { class: 'btn primary', onclick: () => { g.items.push({ name: U(), role: U(), about: U([], []), img: '', hidden: false, home: false }); openSet.add('pp' + peopleTab + '-' + (g.items.length - 1)); markDirty(); re(); } }, '+ Додати людину'), bi('Назва групи', g, 'group')));
   const list = h('div', { class: 'list' });
-  g.items.forEach((p, i) => list.append(card('pp' + peopleTab + '-' + i, head(p.img, p.name.uk, p.role.uk + (p.home ? '  На головній' : ''), p, moveButtons(g.items, i, re)), () => [
+  g.items.forEach((p, i) => list.append(card('pp' + peopleTab + '-' + i, head(p.img, p.name.uk, p.role.uk + (p.home ? '  На головній' : ''), p, [moveButtons(g.items, i, re), delButton(g.items, i, 'людину', re)]), () => [
     imagePicker(p, 'img', 'people', { label: 'Фото', on: re }),
     bi('Імʼя та прізвище', p, 'name', { max: 40 }),
     bi('Посада', p, 'role', { max: 60 }),
@@ -424,7 +579,7 @@ function renderSupport(main) {
     ])));
     main.append(h('div', { class: 'toolbar mt12' }, h('button', { class: 'btn', onclick: () => { o.pay_cards.push({ title: U('Онлайн-переказ карткою', 'Online card payment'), text: U(), btn: U('Перейти до оплати', 'Go to payment'), link: '', color: 'blue', hidden: false }); openSet.add('pc' + oi + '-' + (o.pay_cards.length - 1)); markDirty(); re(); } }, '+ Додати картку оплати')));
     const list = h('div', { class: 'list' });
-    o.pay_cards.forEach((c, ci) => list.append(card('pc' + oi + '-' + ci, head(undefined, c.title.uk, (c.color === 'blue' ? 'Синя' : 'Темна') + '  ' + c.link, c, moveButtons(o.pay_cards, ci, re)), () => [
+    o.pay_cards.forEach((c, ci) => list.append(card('pc' + oi + '-' + ci, head(undefined, c.title.uk, (c.color === 'blue' ? 'Синя' : 'Темна') + '  ' + c.link, c, [moveButtons(o.pay_cards, ci, re), delButton(o.pay_cards, ci, 'картку оплати', re)]), () => [
       bi('Заголовок', c, 'title', { max: 40 }), bi('Текст', c, 'text', { area: true, max: 200 }), bi('Напис на кнопці', c, 'btn', { max: 30 }),
       h('div', { class: 'row2' }, text('Посилання кнопки', c, 'link', { type: 'url', ph: 'https://…', check: okUrl }), select('Колір картки', c, 'color', [['ink', 'Темна'], ['blue', 'Синя']], re)),
       showToggle(c, re)
@@ -448,18 +603,40 @@ function renderContacts(main) {
     h('div', { class: 'row2' }, text('Пошта для медіа', c, 'media', { type: 'email', check: okEmail }),
       text('Телефон', c, 'phone', { check: v => /^\+?[\d ()-]{9,20}$/.test(v), hint: 'Як показувати, наприклад +38 098 265 90 51', on: () => { c.tel = '+' + c.phone.replace(/\D/g, ''); } })),
     bi('Юридична адреса', c, 'address'),
-    h('div', { class: 'row2' }, text('Facebook', c, 'facebook', { type: 'url', check: okUrl }), text('Instagram', c, 'instagram', { type: 'url', check: okUrl })),
-    h('div', { class: 'row2' }, text('LinkedIn', c, 'linkedin', { type: 'url', check: okUrl }), text('Відео на YouTube (головна)', c, 'youtube', { type: 'url', check: okUrl })),
     text('Роки в підвалі', data.footer, 'years', { hint: 'Наприклад 2024–2027. Між роками коротке тире', ph: '2024–2027' })
   ))));
+  renderSocials(main);
 }
 
+const SOC_TYPES = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['youtube', 'YouTube'], ['telegram', 'Telegram'], ['tiktok', 'TikTok'], ['x', 'X (Twitter)'], ['threads', 'Threads'], ['whatsapp', 'WhatsApp']];
+function renderSocials(main) {
+  const re = () => renderView();
+  const list = data.contacts.socials = data.contacts.socials || [];
+  main.append(h('h2', { class: 'sec' }, 'Соцмережі'), h('p', { class: 'lead' }, 'Іконки в підвалі й у меню на телефоні. Іконка підставляється сама за назвою мережі.'),
+    h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: () => { list.push({ type: SOC_TYPES.find(t => !list.some(x => x.type === t[0]))?.[0] || 'youtube', url: '', hidden: false }); openSet.add('s' + (list.length - 1)); markDirty(); re(); } }, '+ Додати соцмережу')));
+  const box = h('div', { class: 'list' });
+  list.forEach((x, i) => box.append(card('s' + i, head(undefined, (SOC_TYPES.find(t => t[0] === x.type) || [0, x.type])[1], x.url || 'посилання не вказано', x, [moveButtons(list, i, re), delButton(list, i, 'соцмережу', re)]), () => [
+    h('div', { class: 'row2' }, select('Мережа', x, 'type', SOC_TYPES, re), text('Посилання на сторінку', x, 'url', { type: 'url', ph: 'https://…', check: okUrl })),
+    showToggle(x, re)], x.hidden)));
+  main.append(box);
+}
+function renderVideo(main) {
+  const v = data.video = data.video || { url: '', img: 'video' };
+  const ytId = u => (/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/.exec(u || '') || [])[1];
+  const st = h('div', { class: 'hint' });
+  const upd = () => { st.textContent = ytId(v.url) ? 'Відео знайдено, на сайті воно відкриється у вікні поверх сторінки.' : 'Вставте посилання на відео з YouTube, наприклад https://www.youtube.com/watch?v=…'; };
+  main.append(h('h1', {}, 'Відео на головній'), h('p', { class: 'lead' }, 'Блок «Ветерани для людей» на головній сторінці: обкладинка з кнопкою «Дивитися відео». Натискання відкриває відео з YouTube просто на сайті.'),
+    h('div', { class: 'item' }, h('div', { class: 'item-body flat' },
+      (() => { const f = text('Посилання на відео YouTube', v, 'url', { type: 'url', ph: 'https://www.youtube.com/watch?v=…', check: u => !!ytId(u), on: upd }); f.append(st); return f; })(),
+      imagePicker(v, 'img', 'video', { label: 'Обкладинка відео' }))));
+  upd();
+}
 function renderReports(main) {
   const re = () => renderView();
   main.append(h('h1', {}, 'Звітність'), h('p', { class: 'lead' }, 'Кожен звіт стає карткою з роком, назвою і кнопками. PDF відкривається просто в браузері, тому для звітів краще PDF. Word і Excel відвідувач завантажить файлом.'),
     h('div', { class: 'toolbar' }, h('button', { class: 'btn primary', onclick: () => { data.reports.unshift({ title: U(), desc: U(), year: String(new Date().getFullYear()), file: '', size: '', hidden: false }); openSet.add('r0'); markDirty(); re(); } }, '+ Додати звіт')));
   const list = h('div', { class: 'list' });
-  data.reports.forEach((r, i) => list.append(card('r' + i, head(undefined, r.title.uk, r.year + '  ' + (r.file ? r.file.split('.').pop().toUpperCase() + ' ' + r.size : 'файл не додано'), r, moveButtons(data.reports, i, re)), () => {
+  data.reports.forEach((r, i) => list.append(card('r' + i, head(undefined, r.title.uk, r.year + '  ' + (r.file ? r.file.split('.').pop().toUpperCase() + ' ' + r.size : 'файл не додано'), r, [moveButtons(data.reports, i, re), delButton(data.reports, i, 'звіт', re, it => forgetFile(it.file))]), () => {
     const inp = h('input', { type: 'file', accept: '.pdf,.docx,.doc,.xlsx,.xls' });
     const info = h('div', { class: 'hint' }, r.file ? 'Файл: ' + r.file : 'Файл ще не додано');
     inp.addEventListener('change', () => {
@@ -505,7 +682,8 @@ function validateAll() {
   data.reports.forEach(r => { if (!r.hidden) { req(r.file, 'звіт без файлу'); req(r.title.uk, 'звіт без назви'); } });
   const c = data.contacts;
   ['general', 'partnership', 'media'].forEach(k => { if (!okEmail(c[k] || '')) e.push('неправильна пошта'); });
-  ['facebook', 'instagram', 'linkedin', 'youtube'].forEach(k => { if (!okUrl(c[k])) e.push('неправильне посилання ' + k); });
+  (c.socials || []).forEach(x => { if (!x.hidden && (!x.url || !okUrl(x.url))) e.push('соцмережа без правильного посилання'); });
+  if (data.video && data.video.url && !/(?:v=|youtu\.be\/|shorts\/|embed\/)[\w-]{11}/.test(data.video.url)) e.push('посилання на відео не з YouTube');
   return [...new Set(e)];
 }
 
@@ -519,7 +697,7 @@ function renderView() {
 function renderShell() {
   clear($app);
   const side = h('nav', { class: 'side', 'aria-label': 'Розділи' },
-    h('small', {}, 'Головна'), ...['home', 'facts', 'partners'].map(v => h('button', { 'data-v': v, onclick: () => { view = v; window.scrollTo(0, 0); renderView(); } }, VIEWS[v][0].replace('Головна: ', ''))),
+    h('small', {}, 'Головна'), ...['home', 'facts', 'video', 'partners'].map(v => h('button', { 'data-v': v, onclick: () => { view = v; window.scrollTo(0, 0); renderView(); } }, VIEWS[v][0].replace('Головна: ', ''))),
     h('small', {}, 'Сторінки'), ...['news', 'people', 'support', 'reports'].map(v => h('button', { 'data-v': v, onclick: () => { view = v; window.scrollTo(0, 0); renderView(); } }, VIEWS[v][0])),
     h('small', {}, 'Загальне'), ...['contacts', 'texts'].map(v => h('button', { 'data-v': v, onclick: () => { view = v; window.scrollTo(0, 0); renderView(); } }, VIEWS[v][0])));
   $app.append(

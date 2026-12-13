@@ -44,7 +44,12 @@ DIRECTIONS_INTRO, DIRECTIONS_INTRO_EN = S["raw"]["DIRECTIONS_INTRO"], S["raw"]["
 DIRECTIONS, DIRECTIONS_EN = S["raw"]["DIRECTIONS"], S["raw"]["DIRECTIONS_EN"]
 
 C = S["contacts"]
-CONTACTS = {k: v for k, v in C.items() if k != "address"}
+CONTACTS = {k: v for k, v in C.items() if k not in ("address", "socials")}
+SOCIALS = [x for x in vis(C.get("socials", [])) if x.get("url")]
+VIDEO = S.get("video", {"url": "", "img": "video"})
+CONTACTS["youtube"] = VIDEO.get("url", "")
+_m = re.search(r"(?:v=|youtu\.be/|shorts/|embed/)([\w-]{11})", VIDEO.get("url", ""))
+VIDEO_ID = _m.group(1) if _m else ""
 CONTACTS["address"] = uk(C["address"])
 ADDRESS_EN = en(C["address"])
 YEARS = S.get("footer", {}).get("years", "")

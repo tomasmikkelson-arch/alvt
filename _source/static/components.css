@@ -621,7 +621,7 @@ time svg,.mi svg{width:15px;height:15px;flex:none}
 .art-portrait{border-radius:var(--r-l)}
 @media (min-width:960px){.art-split{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:end}.art-portrait{max-height:640px}.art-hd .art-meta{border-bottom:0;border-top:1px solid var(--line);margin-top:32px}}
 .art{margin-top:clamp(36px,5vw,64px)}
-.prose p:first-child{font-size:clamp(21px,1.9vw,25px);line-height:1.5;color:var(--ink);letter-spacing:-.01em;padding-left:20px;border-left:3px solid var(--blue)}
+.prose>p:first-child{font-size:clamp(21px,1.9vw,25px);line-height:1.5;color:var(--ink);letter-spacing:-.01em;padding-left:20px;border-left:3px solid var(--blue)}
 .side-card{border-radius:var(--r-l);padding:24px;color:#fff;background:var(--blue);display:grid;gap:14px}
 .side-card h4{font-size:20px;line-height:1.25;font-weight:500;color:#fff;margin:0}
 .side-card p{font-size:15px;color:rgba(255,255,255,.82)}
@@ -926,3 +926,18 @@ html:not([data-lang=en]) .mm-lang [data-lang-set=uk],html[data-lang=en] .mm-lang
 .rep h3{font-size:20px;line-height:1.25;font-weight:500}
 .rep p{color:var(--muted);font-size:15px;line-height:1.5}
 .rep-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+
+/* news text: quote card, numbered lists, emphasis */
+.prose blockquote{position:relative;margin:36px 0;padding:28px 28px 28px 76px;border:0;border-radius:var(--r-l);background:var(--lav)}
+.prose blockquote::before{content:"«";position:absolute;left:24px;top:14px;font-size:64px;line-height:1;font-weight:600;color:var(--blue)}
+html[data-lang=en] .prose blockquote::before{content:"“"}
+.prose blockquote p{margin:0;font-size:clamp(19px,2vw,23px)!important;line-height:1.45;font-weight:500;color:var(--ink)!important}
+.prose blockquote cite{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:var(--navy)}
+.prose blockquote cite::before{content:"";width:24px;height:2px;border-radius:2px;background:var(--blue)}
+@media (max-width:599px){.prose blockquote{padding:56px 20px 22px}.prose blockquote::before{left:20px;top:8px;font-size:52px}}
+.prose ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:n}
+.prose ol li{position:relative;padding-left:40px;counter-increment:n}
+.prose ol li+li{margin-top:10px}
+.prose ol li::before{content:counter(n);position:absolute;left:0;top:.1em;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--lav);color:var(--blue);font-size:13px;font-weight:600;line-height:1}
+.prose strong{font-weight:600;color:var(--ink)}
+.prose em{font-style:italic}

@@ -186,3 +186,9 @@ html.locked,html.locked body{overflow:hidden}
 .visbar .vis-t{font-size:13px;line-height:1.45;color:#8A5A12;padding-left:28px}
 .visbar.off{background:#FDECEA;box-shadow:inset 0 0 0 1px #F2B8B2}
 .visbar.off .toggle b,.visbar.off .vis-t{color:#9B2C22}
+details.seo summary{list-style:none;display:flex;align-items:center;gap:10px}
+details.seo summary::-webkit-details-marker{display:none}
+details.seo summary::before{content:"";flex:none;width:28px;height:28px;border-radius:8px;background:var(--lav)}
+details.seo summary::after{content:"";position:absolute;width:7px;height:7px;margin-left:10px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg);transition:transform .18s cubic-bezier(.22,1,.36,1)}
+details.seo[open] summary::after{transform:translateY(-2px) rotate(45deg)}
+details.seo summary:hover::before{background:#E2DAFA}

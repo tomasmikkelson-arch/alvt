@@ -910,3 +910,5 @@ html:not([data-lang=en]) .mm-lang [data-lang-set=uk],html[data-lang=en] .mm-lang
   .ftr-mark{display:block;position:absolute;z-index:-1;top:-6%;right:-4vw;bottom:auto;height:118%;width:auto;fill:none;stroke:rgba(255,255,255,.07);stroke-width:.6;vector-effect:none;align-self:auto;justify-self:auto}
   .ftr-mark path{vector-effect:none}
 }
+/* partner logos stay in full colour */
+.partner .logo-img img,.partner:hover .logo-img img{filter:none;opacity:1}

@@ -138,6 +138,7 @@ def srcset(key, R, sizes):
 def media(key, R, alt="", cls="", eager=False, extra="", mode=None, sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 640px"):
     """mode: None (css box, cover), "natural" (box takes the photo's own ratio, no crop),
     "fit" (css box, whole photo shown over a blurred copy), "auto" (fit for portrait-ish photos, else cover)"""
+    if key in ALT: alt = (ALT[key].get("uk") if LANG == "uk" else ALT[key].get("en")) or ALT[key].get("uk") or alt
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     r = ratio(key); style = ""; bg = ""
     if mode == "natural":
@@ -699,8 +700,10 @@ def seo_meta():
             crumbs=[(UE("Діяльність", "Our work"), "dialnist.html"), (UE(dd["title"], de["title"]), None)])
     for n in NEWS:
         ne = nen(n); cat = n["cats"][0]
-        M[f"novyny/{n['slug']}.html"] = dict(kind="article", t=UE(clean(n["title"]), ne["title"]), st=UE(*SHORT.get(n["img"], (clean(n["title"]), ne["title"]))),
-            d=UE(seo.cut(desc_src(n)), seo.cut(desc_src(n, True))), og=n["img"], date=n["date"],
+        st = SHORT.get(n["img"], (clean(n["title"]), ne["title"]))
+        st = (clean(n["seo_title"]) or st[0], ne.get("seo_title") or n["seo_title"] or st[1])
+        M[f"novyny/{n['slug']}.html"] = dict(kind="article", t=UE(clean(n["title"]), ne["title"]), st=UE(*st),
+            d=UE(seo.cut(clean(n["seo_desc"]) or desc_src(n)), seo.cut(ne.get("seo_desc") or n["seo_desc"] or desc_src(n, True))), og=n["img"], date=n["date"],
             section=UE(CATS[cat], CATS_EN[cat]), img_full=rel(n["img"]), words=words(n["body"]),
             crumbs=[(UE("Новини", "News"), "novyny.html"), (UE(clean(n["title"]), ne["title"]), None)])
     for path, m in M.items():
@@ -759,9 +762,15 @@ def build():
     zp = os.path.join(DIST, "zgraia-k7q2")
     if os.path.isdir(zp):
         zv = hashlib.sha1(open(os.path.join(zp, "app.js"), "rb").read() + open(os.path.join(zp, "app.css"), "rb").read()).hexdigest()[:8]
-        zi = os.path.join(zp, "index.html"); zh = open(zi, encoding="utf-8").read()
-        zh2 = re.sub(r'(href|src)="(app\.(?:css|js))(?:\?v=[0-9a-f]+)?"', lambda m: f'{m.group(1)}="{m.group(2)}?v={zv}"', zh)
-        if zh2 != zh: open(zi, "w", encoding="utf-8").write(zh2)
+        for zn in ("index.html", "preview.html"):
+            zi = os.path.join(zp, zn)
+            if not os.path.exists(zi): continue
+            zh = open(zi, encoding="utf-8").read()
+            def zsub(m):
+                v = hashlib.sha1(open(os.path.join(zp, m.group(2)), "rb").read()).hexdigest()[:8] if os.path.exists(os.path.join(zp, m.group(2))) else zv
+                return f'{m.group(1)}="{m.group(2)}?v={v}"'
+            zh2 = re.sub(r'(href|src)="([\w-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"', zsub, zh)
+            if zh2 != zh: open(zi, "w", encoding="utf-8").write(zh2)
     META = seo_meta()
     for m in META.values():
         if m.get("og"): og_crop(m["og"])

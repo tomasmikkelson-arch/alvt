@@ -264,13 +264,14 @@ function imagePicker(obj, key, folder, o = {}) {
     } catch (e) { toast(e.message, 'bad'); }
     file.value = '';
   });
+  const altBox = o.alt ? bi('Опис фото для незрячих', obj, key + '_alt', { max: 160, ph: 'Що на фото: хто, де, що відбувається', hint: 'Його читають програми екранного доступу і пошукові системи. Якщо порожньо, буде заголовок' }) : null;
   return h('div', { class: 'field' }, h('label', {}, o.label || 'Зображення'),
     h('div', { class: 'imgpick' }, img, h('div', { class: 'meta' }, file,
       h('label', { class: 'toggle' }, webp, 'Перетворити у WebP'),
       h('span', {}, o.logo
         ? 'Логотип автоматично зменшується до 600 px за довшою стороною, на сайті він підлаштовується під розмір інших логотипів. Краще PNG або WebP з прозорим тлом.'
         : 'WebP важить у 2–4 рази менше за JPG при тій самій якості, тож сторінка відкривається швидше, особливо з телефона. Великі фото зменшуються до 2400 px, цього вистачає для будь-якого екрана. Без галочки фото завантажиться як є.'),
-      info)));
+      info)), altBox);
 }
 /* ---------- модальне підтвердження ---------- */
 function ask(title, msg, okText, danger) {
@@ -489,7 +490,7 @@ function renderGallery(main) {
   main.append(h('div', { class: 'toolbar' }, h('button', { class: 'btn primary', onclick: () => { data.gallery.unshift({ img: '', title: U(), date: iso(), href: '', hidden: false }); openSet.add('g0'); markDirty(); re(); } }, '+ Додати фото')));
   const list = h('div', { class: 'list' });
   data.gallery.forEach((g, i) => list.append(card('g' + i, head(g.img, g.title.uk, g.date, g, [moveButtons(data.gallery, i, re), delButton(data.gallery, i, 'фото з «Моментів»', re)]), () => [
-    imagePicker(g, 'img', 'gallery', { on: re }),
+    imagePicker(g, 'img', 'gallery', { alt: true, on: re }),
     bi('Підпис', g, 'title', { max: 110, hint: 'Коротко, до 110 символів' }),
     h('div', { class: 'row2' }, dateField('Дата', g, 'date'),
       select('Куди веде фото', { v: newsOpts.some(o => o[0] === g.href) ? g.href : '' }, 'v', newsOpts, null)),
@@ -560,10 +561,12 @@ function renderNews(main) {
           n._new ? h('div', { class: 'note' }, 'Нова новина спершу прихована. Заповніть поля, увімкніть «Показувати на сайті» і натисніть «Зберегти на сайті».') : null,
           bi('Заголовок', n, 'title', { max: 90, hard: 140, hint: 'До 90 символів, так він повністю влазить у картку', on: () => { if (n._new) n.slug = slugify(n.title.uk); } }),
           h('div', { class: 'row2' }, dateField('Дата', n, 'date'), h('div', { class: 'field' }, h('label', {}, 'Категорії'), catBox)),
-          imagePicker(n, 'img', 'news', { orient: true, on: re }),
+          imagePicker(n, 'img', 'news', { orient: true, alt: true, on: re }),
           bi('Лід, коротко про головне', n, 'lead', { area: true, max: 220 }),
           bodyBox, docsBox(n, re), h('div', { class: 'note' }, 'Виділіть слова і натисніть B або I, щоб зробити їх жирними чи курсивом. Кнопки «Список» і «Цитата» змінюють абзац, у якому стоїть курсор. У цитаті перший рядок це слова, другий (сірий) це хто їх сказав, його можна лишити порожнім. Текст, вставлений з Word чи сайту, вставляється без чужого оформлення.'),
+          seoBox(n),
           h('div', { class: 'actions' }, showToggle(n, re),
+            h('button', { class: 'btn small primary', onclick: () => openPreview(n) }, 'Переглянути, як буде на сайті'),
             n.slug ? h('a', { class: 'btn ghost small', href: SITE_ROOT + 'novyny/' + n.slug + '.html', target: '_blank', rel: 'noopener' }, 'Відкрити на сайті') : null,
             !inGallery && n.img ? h('button', { class: 'btn small', onclick: () => { data.gallery.unshift({ img: n.img, title: U(n.title.uk, n.title.en), date: n.date, href: 'novyny/' + n.slug + '.html', hidden: false }); markDirty(); toast('Додано в «Моменти» на головній'); re(); } }, 'Додати в «Моменти»') : null)
         ];
@@ -574,6 +577,45 @@ function renderNews(main) {
   draw(); main.append(list);
 }
 
+function seoBox(n) {
+  n.seo_title = n.seo_title || U(); n.seo_desc = n.seo_desc || U();
+  const snip = h('div', { class: 'snip' });
+  const draw = () => {
+    const t = (n.seo_title.uk || n.title.uk || 'Заголовок новини') + ' | Альянс Ветеранів';
+    const lead = n.seo_desc.uk || n.lead.uk || (n.body.uk || []).find(b => typeof b === 'string') || '';
+    snip.replaceChildren(h('small', {}, 'veterans-alliance.org › novyny'), h('b', {}, t.length > 62 ? t.slice(0, 60) + '…' : t), h('span', {}, lead.length > 160 ? lead.slice(0, 157).replace(/\*/g, '') + '…' : lead.replace(/\*/g, '')));
+  };
+  draw();
+  const box = h('details', { class: 'seo' }, h('summary', {}, 'Пошук і соцмережі (SEO)'),
+    h('p', { class: 'hint' }, 'Необовʼязково. Так новина виглядатиме в Google і при пересиланні посилання. Якщо поля порожні, беруться заголовок і лід.'),
+    bi('Заголовок для пошуку', n, 'seo_title', { max: 60, on: draw, hint: 'До 60 символів, інакше Google обріже' }),
+    bi('Опис для пошуку', n, 'seo_desc', { area: true, max: 160, on: draw, hint: '120–160 символів: про що новина і чим корисна' }),
+    h('div', { class: 'field' }, h('label', {}, 'Як це виглядатиме в Google'), snip));
+  return box;
+}
+/* ---------- попередній перегляд новини ---------- */
+function openPreview(n) {
+  let lang = 'uk', mobile = false;
+  const frame = h('iframe', { src: 'preview.html?v=' + (document.querySelector('script[src^="app.js"]')?.src.split('v=')[1] || '0'), title: 'Попередній перегляд', referrerpolicy: 'no-referrer' });
+  const send = () => {
+    const news = JSON.parse(JSON.stringify(n));
+    frame.contentWindow && frame.contentWindow.postMessage({ type: 'zg-preview', lang, news, img: n.img ? imgUrl(n.img) : '', cats: data.cats }, location.origin);
+  };
+  const onMsg = e => { if (e.origin === location.origin && e.source === frame.contentWindow && e.data && e.data.type === 'zg-preview-ready') send(); };
+  window.addEventListener('message', onMsg);
+  const seg = (items, cur, set) => { const w = h('div', { class: 'pvseg' }); const draw = () => w.replaceChildren(...items.map(([v, t]) => h('button', { class: v === cur() ? 'on' : '', onclick: () => { set(v); draw(); } }, t))); draw(); return w; };
+  const wrap = h('div', { class: 'pvframe' }, frame);
+  const close = () => { window.removeEventListener('message', onMsg); document.removeEventListener('keydown', key); bg.remove(); };
+  const key = e => { if (e.key === 'Escape') close(); };
+  const bg = h('div', { class: 'pv-bg' }, h('div', { class: 'pv' },
+    h('div', { class: 'pv-bar' }, h('b', {}, 'Попередній перегляд'),
+      seg([['uk', 'Українська'], ['en', 'English']], () => lang, v => { lang = v; send(); }),
+      seg([['d', 'Компʼютер'], ['m', 'Телефон']], () => mobile ? 'm' : 'd', v => { mobile = v === 'm'; wrap.classList.toggle('mobile', mobile); }),
+      h('button', { class: 'btn ghost small', onclick: close }, 'Закрити')),
+    wrap));
+  document.addEventListener('keydown', key);
+  document.body.append(bg);
+}
 function docsBox(n, re) {
   n.docs = n.docs || [];
   const box = h('div', { class: 'field' }, h('label', {}, 'Документи до новини'));
@@ -625,7 +667,7 @@ function renderPeople(main) {
   const list = h('div', { class: 'list' });
   if (!g.items.length) list.append(h('div', { class: 'empty' }, 'У цій категорії ще нікого немає. Натисніть «+ Додати людину».'));
   g.items.forEach((p, i) => list.append(card('pp' + peopleTab + '-' + i, head(p.img, p.name.uk, p.role.uk + (p.home ? '  На головній' : ''), p, [moveButtons(g.items, i, re), delButton(g.items, i, 'людину', re)]), () => [
-    imagePicker(p, 'img', 'people', { label: 'Фото', on: re }),
+    imagePicker(p, 'img', 'people', { label: 'Фото', alt: true, on: re }),
     bi('Імʼя та прізвище', p, 'name', { max: 40 }),
     bi('Посада', p, 'role', { max: 60 }),
     linesBi('Коротко про людину', p, 'about', 'Кожен факт з нового рядка. Показується у великих темних картках'),
@@ -713,7 +755,7 @@ function renderVideo(main) {
   main.append(h('h1', {}, 'Відео на головній'), h('p', { class: 'lead' }, 'Блок «Ветерани для людей» на головній сторінці: обкладинка з кнопкою «Дивитися відео». Натискання відкриває відео з YouTube просто на сайті.'),
     h('div', { class: 'item' }, h('div', { class: 'item-body flat' },
       (() => { const f = text('Посилання на відео YouTube', v, 'url', { type: 'url', ph: 'https://www.youtube.com/watch?v=…', check: u => !!ytId(u), on: upd }); f.append(st); return f; })(),
-      imagePicker(v, 'img', 'video', { label: 'Обкладинка відео' }))));
+      imagePicker(v, 'img', 'video', { label: 'Обкладинка відео', alt: true }))));
   upd();
 }
 function renderReports(main) {
@@ -763,6 +805,7 @@ function validateAll() {
   data.facts.forEach(f => { if (!f.hidden && (f.n === '' || isNaN(f.n))) e.push('цифра без числа'); });
   data.people.forEach(g => { req(g.group.uk, 'категорія людей без назви'); g.items.forEach(p => { if (!p.hidden) req(p.name.uk, 'людина без імені'); }); });
   data.news.forEach(n => { if ((n.body && (bodyLen(n.body.uk) > BODY_MAX || bodyLen(n.body.en) > BODY_MAX))) e.push('текст новини «' + (n.title.uk || '').slice(0, 30) + '» довший за 15 000 знаків'); (n.docs || []).forEach(d => req(d.name.uk, 'документ без назви в новині «' + (n.title.uk || '').slice(0, 30) + '»')); });
+  data.news.forEach(n => { if (n.seo_title && ((n.seo_title.uk || '').length > 90 || (n.seo_title.en || '').length > 90)) e.push('заголовок для пошуку задовгий'); });
   data.orgs.forEach(o => (o.accounts || []).forEach(a => { if (!a.hidden) { req(a.cur, 'вкладка реквізитів без назви'); a.rows.forEach(r => { if ((r.value.uk || r.value.en) && !r.label.uk) e.push('поле реквізитів без назви (' + a.cur + ')'); }); } }));
   data.orgs.forEach(o => o.pay_cards.forEach(c => { if (!c.hidden && (!c.link || !okUrl(c.link))) e.push('картка оплати без правильного посилання'); }));
   data.reports.forEach(r => { if (!r.hidden) { req(r.file, 'звіт без файлу'); req(r.title.uk, 'звіт без назви'); } });

@@ -1,0 +1,6 @@
+/* попередній перегляд новини в панелі: без шапки сайту, лише сама сторінка */
+body{min-height:100vh}
+.pv-note{position:sticky;top:0;z-index:5;padding:10px 20px;background:#272A36;color:#fff;font-size:13px;text-align:center}
+.pv-ph{display:grid;place-items:center;min-height:240px;border-radius:24px;background:#EEE8FC;color:#434F7E;font-size:15px}
+.doc{cursor:default}
+.phero.art-hero{padding-top:40px}

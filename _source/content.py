@@ -76,8 +76,10 @@ NEWS, NEWS_EN = [], {}
 for n in sorted(vis(S["news"]), key=lambda n: n["date"], reverse=True):
     NEWS.append({"slug": n["slug"], "cats": n["cats"] or ["general"], "date": n["date"], "img": n["img"],
                  "title": uk(n["title"]), "lead": uk(n["lead"]), "body": uk(n["body"]) or [],
+                 "seo_title": uk(n.get("seo_title", "")), "seo_desc": uk(n.get("seo_desc", "")),
                  "docs": [x for x in n.get("docs", []) if re.match(r"^files/news/[\w.-]+$", x.get("file", ""))]})
-    NEWS_EN[n["slug"]] = {"title": en(n["title"]), "lead": en(n["lead"]), "body": en(n["body"]) or uk(n["body"]) or []}
+    NEWS_EN[n["slug"]] = {"title": en(n["title"]), "lead": en(n["lead"]), "body": en(n["body"]) or uk(n["body"]) or [],
+                          "seo_title": en(n.get("seo_title", "")), "seo_desc": en(n.get("seo_desc", ""))}
 
 GALLERY = vis(S.get("gallery", []))
 PARTNERS = vis(S["partners"])
@@ -91,3 +93,11 @@ for o in S["orgs"]:
     ORGS_EN[o["id"]] = (en(o["name"]), en(o["short"]))
 
 REPORTS = sorted(vis(S.get("reports", [])), key=lambda r: str(r.get("year", "")), reverse=True)
+
+# описи фото для незрячих (alt), задаються в панелі біля фото: ключ фото -> {uk, en}
+ALT = {}
+def _alt(item):
+    a = item.get("img_alt")
+    if item.get("img") and isinstance(a, dict) and (a.get("uk") or a.get("en")): ALT[item["img"]] = a
+for _x in S["news"] + S.get("gallery", []) + [p for g in S["people"] for p in g["items"]]: _alt(_x)
+if isinstance(S.get("video"), dict): _alt(S["video"])

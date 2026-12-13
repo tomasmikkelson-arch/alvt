@@ -52,6 +52,7 @@ def ic(name):
      "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
      "mail": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/>',
      "phone": '<path d="M6.6 3.5h2.6l1.5 4.2-2 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2 4.2 1.5v2.6a2 2 0 0 1-2.1 2A15.8 15.8 0 0 1 4.5 5.6a2 2 0 0 1 2.1-2.1Z"/>',
+     "down": '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
      "file": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
     }[name]
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P}</svg>'
@@ -257,6 +258,7 @@ def page(R, t_uk, t_en, desc, body, cur="", on_hero=False):
     return f'''<!DOCTYPE html>
 <html lang="{LANG}"{' data-lang="en"' if LANG == "en" else ""} class="no-js"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 {seo.head(m, CUR["path"], LANG, R, SEO_C)}
 <link rel="preload" href="{R}fonts/Onest-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{R}assets/style.css?v={ASSET_V}">
@@ -421,7 +423,7 @@ def p_about():
     groups = ""
     for gi, (g, ppl) in enumerate(PEOPLE.items()):
         g_en, ppl_en = PEOPLE_EN[g]
-        if gi == 0:
+        if PEOPLE_STYLE.get(g) == "vets":
             cards = "".join(vet_card(p, pe, R, i*100) for i, (p, pe) in enumerate(zip(ppl, ppl_en)))
             groups += f'<div class="group"><div class="g-rule rv"><h2>{LE(g, g_en)}</h2><span class="line" aria-hidden="true"></span></div><div class="vets three">{cards}</div></div>'
             continue
@@ -501,7 +503,7 @@ def p_article(i, n):
     relc = "".join(news_card(x, R, d=k*80) for k, x in enumerate(rel))
     body = f'''<div class="read-bar" aria-hidden="true"><i></i></div>
 <section class="phero art-hero" style="padding-bottom:0"><div class="wrap">{hero}
-<div class="art">{LB(prose(n["body"]), prose(ne["body"], True), cls="prose")}
+<div class="art"><div class="art-main">{LB(prose(n["body"]), prose(ne["body"], True), cls="prose")}{docs_html(n, R)}</div>
 <aside class="art-side">
 <div class="side-card"><h4>{L("Підтримати роботу Альянсу", "Support Veterans Alliance")}</h4><p>{L("Реабілітація, адаптивний спорт і допомога дітям тримаються на вашій підтримці.", "Rehabilitation, adaptive sports and help for children rely on your support.")}</p>
 <a class="btn btn-white" href="{R}pidtrymaty.html">{ic("heart")}{DONATE}</a></div>
@@ -512,16 +514,23 @@ def p_article(i, n):
 <div class="cards">{relc}</div></div></section>'''
     return page(R, clean(n["title"]), ne["title"], clean(lead_of(n))[:180], body, "novyny.html")
 
+def docs_html(n, R):
+    docs = n.get("docs") or []
+    if not docs: return ""
+    out = []
+    for d in docs:
+        f = d["file"]; ext = f.rsplit(".", 1)[-1].upper()
+        t = d.get("name") or {}; tu = t.get("uk") or f.rsplit("/", 1)[-1]; te = t.get("en") or tu
+        target = ' target="_blank" rel="noopener"' if ext == "PDF" else " download"
+        out.append(f'''<a class="doc" href="{R}{f}"{target}><span class="doc-ic">{ic("file")}</span><span class="doc-t"><b>{LE(tu, te)}</b><small>{ext}{(", " + E(d["size"])) if d.get("size") else ""}</small></span><span class="doc-go">{ic("out" if ext == "PDF" else "down")}</span></a>''')
+    return f'''<div class="docs"><h2 class="t-h3">{L("Документи", "Documents")}</h2><div class="doc-list">{"".join(out)}</div></div>'''
+
 def p_support():
     R = ""
     orgtabs = "".join(f'<button role="tab" id="t-{o["id"]}" aria-controls="o-{o["id"]}" aria-selected="{"true" if i == 0 else "false"}">{LE(o["short"], ORGS_EN[o["id"]][1])}</button>' for i, o in enumerate(ORGS))
-    LBL = {"iban": ("Номер рахунку, IBAN", "Account number, IBAN"), "cur": ("Валюта платежу", "Payment currency"),
-           "ben": ("Отримувач", "Beneficiary"), "edr": ("Код ЄДРПОУ", "EDRPOU code"), "addr": ("Юридична адреса", "Legal address"),
-           "bank": ("Банк отримувача", "Beneficiary bank"), "swift": ("SWIFT BIC", "SWIFT BIC"),
-           "corr": ("Банк-кореспондент", "Correspondent bank"), "cswift": ("SWIFT банку-кореспондента", "Correspondent bank SWIFT")}
     def row(lbl, val, lang, mono=False, copy=True):
-        cp = f'<button class="copy" data-copy="{E(val)}" aria-label="{"Копіювати" if lang == "uk" else "Copy"}">{ic("copy")}<span class="copy-t">{"Копіювати" if lang == "uk" else "Copy"}</span></button>' if copy else ""
-        return f'<div class="row"><dt>{LBL[lbl][0 if lang == "uk" else 1]}</dt><dd class="{"mono" if mono else ""}"><span>{E(val)}</span>{cp}</dd></div>'
+        cp = f'<button class="copy" data-copy="{E(val)}" aria-label="{"Копіювати" if lang == "uk" else "Copy"}">{ic("copy")}<span class="copy-t">{"Копіювати" if lang == "uk" else "Copy"}</span></button>' if copy and val else ""
+        return f'<div class="row"><dt>{E(lbl)}</dt><dd class="{"mono" if mono else ""}"><span>{E(val)}</span>{cp}</dd></div>'
     def paycard(c):
         t, tx, bt = c["title"], c["text"], c["btn"]
         return (f'''<div class="paybox{" blue" if c.get("color") == "blue" else ""}"><h3 class="t-h3">{LE(t["uk"], t.get("en") or t["uk"])}</h3><p>{LE(tx["uk"], tx.get("en") or tx["uk"])}</p>'''
@@ -529,21 +538,17 @@ def p_support():
     panels = ""
     for i, o in enumerate(ORGS):
         name_en = ORGS_EN[o["id"]][0]
-        curtabs = "".join(f'<button role="tab" aria-controls="c-{o["id"]}-{c}" aria-selected="{"true" if c == "UAH" else "false"}">{c}</button>' for c in ["UAH", "EUR", "USD", "GBP"])
+        accs = o["accounts"]
+        curtabs = "".join(f'<button role="tab" aria-controls="c-{o["id"]}-{k}" aria-selected="{"true" if k == 0 else "false"}">{E(a["cur"])}</button>' for k, a in enumerate(accs))
         curs = ""
-        for c in ["UAH", "EUR", "USD", "GBP"]:
-            def rows(lang):
-                nm = o["name"] if lang == "uk" else name_en
-                r = row("iban", o["iban"], lang, True) + row("cur", c, lang, copy=False) + row("ben", nm, lang)
-                if c == "UAH": r += row("edr", o["edrpou"], lang, True)
-                r += row("addr", CONTACTS["address"] if lang == "uk" else ADDRESS_EN, lang)
-                if c != "UAH":
-                    r += row("bank", f'{BANK["name"]}, {BANK["addr"]}' if lang == "uk" else BANK_EN, lang) + row("swift", BANK["swift"], lang, True)
-                    r += row("corr", CORR[c][0] if lang == "uk" else CORR_EN[c], lang) + row("cswift", CORR[c][1], lang, True)
-                return r
-            curs += f'<div class="cur{" on" if c == "UAH" else ""}" id="c-{o["id"]}-{c}" role="tabpanel">{LB(rows("uk"), rows("en"), tag="dl", cls="rows")}</div>'
+        for k, a in enumerate(accs):
+            def rows(lang, a=a):
+                pick = lambda d: (d.get("uk", "") if lang == "uk" else (d.get("en") or d.get("uk", ""))) if isinstance(d, dict) else str(d)
+                return "".join(row(pick(r["label"]), pick(r["value"]), lang, r.get("mono"), r.get("copy", True)) for r in a["rows"] if pick(r["label"]) or pick(r["value"]))
+            curs += f'<div class="cur{" on" if k == 0 else ""}" id="c-{o["id"]}-{k}" role="tabpanel">{LB(rows("uk"), rows("en"), tag="dl", cls="rows")}</div>'
+        if len(accs) < 2: curtabs = ""
         panels += f'''<div class="org{" on" if i == 0 else ""}" id="o-{o["id"]}" role="tabpanel" aria-labelledby="t-{o["id"]}">
-<div class="req"><h2 class="t-h3" style="margin-bottom:16px">{L("Реквізити " + E(o["name"]), "Bank details, " + E(name_en))}</h2><div class="seg" role="tablist" aria-label="Currency">{curtabs}</div>{curs}</div>
+<div class="req"><h2 class="t-h3" style="margin-bottom:16px">{L("Реквізити " + E(o["name"]), "Bank details, " + E(name_en))}</h2>{f'<div class="seg" role="tablist" aria-label="Currency">{curtabs}</div>' if curtabs else ""}{curs}</div>
 <div class="payboxes">{"".join(paycard(c) for c in o["cards"])}</div></div>'''
     body = f'''<section class="phero"><div class="wrap">
 {crumbs(R, L("Підтримати", "Donate"))}

@@ -32,7 +32,8 @@ uk = lambda d: d.get("uk", "") if isinstance(d, dict) else d
 en = lambda d: (d.get("en") or d.get("uk", "")) if isinstance(d, dict) else d
 
 # ---------- як було в data.py / data_en.py ----------
-IMG = S["img"]
+# шляхи до завантажених фото: лише всередині img/up/, без виходу за межі папки
+IMG = {k: v for k, v in S["img"].items() if re.match(r"^[\w-]+$", k) and (not str(v).startswith("@") or re.match(r"^@up/[a-z]+/[\w.-]+\.(webp|jpg|jpeg|png)$", v))}
 ORIG = S["raw"]["ORIG"]
 CATS, CATS_EN = S["cats"]["uk"], S["cats"]["en"]
 T = S["texts"]
@@ -59,11 +60,13 @@ for f in vis(S["facts"]):
     FACTS.append({"n": f["n"], "pre": "", "suf": uk(f["suf"]), "t": uk(f["text"]), "src": f.get("src", "")})
     FACTS_EN.append(en(f["text"])); FACTS_SUF_EN.append(en(f["suf"]))
 
-PEOPLE, PEOPLE_EN, HOME_VETS = {}, {}, []
-for g in S["people"]:
+PEOPLE, PEOPLE_EN, HOME_VETS, PEOPLE_STYLE = {}, {}, [], {}
+for g in vis(S["people"]):
     items = vis(g["items"])
     if not items: continue
     gk = uk(g["group"])
+    while gk in PEOPLE: gk += " "
+    PEOPLE_STYLE[gk] = g.get("style") or "people"
     PEOPLE[gk] = [{"name": uk(p["name"]), "role": uk(p["role"]), "img": p.get("img", ""), "about": uk(p["about"]) or []} for p in items]
     PEOPLE_EN[gk] = [en(g["group"]), [[en(p["name"]), en(p["role"]), en(p["about"]) or []] for p in items]]
     for i, p in enumerate(items):
@@ -72,7 +75,8 @@ for g in S["people"]:
 NEWS, NEWS_EN = [], {}
 for n in sorted(vis(S["news"]), key=lambda n: n["date"], reverse=True):
     NEWS.append({"slug": n["slug"], "cats": n["cats"] or ["general"], "date": n["date"], "img": n["img"],
-                 "title": uk(n["title"]), "lead": uk(n["lead"]), "body": uk(n["body"]) or []})
+                 "title": uk(n["title"]), "lead": uk(n["lead"]), "body": uk(n["body"]) or [],
+                 "docs": [x for x in n.get("docs", []) if re.match(r"^files/news/[\w.-]+$", x.get("file", ""))]})
     NEWS_EN[n["slug"]] = {"title": en(n["title"]), "lead": en(n["lead"]), "body": en(n["body"]) or uk(n["body"]) or []}
 
 GALLERY = vis(S.get("gallery", []))
@@ -81,13 +85,9 @@ PARTNERS = vis(S["partners"])
 ORGS, ORGS_EN = [], {}
 for o in S["orgs"]:
     cards = vis(o.get("pay_cards", []))
-    ORGS.append({"id": o["id"], "name": uk(o["name"]), "short": uk(o["short"]), "iban": o["iban"], "edrpou": o["edrpou"],
+    accounts = [a for a in vis(o.get("accounts", [])) if a.get("rows")]
+    ORGS.append({"id": o["id"], "name": uk(o["name"]), "short": uk(o["short"]), "accounts": accounts,
                  "note": o.get("note", ""), "pay": cards[0]["link"] if cards else "", "cards": cards})
     ORGS_EN[o["id"]] = (en(o["name"]), en(o["short"]))
-B = S["bank"]
-BANK = {"name": B["name"], "addr": B["addr"], "swift": B["swift"]}
-BANK_EN = B["en"]
-CORR = {k: (v["uk"], v["swift"]) for k, v in S["corr"].items()}
-CORR_EN = {k: v["en"] for k, v in S["corr"].items()}
 
 REPORTS = sorted(vis(S.get("reports", [])), key=lambda r: str(r.get("year", "")), reverse=True)

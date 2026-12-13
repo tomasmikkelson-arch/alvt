@@ -1,0 +1,49 @@
+# Налаштування безпеки для хостингу з Apache (на GitHub Pages цей файл ні на що не впливає).
+# Після переїзду: увімкнути HTTPS-сертифікат на хостингу, тоді розкоментувати HSTS нижче.
+
+Options -Indexes -ExecCGI
+ServerSignature Off
+AddDefaultCharset utf-8
+
+# Сайт статичний: жодних скриптів на сервері. Забороняємо виконання PHP та інших скриптів,
+# навіть якщо хтось колись підкладе такий файл.
+<FilesMatch "\.(php\d?|phtml|phar|pl|py|cgi|sh|asp|aspx|jsp)$">
+  Require all denied
+</FilesMatch>
+RemoveHandler .php .phtml .php5 .php7 .phar .pl .py .cgi
+RemoveType .php .phtml .php5 .php7 .phar
+
+# Службові файли й папки не віддаються відвідувачам
+RedirectMatch 404 /\.(git|github|env|htpasswd)
+RedirectMatch 404 ^/(_source|content)/
+<FilesMatch "^(README\.md|\.gitignore|\.nojekyll)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # Документи з новин і звітів завантажуються, а не виконуються в браузері як сторінка
+  <FilesMatch "\.(docx?|xlsx?)$">
+    Header set Content-Disposition "attachment"
+  </FilesMatch>
+  # Панель керування ніколи не кешується і не індексується
+  <If "%{REQUEST_URI} =~ m#^/zgraia-k7q2/#">
+    Header set Cache-Control "no-store"
+    Header set X-Robots-Tag "noindex, nofollow"
+  </If>
+</IfModule>
+
+ErrorDocument 404 /404.html

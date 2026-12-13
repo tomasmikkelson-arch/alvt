@@ -42,7 +42,20 @@ function h(tag, attrs, ...kids) {
   }
   return el;
 }
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svg(paths, cls) {
+  const el = document.createElementNS(SVGNS, 'svg');
+  [['viewBox', '0 0 24 24'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '1.75'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true'], ['class', cls || 'ico']].forEach(([k, v]) => el.setAttribute(k, v));
+  paths.forEach(d => { const p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', d); el.append(p); });
+  return el;
+}
+const ICON = {
+  trash: ['M4 7h16', 'M10 11v6', 'M14 11v6', 'M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12', 'M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2'],
+  up: ['M12 19V5', 'M6 11l6-6 6 6'], down: ['M12 5v14', 'M6 13l6 6 6-6'], file: ['M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z', 'M14 3v5h5']
+};
 const $app = document.getElementById('app');
+// панель не можна вбудувати в чужу сторінку (захист від підміни кліків)
+if (window.top !== window.self) { document.documentElement.textContent = ''; throw new Error('framed'); }
 const clear = el => { while (el.firstChild) el.firstChild.remove(); };
 function toast(msg, kind) {
   const t = h('div', { class: 'toast ' + (kind || ''), role: 'status' }, msg);
@@ -111,7 +124,8 @@ function renderLogin(msg) {
   const err = h('p', { class: 'err' }, msg || '');
   const go = async () => {
     const v = inp.value.trim();
-    if (!/^(github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{30,})$/.test(v)) { err.textContent = 'Це не схоже на токен GitHub.'; return; }
+    if (/^gh[pousr]_/.test(v)) { err.textContent = 'Цей токен класичний і відкриває всі репозиторії акаунта. Потрібен fine-grained токен (починається з github_pat_) лише для цього сайту.'; return; }
+    if (!/^github_pat_[A-Za-z0-9_]{20,255}$/.test(v)) { err.textContent = 'Це не схоже на токен GitHub.'; return; }
     token = v; inp.value = '';
     try {
       const repo = await gh(`/repos/${REPO}`);
@@ -177,6 +191,19 @@ async function addImage(file, folder, opts) {
   pending.set('img/' + rel, { blob: r.blob });
   previews.set(key, URL.createObjectURL(r.blob));
   return { key, ...r };
+}
+/* перевірка, що файл справді PDF / Word / Excel, а не перейменований інший файл */
+const DOC_EXT = ['pdf', 'doc', 'docx', 'xls', 'xlsx'];
+async function checkDoc(f, maxMb) {
+  const ext = (f.name.split('.').pop() || '').toLowerCase();
+  if (!DOC_EXT.includes(ext)) throw new Error('Підходять PDF, Word (doc, docx) або Excel (xls, xlsx).');
+  if (f.size > maxMb * 1024 * 1024) throw new Error('Файл більший за ' + maxMb + ' МБ.');
+  if (f.size < 64) throw new Error('Файл порожній або пошкоджений.');
+  const b = new Uint8Array(await f.slice(0, 8).arrayBuffer());
+  const hex = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+  const ok = ext === 'pdf' ? hex.startsWith('25504446') : (ext === 'docx' || ext === 'xlsx') ? hex.startsWith('504b0304') : hex.startsWith('d0cf11e0a1b11ae1');
+  if (!ok) throw new Error('Вміст файлу не схожий на ' + ext.toUpperCase() + '. Збережіть його ще раз у потрібному форматі.');
+  return ext;
 }
 const fmtSize = n => n > 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' МБ' : Math.max(1, Math.round(n / 1024)) + ' КБ';
 
@@ -271,7 +298,7 @@ function forgetImage(key) {
 }
 function itemName(it) {
   const pick = v => typeof v === 'string' ? v : v && (v.uk || v.en);
-  const t = pick(it.title) || pick(it.name) || (it.n !== undefined && (it.n + (pick(it.suf) || '') + ' ' + (pick(it.text) || ''))) || (it.type && (SOC_TYPES.find(x => x[0] === it.type) || [0, it.type])[1]) || '';
+  const t = pick(it.title) || pick(it.name) || pick(it.label) || pick(it.group) || it.cur || (it.n !== undefined && (it.n + (pick(it.suf) || '') + ' ' + (pick(it.text) || ''))) || (it.type && (SOC_TYPES.find(x => x[0] === it.type) || [0, it.type])[1]) || '';
   return String(t).trim().slice(0, 90) || 'Без назви';
 }
 function delButton(arr, i, what, rerender, after) {
@@ -282,7 +309,7 @@ function delButton(arr, i, what, rerender, after) {
     const [it] = arr.splice(i, 1); after && after(it);
     ['img'].forEach(k => it[k] && forgetImage(it[k]));
     openSet.clear(); markDirty(); rerender();
-  } }, h('span', { class: 'bin', 'aria-hidden': 'true' }));
+  } }, svg(ICON.trash));
 }
 /* ---------- вибір дати ---------- */
 const MONTHS = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
@@ -413,12 +440,18 @@ function editor(label, lang, obj) {
     sync();
   });
   ed.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['b', 'i', 'u'].includes(e.key.toLowerCase())) { e.preventDefault(); if (e.key.toLowerCase() !== 'u') { document.execCommand(e.key.toLowerCase() === 'b' ? 'bold' : 'italic'); sync(); } } });
-  return h('div', { class: 'field' }, h('label', {}, h('span', {}, h('span', { class: 'lang' }, lang), label)), h('div', { class: 'rte-wrap' }, bar, ed));
+  const cnt = h('em', {});
+  const count = () => { const n = bodyLen(obj.v); cnt.textContent = n.toLocaleString('uk-UA') + ' / ' + BODY_MAX.toLocaleString('uk-UA'); cnt.classList.toggle('over', n > BODY_MAX); };
+  ed.addEventListener('input', count); count();
+  return h('div', { class: 'field' }, h('label', {}, h('span', {}, h('span', { class: 'lang' }, lang), label), cnt), h('div', { class: 'rte-wrap' }, bar, ed),
+    h('div', { class: 'hint' }, 'До 15 000 знаків з пробілами, це приблизно 6 сторінок А4'));
 }
+const BODY_MAX = 15000;
+const bodyLen = body => (body || []).reduce((n, b) => n + (typeof b === 'string' ? b.length : b.items ? (b.list || '').length + b.items.join('').length : (b.quote || '').length + (b.who || '').length), 0);
 function moveButtons(arr, i, rerender) {
   return h('span', { class: 'actions' },
-    h('button', { class: 'iconbtn', title: 'Вище', 'aria-label': 'Вище', onclick: e => { e.stopPropagation(); if (i > 0) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; markDirty(); rerender(); } } }, '↑'),
-    h('button', { class: 'iconbtn', title: 'Нижче', 'aria-label': 'Нижче', onclick: e => { e.stopPropagation(); if (i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; markDirty(); rerender(); } } }, '↓'));
+    h('button', { class: 'iconbtn', title: 'Вище', 'aria-label': 'Вище', onclick: e => { e.stopPropagation(); if (i > 0) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; markDirty(); rerender(); } } }, svg(ICON.up)),
+    h('button', { class: 'iconbtn', title: 'Нижче', 'aria-label': 'Нижче', onclick: e => { e.stopPropagation(); if (i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; markDirty(); rerender(); } } }, svg(ICON.down)));
 }
 const openSet = new Set();
 function card(id, head, body, off) {
@@ -529,7 +562,7 @@ function renderNews(main) {
           h('div', { class: 'row2' }, dateField('Дата', n, 'date'), h('div', { class: 'field' }, h('label', {}, 'Категорії'), catBox)),
           imagePicker(n, 'img', 'news', { orient: true, on: re }),
           bi('Лід, коротко про головне', n, 'lead', { area: true, max: 220 }),
-          bodyBox, h('div', { class: 'note' }, 'Виділіть слова і натисніть B або I, щоб зробити їх жирними чи курсивом. Кнопки «Список» і «Цитата» змінюють абзац, у якому стоїть курсор. У цитаті перший рядок це слова, другий (сірий) це хто їх сказав, його можна лишити порожнім. Текст, вставлений з Word чи сайту, вставляється без чужого оформлення.'),
+          bodyBox, docsBox(n, re), h('div', { class: 'note' }, 'Виділіть слова і натисніть B або I, щоб зробити їх жирними чи курсивом. Кнопки «Список» і «Цитата» змінюють абзац, у якому стоїть курсор. У цитаті перший рядок це слова, другий (сірий) це хто їх сказав, його можна лишити порожнім. Текст, вставлений з Word чи сайту, вставляється без чужого оформлення.'),
           h('div', { class: 'actions' }, showToggle(n, re),
             n.slug ? h('a', { class: 'btn ghost small', href: SITE_ROOT + 'novyny/' + n.slug + '.html', target: '_blank', rel: 'noopener' }, 'Відкрити на сайті') : null,
             !inGallery && n.img ? h('button', { class: 'btn small', onclick: () => { data.gallery.unshift({ img: n.img, title: U(n.title.uk, n.title.en), date: n.date, href: 'novyny/' + n.slug + '.html', hidden: false }); markDirty(); toast('Додано в «Моменти» на головній'); re(); } }, 'Додати в «Моменти»') : null)
@@ -541,20 +574,61 @@ function renderNews(main) {
   draw(); main.append(list);
 }
 
+function docsBox(n, re) {
+  n.docs = n.docs || [];
+  const box = h('div', { class: 'field' }, h('label', {}, 'Документи до новини'));
+  const inp = h('input', { type: 'file', accept: '.pdf,.doc,.docx,.xls,.xlsx' });
+  inp.addEventListener('change', async () => {
+    const f = inp.files[0]; inp.value = ''; if (!f) return;
+    let ext; try { ext = await checkDoc(f, 10); } catch (e) { toast(e.message, 'bad'); return; }
+    const base = f.name.replace(/\.[^.]+$/, '');
+    const path = `files/news/${slugify(n.slug || n.title.uk || 'novyna').slice(0, 40).replace(/-+$/, '') + '-' + slugify(base).slice(0, 40).replace(/-+$/, '')}-${rid()}.${ext}`;
+    pending.set(path, { blob: f });
+    n.docs.push({ file: path, size: fmtSize(f.size), name: U(base.replace(/[_-]+/g, ' ').trim(), '') });
+    openSet.add('nd-' + path); markDirty(); re();
+  });
+  const list = h('div', { class: 'list' });
+  n.docs.forEach((d, i) => list.append(card('nd-' + d.file, [h('span', { class: 'docic' }, svg(ICON.file)), h('div', { class: 't' }, h('b', {}, d.name.uk || 'Без назви'), h('span', {}, d.file.split('.').pop().toUpperCase() + ', ' + d.size)),
+    moveButtons(n.docs, i, re), delButton(n.docs, i, 'документ', re, it => forgetFile(it.file))], () => [bi('Назва документа', d, 'name', { max: 100, hint: 'Так документ буде підписаний під новиною' })])));
+  box.append(list, h('div', { class: 'docadd' }, inp), h('div', { class: 'hint' }, 'PDF, Word або Excel до 10 МБ. Документи показуються під текстом новини, PDF відкривається в браузері, інші завантажуються. Файли лежать у папці files/news.'));
+  return box;
+}
+
 let peopleTab = 0;
 function renderPeople(main) {
   const re = () => renderView();
-  main.append(h('h1', {}, 'Люди'), h('p', { class: 'lead' }, 'Сторінка «Про нас», розбита на групи. Двоє людей з позначкою «На головній» показуються темними картками на головній сторінці.'));
-  const tabs = h('div', { class: 'toolbar' }, data.people.map((g, i) => h('button', { class: 'btn' + (i === peopleTab ? ' primary' : ' ghost'), onclick: () => { peopleTab = i; re(); } }, g.group.uk + ' (' + g.items.length + ')')));
+  if (peopleTab >= data.people.length) peopleTab = Math.max(0, data.people.length - 1);
+  main.append(h('h1', {}, 'Люди'), h('p', { class: 'lead' }, 'Сторінка «Про нас» складається з категорій, наприклад «Наші ветерани» чи «Команда». Категорію можна додати, перейменувати, сховати або видалити. Люди з позначкою «На головній» показуються темними картками на головній сторінці.'));
+  const tabs = h('div', { class: 'toolbar tabs' }, data.people.map((g, i) => h('button', { class: 'btn' + (i === peopleTab ? ' primary' : ' ghost') + (g.hidden ? ' off' : ''), onclick: () => { peopleTab = i; re(); } }, (g.group.uk || 'Без назви') + ' (' + g.items.length + ')')),
+    h('button', { class: 'btn', onclick: () => { data.people.push({ group: U('Нова категорія', 'New category'), style: 'people', hidden: false, items: [] }); peopleTab = data.people.length - 1; openSet.add('grp' + peopleTab); markDirty(); re(); } }, '+ Нова категорія'));
   main.append(tabs);
   const g = data.people[peopleTab];
-  main.append(h('div', { class: 'toolbar' }, h('button', { class: 'btn primary', onclick: () => { g.items.push({ name: U(), role: U(), about: U([], []), img: '', hidden: false, home: false }); openSet.add('pp' + peopleTab + '-' + (g.items.length - 1)); markDirty(); re(); } }, '+ Додати людину'), bi('Назва групи', g, 'group')));
+  if (!g) return;
+  const addBtn = h('button', { class: 'btn primary', onclick: () => { g.items.push({ name: U(), role: U(), about: U([], []), img: '', hidden: false, home: false }); openSet.add('pp' + peopleTab + '-' + (g.items.length - 1)); markDirty(); re(); } }, '+ Додати людину');
+  main.append(h('div', { class: 'sechead' }, h('h2', {}, g.group.uk || 'Без назви'), addBtn));
+  const move = d => { const j = peopleTab + d; if (j < 0 || j >= data.people.length) return; [data.people[j], data.people[peopleTab]] = [data.people[peopleTab], data.people[j]]; peopleTab = j; markDirty(); re(); };
+  const delGroup = async () => {
+    const ok = await ask('Видалити категорію?', '«' + (g.group.uk || 'Без назви') + '» зникне зі сторінки «Про нас» разом з ' + g.items.length + ' ' + (g.items.length === 1 ? 'людиною' : 'людьми') + ' після збереження. Якщо хочете лише тимчасово прибрати, вимкніть «Показувати на сайті».', 'Видалити', true);
+    if (!ok) return;
+    const [it] = data.people.splice(peopleTab, 1); it.items.forEach(p => forgetImage(p.img)); peopleTab = Math.max(0, peopleTab - 1); openSet.clear(); markDirty(); re();
+  };
+  main.append(h('div', { class: 'list mb16' }, card('grp' + peopleTab, [h('div', { class: 't' }, h('b', {}, 'Налаштування категорії'), h('span', {}, 'Назва, вигляд карток, порядок на сторінці')),
+    g.hidden ? h('span', { class: 'badge hid' }, 'Приховано') : null,
+    h('span', { class: 'actions' },
+      h('button', { class: 'iconbtn', title: 'Вище на сторінці', 'aria-label': 'Вище на сторінці', onclick: e => { e.stopPropagation(); move(-1); } }, svg(ICON.up)),
+      h('button', { class: 'iconbtn', title: 'Нижче на сторінці', 'aria-label': 'Нижче на сторінці', onclick: e => { e.stopPropagation(); move(1); } }, svg(ICON.down)),
+      h('button', { class: 'iconbtn del', title: 'Видалити категорію', 'aria-label': 'Видалити категорію', onclick: e => { e.stopPropagation(); delGroup(); } }, svg(ICON.trash)))], () => [
+    bi('Назва категорії', g, 'group', { max: 50, on: () => { const h2 = main.querySelector('.sechead h2'); if (h2) h2.textContent = g.group.uk || 'Без назви'; } }),
+    select('Вигляд карток', g, 'style', [['people', 'Компактні: фото, імʼя, посада'], ['vets', 'Великі темні: фото, імʼя, посада і факти про людину']]),
+    showToggle(g, re)
+  ], g.hidden)));
   const list = h('div', { class: 'list' });
+  if (!g.items.length) list.append(h('div', { class: 'empty' }, 'У цій категорії ще нікого немає. Натисніть «+ Додати людину».'));
   g.items.forEach((p, i) => list.append(card('pp' + peopleTab + '-' + i, head(p.img, p.name.uk, p.role.uk + (p.home ? '  На головній' : ''), p, [moveButtons(g.items, i, re), delButton(g.items, i, 'людину', re)]), () => [
     imagePicker(p, 'img', 'people', { label: 'Фото', on: re }),
     bi('Імʼя та прізвище', p, 'name', { max: 40 }),
     bi('Посада', p, 'role', { max: 60 }),
-    linesBi('Коротко про людину', p, 'about', 'Кожен факт з нового рядка'),
+    linesBi('Коротко про людину', p, 'about', 'Кожен факт з нового рядка. Показується у великих темних картках'),
     h('div', { class: 'actions' }, showToggle(p, re), toggle('На головній сторінці', p, 'home', re))
   ], p.hidden)));
   main.append(list);
@@ -565,12 +639,10 @@ function renderSupport(main) {
   main.append(h('h1', {}, 'Підтримати'), h('p', { class: 'lead' }, 'Реквізити обох організацій і картки онлайн-оплати поруч з ними. Картку можна додати, змінити посилання, колір або сховати. Пошта для партнерств змінюється в розділі «Контакти і підвал».'));
   data.orgs.forEach((o, oi) => {
     main.append(h('h2', { class: 'sec' }, o.name.uk));
-    main.append(h('div', { class: 'list' }, card('o' + oi, head(undefined, 'Реквізити', o.iban), () => [
-      bi('Повна назва', o, 'name'), bi('Коротка назва на вкладці', o, 'short'),
-      h('div', { class: 'row2' },
-        text('IBAN', o, 'iban', { check: v => /^UA\d{2}[\d ]{20,40}$/.test(v.replace(/\s+/g, ' ').trim()), hint: 'Формат UA00 0000 …' }),
-        text('Код ЄДРПОУ', o, 'edrpou', { check: v => /^\d{8,10}$/.test(v) }))
+    main.append(h('div', { class: 'list' }, card('o' + oi, head(undefined, 'Назва організації', o.short.uk), () => [
+      bi('Повна назва', o, 'name'), bi('Коротка назва на вкладці', o, 'short')
     ])));
+    accountsBox(main, o, oi, re);
     main.append(h('div', { class: 'toolbar mt12' }, h('button', { class: 'btn', onclick: () => { o.pay_cards.push({ title: U('Онлайн-переказ карткою', 'Online card payment'), text: U(), btn: U('Перейти до оплати', 'Go to payment'), link: '', color: 'blue', hidden: false }); openSet.add('pc' + oi + '-' + (o.pay_cards.length - 1)); markDirty(); re(); } }, '+ Додати картку оплати')));
     const list = h('div', { class: 'list' });
     o.pay_cards.forEach((c, ci) => list.append(card('pc' + oi + '-' + ci, head(undefined, c.title.uk, (c.color === 'blue' ? 'Синя' : 'Темна') + '  ' + c.link, c, [moveButtons(o.pay_cards, ci, re), delButton(o.pay_cards, ci, 'картку оплати', re)]), () => [
@@ -580,13 +652,32 @@ function renderSupport(main) {
     ], c.hidden)));
     main.append(list);
   });
-  main.append(h('h2', { class: 'sec' }, 'Банк для валютних переказів'));
-  const b = data.bank;
-  main.append(h('div', { class: 'list' }, card('bank', head(undefined, b.name, 'SWIFT ' + b.swift), () => [
-    h('div', { class: 'row2' }, text('Банк', b, 'name'), text('SWIFT', b, 'swift')), text('Адреса банку', b, 'addr'), text('Банк і адреса англійською', b, 'en'),
-    ...Object.entries(data.corr).map(([cur, c]) => h('div', { class: 'field' }, h('label', {}, 'Банк-кореспондент, ' + cur),
-      h('div', { class: 'row2' }, text('Назва і адреса', c, 'uk', { lang: 'UA' }), text('Назва і адреса', c, 'en', { lang: 'EN' })), text('SWIFT', c, 'swift')))
-  ])));
+}
+
+function accountsBox(main, o, oi, re) {
+  o.accounts = o.accounts || [];
+  main.append(h('div', { class: 'sechead sm' }, h('h3', {}, 'Реквізити по валютах'),
+    h('button', { class: 'btn', onclick: () => {
+      const last = o.accounts[o.accounts.length - 1];
+      o.accounts.push({ cur: 'Нова валюта', hidden: false, rows: last ? JSON.parse(JSON.stringify(last.rows)) : [{ label: U('Номер рахунку, IBAN', 'Account number, IBAN'), value: U(), mono: true, copy: true }] });
+      openSet.add('ac' + oi + '-' + (o.accounts.length - 1)); markDirty(); re();
+    } }, '+ Додати валюту')));
+  const list = h('div', { class: 'list' });
+  o.accounts.forEach((a, ai) => list.append(card('ac' + oi + '-' + ai, head(undefined, a.cur || 'Без назви', a.rows.length + ' ' + (a.rows.length % 10 === 1 && a.rows.length % 100 !== 11 ? 'поле' : a.rows.length % 10 >= 2 && a.rows.length % 10 <= 4 && (a.rows.length % 100 < 10 || a.rows.length % 100 >= 20) ? 'поля' : 'полів'), a, [moveButtons(o.accounts, ai, re), delButton(o.accounts, ai, 'вкладку валюти', re)]), () => {
+    const rows = h('div', { class: 'reqrows' });
+    a.rows.forEach((r, ri) => rows.append(h('div', { class: 'reqrow' },
+      h('div', { class: 'reqrow-top' }, h('b', {}, (ri + 1) + '. ' + (r.label.uk || 'Нове поле')), h('span', { class: 'actions' }, moveButtons(a.rows, ri, re), delButton(a.rows, ri, 'поле', re))),
+      h('div', { class: 'row2' }, text('Назва поля', r.label, 'uk', { lang: 'UA', ph: 'Наприклад, SWIFT BIC' }), text('Назва поля', r.label, 'en', { lang: 'EN', ph: 'Наприклад, SWIFT BIC' })),
+      h('div', { class: 'row2' }, text('Значення', r.value, 'uk', { lang: 'UA' }), text('Значення', r.value, 'en', { lang: 'EN', hint: 'Якщо порожньо, буде як українською. Номери й коди писати один раз не треба' })),
+      h('div', { class: 'actions' }, toggle('Номер або код (рівний шрифт)', r, 'mono'), toggle('Кнопка «Копіювати»', r, 'copy')))));
+    return [
+      text('Назва вкладки', a, 'cur', { max: 12, hint: 'Зазвичай код валюти: UAH, EUR, USD, GBP, PLN', on: () => {} }),
+      rows,
+      h('div', { class: 'actions' }, h('button', { class: 'btn small', onclick: () => { a.rows.push({ label: U(), value: U(), mono: false, copy: true }); markDirty(); re(); } }, '+ Додати поле'), showToggle(a, re)),
+      h('div', { class: 'hint' }, 'Поля показуються на сайті в тому порядку, що тут. Порожні поля не показуються. Нова вкладка копіює поля з останньої, лишається змінити значення.')
+    ];
+  }, a.hidden)));
+  main.append(list);
 }
 
 function renderContacts(main) {
@@ -633,11 +724,10 @@ function renderReports(main) {
   data.reports.forEach((r, i) => list.append(card('r' + i, head(undefined, r.title.uk, r.year + '  ' + (r.file ? r.file.split('.').pop().toUpperCase() + ' ' + r.size : 'файл не додано'), r, [moveButtons(data.reports, i, re), delButton(data.reports, i, 'звіт', re, it => forgetFile(it.file))]), () => {
     const inp = h('input', { type: 'file', accept: '.pdf,.docx,.doc,.xlsx,.xls' });
     const info = h('div', { class: 'hint' }, r.file ? 'Файл: ' + r.file : 'Файл ще не додано');
-    inp.addEventListener('change', () => {
+    inp.addEventListener('change', async () => {
       const f = inp.files[0]; if (!f) return;
-      const ext = (f.name.split('.').pop() || '').toLowerCase();
-      if (!['pdf', 'docx', 'doc', 'xlsx', 'xls'].includes(ext)) { toast('Підходять PDF, Word або Excel.', 'bad'); return; }
-      if (f.size > 40 * 1024 * 1024) { toast('Файл більший за 40 МБ.', 'bad'); return; }
+      let ext; try { ext = await checkDoc(f, 40); } catch (e) { toast(e.message, 'bad'); inp.value = ''; return; }
+      if (r.file) forgetFile(r.file);
       const path = `files/reports/${slugify((r.year || '') + '-' + (r.title.uk || f.name.replace(/\.[^.]+$/, '')))}-${rid()}.${ext}`;
       pending.set(path, { blob: f }); r.file = path; r.size = fmtSize(f.size);
       info.textContent = 'Файл: ' + f.name + ', ' + r.size; markDirty();
@@ -671,7 +761,9 @@ function validateAll() {
   data.gallery.forEach(g => { if (!g.hidden) { req(g.img, 'у «Моментах» картка без фото'); if (!okUrl(g.href)) e.push('неправильне посилання в «Моментах»'); } });
   data.partners.forEach(p => { if (!p.hidden) { req(p.img, 'партнер без логотипа'); req(p.name.uk, 'партнер без назви'); if (!okUrl(p.url)) e.push('неправильне посилання партнера'); } });
   data.facts.forEach(f => { if (!f.hidden && (f.n === '' || isNaN(f.n))) e.push('цифра без числа'); });
-  data.people.forEach(g => g.items.forEach(p => { if (!p.hidden) req(p.name.uk, 'людина без імені'); }));
+  data.people.forEach(g => { req(g.group.uk, 'категорія людей без назви'); g.items.forEach(p => { if (!p.hidden) req(p.name.uk, 'людина без імені'); }); });
+  data.news.forEach(n => { if ((n.body && (bodyLen(n.body.uk) > BODY_MAX || bodyLen(n.body.en) > BODY_MAX))) e.push('текст новини «' + (n.title.uk || '').slice(0, 30) + '» довший за 15 000 знаків'); (n.docs || []).forEach(d => req(d.name.uk, 'документ без назви в новині «' + (n.title.uk || '').slice(0, 30) + '»')); });
+  data.orgs.forEach(o => (o.accounts || []).forEach(a => { if (!a.hidden) { req(a.cur, 'вкладка реквізитів без назви'); a.rows.forEach(r => { if ((r.value.uk || r.value.en) && !r.label.uk) e.push('поле реквізитів без назви (' + a.cur + ')'); }); } }));
   data.orgs.forEach(o => o.pay_cards.forEach(c => { if (!c.hidden && (!c.link || !okUrl(c.link))) e.push('картка оплати без правильного посилання'); }));
   data.reports.forEach(r => { if (!r.hidden) { req(r.file, 'звіт без файлу'); req(r.title.uk, 'звіт без назви'); } });
   const c = data.contacts;

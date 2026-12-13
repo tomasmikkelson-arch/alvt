@@ -127,7 +127,9 @@
      "hidden": false,
      "home": false
     }
-   ]
+   ],
+   "style": "vets",
+   "hidden": false
   },
   {
    "group": {
@@ -203,7 +205,9 @@
      "hidden": false,
      "home": false
     }
-   ]
+   ],
+   "style": "people",
+   "hidden": false
   },
   {
    "group": {
@@ -245,7 +249,9 @@
      "hidden": false,
      "home": false
     }
-   ]
+   ],
+   "style": "people",
+   "hidden": false
   },
   {
    "group": {
@@ -304,7 +310,9 @@
      "hidden": false,
      "home": false
     }
-   ]
+   ],
+   "style": "people",
+   "hidden": false
   }
  ],
  "facts": [
@@ -455,7 +463,8 @@
      "We are proud of Anastasiia and sincerely congratulate her on this well-deserved state award!"
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "proyekt-vershyny-muzhnosti-zaversheno",
@@ -490,7 +499,8 @@
      "This initiative was implemented under the project “Piloting Community-Level Solutions for Socio-Economic Reintegration in Lviv Oblast”, implemented by SILab Ukraine NGO on behalf of the German Government under the REYOIN project “Promoting the Socio-Economic Integration of Ukrainians Returning from Abroad, Internally Displaced Persons and Host Community Members in Ukraine”, carried out by Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH: Sustainable Economic Development."
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "ho-alyans-veteraniv-prodovzhuye-rozbudovu-systemy-reintehratsiyi-veteraniv",
@@ -529,7 +539,8 @@
      "The initiative is carried out within the project “Community-Driven Solutions Piloting for Socio-Economic Reintegration in Lviv Region”, implemented by the NGO SiLab Ukraine on behalf of the Federal Ministry for Economic Cooperation and Development (BMZ) within the project “REYOIN: Promoting socio-economic integration of returnees, internally displaced persons, and the population of host communities in Ukraine”, carried out by Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH."
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "ho-alyans-veteraniv-zavershyla-pershyy-sezon-prohramy-adaptyvnoho-hirskolyzhnoho-sportu-dlya-veteraniv",
@@ -558,7 +569,8 @@
      "Thank you to all participants and partners, more to come."
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "ho-alyans-veteraniv-stvoryla-pershyy-v-ukrayini-khab-adaptyvnoho-hirskolyzhnoho-sportu-dlya-veteraniv",
@@ -589,7 +601,8 @@
      "The project aims to build a sustainable national model for the physical and psychological rehabilitation of Ukrainian veterans through adaptive winter sports, and the Hub in Boryslav is one of the steps on this path."
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "ukrayinski-ta-amerykanski-veterany-obyednaly-zusyllya-dlya-reabilitatsiyi-vazhko-poranenykh-zakhysnykiv-ukrayiny",
@@ -621,7 +634,8 @@
      "The Ukrainian delegation was represented by the leadership of Veterans Alliance, veterans of the Armed Forces of Ukraine, and Ukrainian professionals training in adaptive alpine skiing within the Adaptive Skiing for Veterans programme, implemented with the support of Razom for Ukraine."
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "u-ssha-startuvav-reabilitatsiynyy-proyekt-dlya-ukrayinskykh-veteraniv-z-amputatsiyeyu-nyzhnoyi-kintsivky",
@@ -652,7 +666,8 @@
      "After completing the programme, participants will bring specialized equipment back to Ukraine and help launch the first training camps at Bukovytsia Ski Resort in Lviv region. The initiative will lay the groundwork for a national system of adaptive winter sports in Ukraine."
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "komanda-obyednannya-alyans-veteraniv-ta-uchasnykiv-proyektu-adaptive-skiing-for-veterans-prybula-do-ssha",
@@ -682,7 +697,8 @@
      "The project is implemented with the support of the charitable foundation Razom for Ukraine."
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "vidbir-veteraniv-ta-veteranok-na-navchannya-u-ssha-startuvav",
@@ -733,7 +749,8 @@
      "The programme is fully funded for participants and is implemented by Veterans Alliance with the support of Razom for Ukraine."
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "obyednannya-alyans-veteraniv-ta-boryslavska-miska-rada-stvoryuyut-na-lvivshchyni-khab-adaptyvnoho-hirskolyzhnoho-sportu-dlya-veteraniv",
@@ -764,7 +781,8 @@
      "The organization welcomes cooperation from business representatives, veterans, coaches, and athletes interested in supporting this initiative."
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "zbirna-komanda-alyans-veteraniv-vyborola-sriblo-na-vseukrayinskykh-zmagannyakh-z-adaptyvnoho-peyntbolu",
@@ -793,7 +811,8 @@
      "Congratulations!"
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "obyednannya-alyans-veteraniv-rozvyvaye-adaptyvnyy-hirskolyzhnyy-sport-v-ukrayini",
@@ -824,7 +843,8 @@
      "We thank the Ministry of Youth and Sports of Ukraine and the National Olympic Committee of Ukraine for their involvement, and our comrades from Defenders’ Power for initiating the roundtable!"
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "ukrayinski-veterany-zvernulysya-do-henseka-nato-marka-rutte-naperedodni-samitu-u-gaazi",
@@ -863,7 +883,8 @@
      "The appeal was signed by representatives of: Veterans Alliance, Defenders’ Power, the VETERANKA movement, Veteran Community of Ukraine “Sertsevir”, Union of Wounded Military of Ukraine “Strong 300”, Indestructible Kharkiv, the Chernihiv branch of the Federation of Sports of War Veterans, Power.Defense.Honor, Rehabilitation of ATO Veterans through Sports, All-Ukrainian Union of SSO Veterans, and SUVIATO."
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "obiednannya-alyans-veteraniv-navchaye-ukrayinskykh-ditey-ta-pidlitkiv-navychkam-taktychnoyi-medytsyny",
@@ -896,7 +917,8 @@
      "Inspired by the good feedback and the sincere smiles of children, we continue our work for the benefit of society. We work for life."
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "prezydent-obiednannya-alyans-veteraniv-vystupyv-na-naukovo-praktychniy-konferenciyi-povernennya-shlyakh-do-mentalnoho-vidnovlennya",
@@ -929,7 +951,8 @@
      "He urged veterans not to be afraid to seek help from mental health professionals and to join in helping fellow veterans who struggle to cope with war trauma on their own."
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   },
   {
    "slug": "prezydent-ukrayiny-nahorodyv-vitceprezydenta-obiednannya-alyans-veteraniv-artema-pohoriloho-ordenom-za-zasluhy-iii-stupenyu",
@@ -958,7 +981,8 @@
      "We are proud!"
     ]
    },
-   "hidden": false
+   "hidden": false,
+   "docs": []
   }
  ],
  "partners": [
@@ -1055,8 +1079,6 @@
     "uk": "Благодійний фонд",
     "en": "Charitable foundation"
    },
-   "iban": "UA89 3348 5100 0000 0026 0002 64680",
-   "edrpou": "45585167",
    "note": "Гуманітарна допомога цивільним і дітям, повернення депортованих дітей, Recovery Camp",
    "pay_cards": [
     {
@@ -1076,6 +1098,380 @@
      "color": "ink",
      "hidden": false
     }
+   ],
+   "accounts": [
+    {
+     "cur": "UAH",
+     "rows": [
+      {
+       "label": {
+        "uk": "Номер рахунку, IBAN",
+        "en": "Account number, IBAN"
+       },
+       "value": {
+        "uk": "UA89 3348 5100 0000 0026 0002 64680",
+        "en": "UA89 3348 5100 0000 0026 0002 64680"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Валюта платежу",
+        "en": "Payment currency"
+       },
+       "value": {
+        "uk": "UAH",
+        "en": "UAH"
+       },
+       "mono": false,
+       "copy": false
+      },
+      {
+       "label": {
+        "uk": "Отримувач",
+        "en": "Beneficiary"
+       },
+       "value": {
+        "uk": "БО «МБФ «Альянс Ветеранів»",
+        "en": "CO “ICF “Veterans Alliance”"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Код ЄДРПОУ",
+        "en": "EDRPOU code"
+       },
+       "value": {
+        "uk": "45585167",
+        "en": "45585167"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Юридична адреса",
+        "en": "Legal address"
+       },
+       "value": {
+        "uk": "вул. Басейна, 5Б, Київ, 01024",
+        "en": "01024, 5B Baseina St, Kyiv, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      }
+     ],
+     "hidden": false
+    },
+    {
+     "cur": "EUR",
+     "rows": [
+      {
+       "label": {
+        "uk": "Номер рахунку, IBAN",
+        "en": "Account number, IBAN"
+       },
+       "value": {
+        "uk": "UA89 3348 5100 0000 0026 0002 64680",
+        "en": "UA89 3348 5100 0000 0026 0002 64680"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Валюта платежу",
+        "en": "Payment currency"
+       },
+       "value": {
+        "uk": "EUR",
+        "en": "EUR"
+       },
+       "mono": false,
+       "copy": false
+      },
+      {
+       "label": {
+        "uk": "Отримувач",
+        "en": "Beneficiary"
+       },
+       "value": {
+        "uk": "БО «МБФ «Альянс Ветеранів»",
+        "en": "CO “ICF “Veterans Alliance”"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Юридична адреса",
+        "en": "Legal address"
+       },
+       "value": {
+        "uk": "вул. Басейна, 5Б, Київ, 01024",
+        "en": "01024, 5B Baseina St, Kyiv, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Банк отримувача",
+        "en": "Beneficiary bank"
+       },
+       "value": {
+        "uk": "Перший Український Міжнародний Банк, вул. Андріївська, 4, м. Київ, 04070, Україна",
+        "en": "First Ukrainian International Bank, 4 Andriivska St, Kyiv, 04070, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "SWIFT BIC",
+        "en": "SWIFT BIC"
+       },
+       "value": {
+        "uk": "FUIBUA2X",
+        "en": "FUIBUA2X"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Банк-кореспондент",
+        "en": "Correspondent bank"
+       },
+       "value": {
+        "uk": "Commerzbank AG, Kaiserplatz, 60261, Frankfurt am Main, Німеччина",
+        "en": "Commerzbank AG, Kaiserplatz, 60261, Frankfurt am Main, Germany"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "SWIFT банку-кореспондента",
+        "en": "Correspondent bank SWIFT"
+       },
+       "value": {
+        "uk": "COBADEFF",
+        "en": "COBADEFF"
+       },
+       "mono": true,
+       "copy": true
+      }
+     ],
+     "hidden": false
+    },
+    {
+     "cur": "USD",
+     "rows": [
+      {
+       "label": {
+        "uk": "Номер рахунку, IBAN",
+        "en": "Account number, IBAN"
+       },
+       "value": {
+        "uk": "UA89 3348 5100 0000 0026 0002 64680",
+        "en": "UA89 3348 5100 0000 0026 0002 64680"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Валюта платежу",
+        "en": "Payment currency"
+       },
+       "value": {
+        "uk": "USD",
+        "en": "USD"
+       },
+       "mono": false,
+       "copy": false
+      },
+      {
+       "label": {
+        "uk": "Отримувач",
+        "en": "Beneficiary"
+       },
+       "value": {
+        "uk": "БО «МБФ «Альянс Ветеранів»",
+        "en": "CO “ICF “Veterans Alliance”"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Юридична адреса",
+        "en": "Legal address"
+       },
+       "value": {
+        "uk": "вул. Басейна, 5Б, Київ, 01024",
+        "en": "01024, 5B Baseina St, Kyiv, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Банк отримувача",
+        "en": "Beneficiary bank"
+       },
+       "value": {
+        "uk": "Перший Український Міжнародний Банк, вул. Андріївська, 4, м. Київ, 04070, Україна",
+        "en": "First Ukrainian International Bank, 4 Andriivska St, Kyiv, 04070, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "SWIFT BIC",
+        "en": "SWIFT BIC"
+       },
+       "value": {
+        "uk": "FUIBUA2X",
+        "en": "FUIBUA2X"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Банк-кореспондент",
+        "en": "Correspondent bank"
+       },
+       "value": {
+        "uk": "JPMorgan Chase Bank N.A., 270 Park Avenue, NY 10017, Нью-Йорк",
+        "en": "JPMorgan Chase Bank N.A., 270 Park Avenue, New York, NY 10017"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "SWIFT банку-кореспондента",
+        "en": "Correspondent bank SWIFT"
+       },
+       "value": {
+        "uk": "CHASUS33",
+        "en": "CHASUS33"
+       },
+       "mono": true,
+       "copy": true
+      }
+     ],
+     "hidden": false
+    },
+    {
+     "cur": "GBP",
+     "rows": [
+      {
+       "label": {
+        "uk": "Номер рахунку, IBAN",
+        "en": "Account number, IBAN"
+       },
+       "value": {
+        "uk": "UA89 3348 5100 0000 0026 0002 64680",
+        "en": "UA89 3348 5100 0000 0026 0002 64680"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Валюта платежу",
+        "en": "Payment currency"
+       },
+       "value": {
+        "uk": "GBP",
+        "en": "GBP"
+       },
+       "mono": false,
+       "copy": false
+      },
+      {
+       "label": {
+        "uk": "Отримувач",
+        "en": "Beneficiary"
+       },
+       "value": {
+        "uk": "БО «МБФ «Альянс Ветеранів»",
+        "en": "CO “ICF “Veterans Alliance”"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Юридична адреса",
+        "en": "Legal address"
+       },
+       "value": {
+        "uk": "вул. Басейна, 5Б, Київ, 01024",
+        "en": "01024, 5B Baseina St, Kyiv, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Банк отримувача",
+        "en": "Beneficiary bank"
+       },
+       "value": {
+        "uk": "Перший Український Міжнародний Банк, вул. Андріївська, 4, м. Київ, 04070, Україна",
+        "en": "First Ukrainian International Bank, 4 Andriivska St, Kyiv, 04070, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "SWIFT BIC",
+        "en": "SWIFT BIC"
+       },
+       "value": {
+        "uk": "FUIBUA2X",
+        "en": "FUIBUA2X"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Банк-кореспондент",
+        "en": "Correspondent bank"
+       },
+       "value": {
+        "uk": "Raiffeisen Bank International AG, Am Stadtpark 9, A-1030 Vienna",
+        "en": "Raiffeisen Bank International AG, Am Stadtpark 9, A-1030 Vienna"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "SWIFT банку-кореспондента",
+        "en": "Correspondent bank SWIFT"
+       },
+       "value": {
+        "uk": "RZBAATWW",
+        "en": "RZBAATWW"
+       },
+       "mono": true,
+       "copy": true
+      }
+     ],
+     "hidden": false
+    }
    ]
   },
   {
@@ -1088,8 +1484,6 @@
     "uk": "Громадська організація",
     "en": "Non-governmental organization"
    },
-   "iban": "UA24 3348 5100 0000 0026 0062 73545",
-   "edrpou": "45679464",
    "note": "Реабілітація та адаптивний спорт, підтримка «рівний–рівному», міжнародна співпраця",
    "pay_cards": [
     {
@@ -1109,32 +1503,383 @@
      "color": "ink",
      "hidden": false
     }
+   ],
+   "accounts": [
+    {
+     "cur": "UAH",
+     "rows": [
+      {
+       "label": {
+        "uk": "Номер рахунку, IBAN",
+        "en": "Account number, IBAN"
+       },
+       "value": {
+        "uk": "UA24 3348 5100 0000 0026 0062 73545",
+        "en": "UA24 3348 5100 0000 0026 0062 73545"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Валюта платежу",
+        "en": "Payment currency"
+       },
+       "value": {
+        "uk": "UAH",
+        "en": "UAH"
+       },
+       "mono": false,
+       "copy": false
+      },
+      {
+       "label": {
+        "uk": "Отримувач",
+        "en": "Beneficiary"
+       },
+       "value": {
+        "uk": "ГО «Альянс Ветеранів»",
+        "en": "NGO “Veterans Alliance”"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Код ЄДРПОУ",
+        "en": "EDRPOU code"
+       },
+       "value": {
+        "uk": "45679464",
+        "en": "45679464"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Юридична адреса",
+        "en": "Legal address"
+       },
+       "value": {
+        "uk": "вул. Басейна, 5Б, Київ, 01024",
+        "en": "01024, 5B Baseina St, Kyiv, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      }
+     ],
+     "hidden": false
+    },
+    {
+     "cur": "EUR",
+     "rows": [
+      {
+       "label": {
+        "uk": "Номер рахунку, IBAN",
+        "en": "Account number, IBAN"
+       },
+       "value": {
+        "uk": "UA24 3348 5100 0000 0026 0062 73545",
+        "en": "UA24 3348 5100 0000 0026 0062 73545"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Валюта платежу",
+        "en": "Payment currency"
+       },
+       "value": {
+        "uk": "EUR",
+        "en": "EUR"
+       },
+       "mono": false,
+       "copy": false
+      },
+      {
+       "label": {
+        "uk": "Отримувач",
+        "en": "Beneficiary"
+       },
+       "value": {
+        "uk": "ГО «Альянс Ветеранів»",
+        "en": "NGO “Veterans Alliance”"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Юридична адреса",
+        "en": "Legal address"
+       },
+       "value": {
+        "uk": "вул. Басейна, 5Б, Київ, 01024",
+        "en": "01024, 5B Baseina St, Kyiv, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Банк отримувача",
+        "en": "Beneficiary bank"
+       },
+       "value": {
+        "uk": "Перший Український Міжнародний Банк, вул. Андріївська, 4, м. Київ, 04070, Україна",
+        "en": "First Ukrainian International Bank, 4 Andriivska St, Kyiv, 04070, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "SWIFT BIC",
+        "en": "SWIFT BIC"
+       },
+       "value": {
+        "uk": "FUIBUA2X",
+        "en": "FUIBUA2X"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Банк-кореспондент",
+        "en": "Correspondent bank"
+       },
+       "value": {
+        "uk": "Commerzbank AG, Kaiserplatz, 60261, Frankfurt am Main, Німеччина",
+        "en": "Commerzbank AG, Kaiserplatz, 60261, Frankfurt am Main, Germany"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "SWIFT банку-кореспондента",
+        "en": "Correspondent bank SWIFT"
+       },
+       "value": {
+        "uk": "COBADEFF",
+        "en": "COBADEFF"
+       },
+       "mono": true,
+       "copy": true
+      }
+     ],
+     "hidden": false
+    },
+    {
+     "cur": "USD",
+     "rows": [
+      {
+       "label": {
+        "uk": "Номер рахунку, IBAN",
+        "en": "Account number, IBAN"
+       },
+       "value": {
+        "uk": "UA24 3348 5100 0000 0026 0062 73545",
+        "en": "UA24 3348 5100 0000 0026 0062 73545"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Валюта платежу",
+        "en": "Payment currency"
+       },
+       "value": {
+        "uk": "USD",
+        "en": "USD"
+       },
+       "mono": false,
+       "copy": false
+      },
+      {
+       "label": {
+        "uk": "Отримувач",
+        "en": "Beneficiary"
+       },
+       "value": {
+        "uk": "ГО «Альянс Ветеранів»",
+        "en": "NGO “Veterans Alliance”"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Юридична адреса",
+        "en": "Legal address"
+       },
+       "value": {
+        "uk": "вул. Басейна, 5Б, Київ, 01024",
+        "en": "01024, 5B Baseina St, Kyiv, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Банк отримувача",
+        "en": "Beneficiary bank"
+       },
+       "value": {
+        "uk": "Перший Український Міжнародний Банк, вул. Андріївська, 4, м. Київ, 04070, Україна",
+        "en": "First Ukrainian International Bank, 4 Andriivska St, Kyiv, 04070, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "SWIFT BIC",
+        "en": "SWIFT BIC"
+       },
+       "value": {
+        "uk": "FUIBUA2X",
+        "en": "FUIBUA2X"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Банк-кореспондент",
+        "en": "Correspondent bank"
+       },
+       "value": {
+        "uk": "JPMorgan Chase Bank N.A., 270 Park Avenue, NY 10017, Нью-Йорк",
+        "en": "JPMorgan Chase Bank N.A., 270 Park Avenue, New York, NY 10017"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "SWIFT банку-кореспондента",
+        "en": "Correspondent bank SWIFT"
+       },
+       "value": {
+        "uk": "CHASUS33",
+        "en": "CHASUS33"
+       },
+       "mono": true,
+       "copy": true
+      }
+     ],
+     "hidden": false
+    },
+    {
+     "cur": "GBP",
+     "rows": [
+      {
+       "label": {
+        "uk": "Номер рахунку, IBAN",
+        "en": "Account number, IBAN"
+       },
+       "value": {
+        "uk": "UA24 3348 5100 0000 0026 0062 73545",
+        "en": "UA24 3348 5100 0000 0026 0062 73545"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Валюта платежу",
+        "en": "Payment currency"
+       },
+       "value": {
+        "uk": "GBP",
+        "en": "GBP"
+       },
+       "mono": false,
+       "copy": false
+      },
+      {
+       "label": {
+        "uk": "Отримувач",
+        "en": "Beneficiary"
+       },
+       "value": {
+        "uk": "ГО «Альянс Ветеранів»",
+        "en": "NGO “Veterans Alliance”"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Юридична адреса",
+        "en": "Legal address"
+       },
+       "value": {
+        "uk": "вул. Басейна, 5Б, Київ, 01024",
+        "en": "01024, 5B Baseina St, Kyiv, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Банк отримувача",
+        "en": "Beneficiary bank"
+       },
+       "value": {
+        "uk": "Перший Український Міжнародний Банк, вул. Андріївська, 4, м. Київ, 04070, Україна",
+        "en": "First Ukrainian International Bank, 4 Andriivska St, Kyiv, 04070, Ukraine"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "SWIFT BIC",
+        "en": "SWIFT BIC"
+       },
+       "value": {
+        "uk": "FUIBUA2X",
+        "en": "FUIBUA2X"
+       },
+       "mono": true,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "Банк-кореспондент",
+        "en": "Correspondent bank"
+       },
+       "value": {
+        "uk": "Raiffeisen Bank International AG, Am Stadtpark 9, A-1030 Vienna",
+        "en": "Raiffeisen Bank International AG, Am Stadtpark 9, A-1030 Vienna"
+       },
+       "mono": false,
+       "copy": true
+      },
+      {
+       "label": {
+        "uk": "SWIFT банку-кореспондента",
+        "en": "Correspondent bank SWIFT"
+       },
+       "value": {
+        "uk": "RZBAATWW",
+        "en": "RZBAATWW"
+       },
+       "mono": true,
+       "copy": true
+      }
+     ],
+     "hidden": false
+    }
    ]
   }
  ],
- "bank": {
-  "name": "Перший Український Міжнародний Банк",
-  "addr": "вул. Андріївська, 4, м. Київ, 04070, Україна",
-  "swift": "FUIBUA2X",
-  "en": "First Ukrainian International Bank, 4 Andriivska St, Kyiv, 04070, Ukraine"
- },
- "corr": {
-  "EUR": {
-   "uk": "Commerzbank AG, Kaiserplatz, 60261, Frankfurt am Main, Німеччина",
-   "swift": "COBADEFF",
-   "en": "Commerzbank AG, Kaiserplatz, 60261, Frankfurt am Main, Germany"
-  },
-  "USD": {
-   "uk": "JPMorgan Chase Bank N.A., 270 Park Avenue, NY 10017, Нью-Йорк",
-   "swift": "CHASUS33",
-   "en": "JPMorgan Chase Bank N.A., 270 Park Avenue, New York, NY 10017"
-  },
-  "GBP": {
-   "uk": "Raiffeisen Bank International AG, Am Stadtpark 9, A-1030 Vienna",
-   "swift": "RZBAATWW",
-   "en": "Raiffeisen Bank International AG, Am Stadtpark 9, A-1030 Vienna"
-  }
- },
  "reports": [],
  "cats": {
   "uk": {

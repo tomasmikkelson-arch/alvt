@@ -941,3 +941,17 @@ html[data-lang=en] .prose blockquote::before{content:"“"}
 .prose ol li::before{content:counter(n);position:absolute;left:0;top:.1em;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--lav);color:var(--blue);font-size:13px;font-weight:600;line-height:1}
 .prose strong{font-weight:600;color:var(--ink)}
 .prose em{font-style:italic}
+
+/* документи до новини */
+.docs{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.docs h2{margin-bottom:16px}
+.doc-list{display:grid;gap:10px}
+.doc{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:box-shadow .18s cubic-bezier(.22,1,.36,1),transform .18s cubic-bezier(.22,1,.36,1)}
+.doc:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+.doc:active{transform:scale(.99)}
+.doc-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--lav);color:var(--blue)}
+.doc-ic svg,.doc-go svg{width:20px;height:20px}
+.doc-t{flex:1;min-width:0;display:grid;gap:2px}
+.doc-t b{font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.doc-t small{font-size:13px;color:var(--muted)}
+.doc-go{flex:none;color:var(--blue)}

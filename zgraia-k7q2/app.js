@@ -296,7 +296,7 @@ function ask(title, msg, okText, danger) {
 }
 /* файли, на які більше ніщо не посилається, прибираються з репозиторію разом зі збереженням */
 function forgetFile(path) {
-  if (!path || !/^(img\/up|files\/reports)\/[\w.\-/]+$/.test(path) || path.includes('..')) return;
+  if (!path || !/^(img\/up|files\/reports|files\/news)\/[\w.\-/]+$/.test(path) || path.includes('..')) return;
   if (pending.has(path)) pending.delete(path); else deletes.add(path);
 }
 function forgetImage(key) {
@@ -311,14 +311,14 @@ function itemName(it) {
   const t = pick(it.title) || pick(it.name) || pick(it.label) || pick(it.group) || it.cur || (it.n !== undefined && (it.n + (pick(it.suf) || '') + ' ' + (pick(it.text) || ''))) || (it.type && (SOC_TYPES.find(x => x[0] === it.type) || [0, it.type])[1]) || '';
   return String(t).trim().slice(0, 90) || 'Без назви';
 }
-function delButton(arr, i, what, rerender, after) {
+function delButton(arr, i, what, rerender, after, keepOpen) {
   return h('button', { class: 'iconbtn del', title: 'Видалити', 'aria-label': 'Видалити', onclick: async e => {
     e.stopPropagation();
     const ok = await ask('Видалити ' + what + '?', '«' + itemName(arr[i]) + '» зникне з сайту і з панелі після збереження. Якщо хочете лише тимчасово прибрати, вимкніть «Показувати на сайті».', 'Видалити', true);
     if (!ok) return;
     const [it] = arr.splice(i, 1); after && after(it);
     ['img'].forEach(k => it[k] && forgetImage(it[k]));
-    openSet.clear(); markDirty(); rerender();
+    if (!keepOpen) openSet.clear(); markDirty(); rerender();
   } }, svg(ICON.trash));
 }
 /* ---------- вибір дати ---------- */
@@ -652,7 +652,7 @@ function docsBox(n, re) {
   });
   const list = h('div', { class: 'list' });
   n.docs.forEach((d, i) => list.append(card('nd-' + d.file, [h('span', { class: 'docic' }, svg(ICON.file)), h('div', { class: 't' }, h('b', {}, d.name.uk || 'Без назви'), h('span', {}, d.file.split('.').pop().toUpperCase() + ', ' + d.size)),
-    moveButtons(n.docs, i, re), delButton(n.docs, i, 'документ', re, it => forgetFile(it.file))], () => [bi('Назва документа', d, 'name', { max: 100, hint: 'Так документ буде підписаний під новиною' })])));
+    moveButtons(n.docs, i, re), delButton(n.docs, i, 'документ', re, it => forgetFile(it.file), true)], () => [bi('Назва документа', d, 'name', { max: 100, hint: 'Так документ буде підписаний під новиною' })])));
   box.append(list, h('div', { class: 'docadd' }, inp), h('div', { class: 'hint' }, 'PDF відкривається в браузері, Word і Excel завантажуються. Файли лежать у папці files/news'));
   return box;
 }
@@ -729,7 +729,7 @@ function accountsBox(main, o, oi, re) {
   o.accounts.forEach((a, ai) => list.append(card('ac' + oi + '-' + ai, head(undefined, a.cur || 'Без назви', a.rows.length + ' ' + (a.rows.length % 10 === 1 && a.rows.length % 100 !== 11 ? 'поле' : a.rows.length % 10 >= 2 && a.rows.length % 10 <= 4 && (a.rows.length % 100 < 10 || a.rows.length % 100 >= 20) ? 'поля' : 'полів'), a, [moveButtons(o.accounts, ai, re), delButton(o.accounts, ai, 'вкладку валюти', re)]), () => {
     const rows = h('div', { class: 'reqrows' });
     a.rows.forEach((r, ri) => rows.append(h('div', { class: 'reqrow' },
-      h('div', { class: 'reqrow-top' }, h('b', {}, (ri + 1) + '. ' + (r.label.uk || 'Нове поле')), h('span', { class: 'actions' }, moveButtons(a.rows, ri, re), delButton(a.rows, ri, 'поле', re))),
+      h('div', { class: 'reqrow-top' }, h('b', {}, (ri + 1) + '. ' + (r.label.uk || 'Нове поле')), h('span', { class: 'actions' }, moveButtons(a.rows, ri, re), delButton(a.rows, ri, 'поле', re, null, true))),
       h('div', { class: 'row2' }, text('Назва поля', r.label, 'uk', { lang: 'UA', ph: 'Наприклад, SWIFT BIC' }), text('Назва поля', r.label, 'en', { lang: 'EN', ph: 'Наприклад, SWIFT BIC' })),
       h('div', { class: 'row2' }, text('Значення', r.value, 'uk', { lang: 'UA' }), text('Значення', r.value, 'en', { lang: 'EN', hint: 'Якщо порожньо, буде як українською. Номери й коди писати один раз не треба' })),
       h('div', { class: 'actions' }, toggle('Номер або код (рівний шрифт)', r, 'mono'), toggle('Кнопка «Копіювати»', r, 'copy')))));

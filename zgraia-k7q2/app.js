@@ -124,13 +124,7 @@ function renderLogin(msg) {
   $app.append(h('div', { class: 'login' }, h('div', { class: 'login-card' },
     h('h1', {}, 'Керування сайтом'),
     h('p', {}, 'Вставте особистий токен GitHub. Він зберігається лише в цій вкладці і зникає, щойно ви її закриєте.'),
-    h('div', { class: 'field' }, inp), h('div', { class: 'actions mt12' }, h('button', { class: 'btn primary', onclick: go }, 'Увійти')), err,
-    h('details', {}, h('summary', {}, 'Як отримати токен'),
-      h('ol', {},
-        h('li', {}, 'GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.'),
-        h('li', {}, 'Repository access: Only select repositories → ' + REPO + '.'),
-        h('li', {}, 'Permissions → Repository permissions → Contents: Read and write. Більше нічого не вмикайте.'),
-        h('li', {}, 'Термін дії: до 90 днів. Токен не пересилайте і ніде не зберігайте у відкритому вигляді.')))
+    h('div', { class: 'field' }, inp), h('div', { class: 'actions mt12' }, h('button', { class: 'btn primary', onclick: go }, 'Увійти')), err
   )));
   inp.focus();
 }

@@ -20,7 +20,11 @@ const SITE_ROOT = '../';
 let token = sessionStorage.getItem('zg-t') || '';
 let data = null, loadedSha = null, original = '';
 let pending = new Map(); // path -> {blob, base64?}
-let deletes = new Set(); // шляхи файлів, які прибрати з репозиторію
+let deletes = new Set();
+// панель сама дописує порожні поля в старі записи; «незбережені зміни» показуємо лише після дій людини
+let touched = false;
+['input', 'change'].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest('#main')) touched = true; }, true));
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#main button, .modal button.danger, .datepop button')) touched = true; }, true); // шляхи файлів, які прибрати з репозиторію
 let previews = new Map(); // key -> objectURL
 let view = 'home';
 let lastActivity = Date.now();
@@ -105,7 +109,7 @@ async function publish() {
     const c = await gh(`/repos/${REPO}/git/commits`, { method: 'POST', body: JSON.stringify({ message: 'Панель: оновлено вміст сайту', tree: t.sha, parents: [head.sha] }) });
     await gh(`/repos/${REPO}/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: c.sha }) });
     const after = await gh(`/repos/${REPO}/contents/${CONTENT}?ref=${c.sha}`);
-    loadedSha = after.sha; original = JSON.stringify(data); pending.clear(); deletes.clear(); markDirty();
+    loadedSha = after.sha; original = JSON.stringify(data); pending.clear(); deletes.clear(); touched = false; markDirty();
     toast('Збережено. Сайт оновиться приблизно за 2–3 хвилини.', 'ok');
   } catch (e) {
     if (e.message !== '401') toast('Помилка збереження: ' + e.message, 'bad');
@@ -158,11 +162,11 @@ function imgUrl(key) {
 const okUrl = v => !v || /^(https:\/\/|http:\/\/|mailto:|tel:)/i.test(v) || /^(novyny|napryamky|files)\/[\w.\-/]+$/.test(v) || /^[a-z0-9-]+\.html(#[\w-]+)?$/.test(v);
 const okEmail = v => /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v);
 function markDirty() {
-  const n = (JSON.stringify(data) !== original ? 1 : 0) + pending.size + deletes.size;
+  const n = (touched && JSON.stringify(data) !== original ? 1 : 0) + pending.size + deletes.size;
   const d = document.getElementById('dirty');
   if (d) { d.textContent = n ? 'Є незбережені зміни' : 'Усе збережено'; d.classList.toggle('on', !!n); }
 }
-window.addEventListener('beforeunload', e => { if (data && (JSON.stringify(data) !== original || pending.size || deletes.size)) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (data && ((touched && JSON.stringify(data) !== original) || pending.size || deletes.size)) { e.preventDefault(); e.returnValue = ''; } });
 ['pointerdown', 'keydown'].forEach(t => window.addEventListener(t, () => { lastActivity = Date.now(); }, { passive: true }));
 setInterval(() => { if (token && Date.now() - lastActivity > IDLE_MS) logout('Сесію завершено через бездіяльність.'); }, 60000);
 
@@ -894,11 +898,11 @@ function renderShell() {
     h('small', {}, 'Сторінки'), ...['news', 'people', 'support', 'reports'].map(navBtn),
     h('small', {}, 'Загальне'), ...['contacts', 'texts'].map(navBtn));
   $app.append(
-    h('header', { class: 'top' }, h('span', { class: 'brand' }, h('i'), 'Альянс Ветеранів'),
+    h('header', { class: 'top' }, h('span', { class: 'brand' }, h('img', { src: 'logo.svg', alt: 'Альянс Ветеранів', width: 114, height: 40 }), h('span', { class: 'adm' }, 'Адмін-панель')),
       h('span', { id: 'dirty', class: 'dirty' }, ''),
       h('a', { class: 'btn ghost small', href: SITE_ROOT + 'index.html', target: '_blank', rel: 'noopener' }, 'Сайт'),
       h('button', { id: 'pub', class: 'btn primary', onclick: publish }, 'Зберегти на сайті'),
-      h('button', { class: 'btn ghost small', onclick: () => { if ((JSON.stringify(data) === original && !pending.size) || confirm('Є незбережені зміни. Вийти без збереження?')) logout(); } }, 'Вийти')),
+      h('button', { class: 'btn ghost small', onclick: () => { if (((!touched || JSON.stringify(data) === original) && !pending.size && !deletes.size) || confirm('Є незбережені зміни. Вийти без збереження?')) logout(); } }, 'Вийти')),
     h('div', { class: 'shell' }, side, h('main', { id: 'main', class: 'main' })));
   renderView();
 }

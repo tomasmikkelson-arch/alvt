@@ -192,3 +192,18 @@ details.seo summary::before{content:"";flex:none;width:28px;height:28px;border-r
 details.seo[open] summary::before{transform:rotate(90deg)}
 details.seo summary:hover::before{background-color:#E2DAFA}
 .iconbtn svg,.docic svg,.cal-ic{display:block}
+/* форма новини: блоки */
+.nbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nsec{border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.nsec-h{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.nsec-h .num{flex:none;width:26px;height:26px;margin-top:-2px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:13px;font-weight:600;line-height:1}
+.nsec-h h3{margin:0;font-size:16px;font-weight:600;line-height:22px}
+.nsec-h p{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--muted);max-width:760px}
+.nsec-b{display:grid;gap:18px;padding:20px}
+.nsec-b>.field>label:empty,.nsec-b>.field>label:only-child{display:none}
+.nsec details.seo{box-shadow:none;padding:0}
+.nsec details.seo summary{padding:0}
+.nsec details.seo[open] summary{margin-bottom:12px}
+input[type=file]{font:inherit;font-size:13px;color:var(--muted)}
+input[type=file]::file-selector-button{height:36px;margin-right:12px;padding:0 16px;border:0;border-radius:999px;background:var(--lav);color:var(--blue);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s cubic-bezier(.22,1,.36,1)}
+input[type=file]::file-selector-button:hover{background:#E2DAFA}

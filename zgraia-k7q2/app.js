@@ -568,17 +568,27 @@ function renderNews(main) {
           return h('label', { class: 'toggle' }, c, v);
         }));
         const inGallery = data.gallery.some(g => g.href === 'novyny/' + n.slug + '.html');
+        const sec = (num, title, desc, ...kids) => h('section', { class: 'nsec' },
+          h('div', { class: 'nsec-h' }, h('span', { class: 'num' }, num), h('div', {}, h('h3', {}, title), desc ? h('p', {}, desc) : null)),
+          h('div', { class: 'nsec-b' }, kids));
         return [
-          bi('Заголовок', n, 'title', { max: 300, hard: 300, hint: 'До 300 символів. Найкраще читаються заголовки до 120 символів', on: () => { if (n._new) n.slug = slugify(n.title.uk); } }),
-          h('div', { class: 'row2' }, dateField('Дата', n, 'date'), h('div', { class: 'field' }, h('label', {}, 'Категорії'), catBox)),
-          imagePicker(n, 'img', 'news', { orient: true, alt: true, on: re }),
-          bi('Лід, коротко про головне', n, 'lead', { area: true, max: 220 }),
-          bodyBox, docsBox(n, re), h('div', { class: 'note' }, 'Виділіть слова і натисніть B або I, щоб зробити їх жирними чи курсивом. Кнопки «Список» і «Цитата» змінюють абзац, у якому стоїть курсор. У цитаті перший рядок це слова, другий (сірий) це хто їх сказав, його можна лишити порожнім. Текст, вставлений з Word чи сайту, вставляється без чужого оформлення.'),
-          seoBox(n),
-          h('div', { class: 'actions' }, showToggle(n, re),
+          showToggle(n, re),
+          h('div', { class: 'nbar' },
             h('button', { class: 'btn small primary', onclick: () => openPreview(n) }, 'Переглянути, як буде на сайті'),
-            n.slug ? h('a', { class: 'btn ghost small', href: SITE_ROOT + 'novyny/' + n.slug + '.html', target: '_blank', rel: 'noopener' }, 'Відкрити на сайті') : null,
-            !inGallery && n.img ? h('button', { class: 'btn small', onclick: () => { data.gallery.unshift({ img: n.img, title: U(n.title.uk, n.title.en), date: n.date, href: 'novyny/' + n.slug + '.html', hidden: false }); markDirty(); toast('Додано в «Моменти» на головній'); re(); } }, 'Додати в «Моменти»') : null)
+            n.slug && !n._new ? h('a', { class: 'btn ghost small', href: SITE_ROOT + 'novyny/' + n.slug + '.html', target: '_blank', rel: 'noopener' }, 'Відкрити на сайті') : null,
+            !inGallery && n.img ? h('button', { class: 'btn small', onclick: () => { data.gallery.unshift({ img: n.img, title: U(n.title.uk, n.title.en), date: n.date, href: 'novyny/' + n.slug + '.html', hidden: false }); markDirty(); toast('Додано в «Моменти» на головній'); re(); } }, 'Додати в «Моменти»') : null),
+          sec('1', 'Основне', 'Заголовок, дата, рубрика і короткий лід для картки новини',
+            bi('Заголовок', n, 'title', { max: 300, hard: 300, hint: 'До 300 символів. Найкраще читаються заголовки до 120 символів', on: () => { if (n._new) n.slug = slugify(n.title.uk); } }),
+            h('div', { class: 'row2' }, dateField('Дата', n, 'date'), h('div', { class: 'field' }, h('label', {}, 'Категорії'), catBox)),
+            bi('Лід, коротко про головне', n, 'lead', { area: true, max: 220 })),
+          sec('2', 'Фото', 'Головне фото новини. Вертикальне стане поруч із текстом, горизонтальне під заголовком',
+            imagePicker(n, 'img', 'news', { orient: true, alt: true, on: re, label: ' ' })),
+          sec('3', 'Текст новини', 'Виділіть слова і натисніть B або I для жирного чи курсиву. «Список» і «Цитата» змінюють абзац, у якому стоїть курсор. Текст з Word вставляється без чужого оформлення',
+            bodyBox),
+          sec('4', 'Документи', 'Необовʼязково. PDF, Word або Excel до 10 МБ під текстом новини',
+            docsBox(n, re)),
+          sec('5', 'Пошук і соцмережі', 'Необовʼязково. Як новина виглядатиме в Google і при пересиланні посилання',
+            seoBox(n))
         ];
       }, n.hidden));
     });
@@ -596,8 +606,8 @@ function seoBox(n) {
     snip.replaceChildren(h('small', {}, 'veterans-alliance.org › novyny'), h('b', {}, t.length > 62 ? t.slice(0, 60) + '…' : t), h('span', {}, lead.length > 160 ? lead.slice(0, 157).replace(/\*/g, '') + '…' : lead.replace(/\*/g, '')));
   };
   draw();
-  const box = h('details', { class: 'seo' }, h('summary', {}, 'Пошук і соцмережі (SEO)'),
-    h('p', { class: 'hint' }, 'Необовʼязково. Так новина виглядатиме в Google і при пересиланні посилання. Якщо поля порожні, беруться заголовок і лід.'),
+  const box = h('details', { class: 'seo' }, h('summary', {}, 'Заповнити заголовок і опис для пошуку'),
+    h('p', { class: 'hint' }, 'Якщо поля порожні, беруться заголовок і лід новини.'),
     bi('Заголовок для пошуку', n, 'seo_title', { max: 60, on: draw, hint: 'До 60 символів, інакше Google обріже' }),
     bi('Опис для пошуку', n, 'seo_desc', { area: true, max: 160, on: draw, hint: '120–160 символів: про що новина і чим корисна' }),
     h('div', { class: 'field' }, h('label', {}, 'Як це виглядатиме в Google'), snip));
@@ -629,7 +639,7 @@ function openPreview(n) {
 }
 function docsBox(n, re) {
   n.docs = n.docs || [];
-  const box = h('div', { class: 'field' }, h('label', {}, 'Документи до новини'));
+  const box = h('div', { class: 'field' });
   const inp = h('input', { type: 'file', accept: '.pdf,.doc,.docx,.xls,.xlsx' });
   inp.addEventListener('change', async () => {
     const f = inp.files[0]; inp.value = ''; if (!f) return;
@@ -643,7 +653,7 @@ function docsBox(n, re) {
   const list = h('div', { class: 'list' });
   n.docs.forEach((d, i) => list.append(card('nd-' + d.file, [h('span', { class: 'docic' }, svg(ICON.file)), h('div', { class: 't' }, h('b', {}, d.name.uk || 'Без назви'), h('span', {}, d.file.split('.').pop().toUpperCase() + ', ' + d.size)),
     moveButtons(n.docs, i, re), delButton(n.docs, i, 'документ', re, it => forgetFile(it.file))], () => [bi('Назва документа', d, 'name', { max: 100, hint: 'Так документ буде підписаний під новиною' })])));
-  box.append(list, h('div', { class: 'docadd' }, inp), h('div', { class: 'hint' }, 'PDF, Word або Excel до 10 МБ. Документи показуються під текстом новини, PDF відкривається в браузері, інші завантажуються. Файли лежать у папці files/news.'));
+  box.append(list, h('div', { class: 'docadd' }, inp), h('div', { class: 'hint' }, 'PDF відкривається в браузері, Word і Excel завантажуються. Файли лежать у папці files/news'));
   return box;
 }
 

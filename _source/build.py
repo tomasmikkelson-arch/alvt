@@ -82,37 +82,56 @@ ISY = '<svg class="isy-logo" viewBox="0 0 1993 177" aria-hidden="true">' + "".jo
 FAV = "data:image/svg+xml," + f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -2 164 168'><path fill='#272A36' d='{MARK_LO}'/><path fill='#3B4AF0' d='{MARK_UP}'/></svg>".replace("#", "%23")
 
 # ---------- images ----------
+# Фото з панелі керування лежать у img/up/ (IMG[key] = "@up/<файл>"), решта в img/<key>.webp.
+def rel(key):
+    v = IMG.get(key, "")
+    return "img/" + v[1:] if v.startswith("@") else "img/" + key + ".webp"
+def abs_path(key): return os.path.join(DIST, rel(key))
+def orig(key):
+    v = IMG.get(key, "")
+    return rel(key) if v.startswith("@") else ORIG + v
+def variant(key, t):
+    r = rel(key); return r.rsplit(".", 1)[0] + f"-{t}.webp"
+def make_variants(key):
+    """Для завантажених фото: зменшені копії 480 і 960 px у WebP для телефонів."""
+    p = abs_path(key)
+    if not IMG.get(key, "").startswith("@") or not os.path.exists(p): return
+    from PIL import Image, ImageOps
+    im = None
+    for t in (480, 960):
+        out = os.path.join(DIST, variant(key, t))
+        if os.path.exists(out): continue
+        if im is None:
+            im = ImageOps.exif_transpose(Image.open(p)); im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+        if im.size[0] <= t: continue
+        c = im.copy(); c.thumbnail((t, t * 4)); c.save(out, "WEBP", quality=86, method=5)
 def img_src(key, R):
-    local = os.path.join(DIST, "img", key + ".webp")
-    return (R + "img/" + key + ".webp") if os.path.exists(local) else ORIG + IMG[key]
+    return (R + rel(key)) if os.path.exists(abs_path(key)) else orig(key)
 _DIMS = {}
 def ratio(key):
     if key not in _DIMS:
-        p = os.path.join(DIST, "img", key + ".webp")
         try:
-            from PIL import Image
-            w, h = Image.open(p).size; _DIMS[key] = w / h
+            from PIL import Image, ImageOps
+            w, h = ImageOps.exif_transpose(Image.open(abs_path(key))).size; _DIMS[key] = w / h
         except Exception:
             _DIMS[key] = 1.5
     return _DIMS[key]
 _WH = {}
 def dims(key):
     if key not in _WH:
-        p = os.path.join(DIST, "img", key + ".webp")
         try:
-            from PIL import Image
-            _WH[key] = Image.open(p).size
+            from PIL import Image, ImageOps
+            _WH[key] = ImageOps.exif_transpose(Image.open(abs_path(key))).size
         except Exception:
             _WH[key] = None
     return _WH[key]
 def srcset(key, R, sizes):
-    base = os.path.join(DIST, "img", key)
-    if not os.path.exists(base + ".webp"): return ""
-    from PIL import Image
-    w = Image.open(base + ".webp").size[0]
-    parts = [f"{R}img/{key}-{t}.webp {t}w" for t in (480, 960) if os.path.exists(f"{base}-{t}.webp")]
+    if not os.path.exists(abs_path(key)): return ""
+    make_variants(key)
+    w = dims(key)[0] if dims(key) else 2000
+    parts = [f"{R}{variant(key, t)} {t}w" for t in (480, 960) if os.path.exists(os.path.join(DIST, variant(key, t)))]
     if not parts: return ""
-    parts.append(f"{R}img/{key}.webp {w}w")
+    parts.append(f"{R}{rel(key)} {w}w")
     return f' srcset="{", ".join(parts)}" sizes="{sizes}"'
 
 def media(key, R, alt="", cls="", eager=False, extra="", mode=None, sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 640px"):
@@ -128,7 +147,7 @@ def media(key, R, alt="", cls="", eager=False, extra="", mode=None, sizes="(max-
         bg = f'<img class="bg" src="{small}" alt="" aria-hidden="true" loading="lazy" decoding="async">'
     wh = dims(key)
     wh = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
-    return (f'<div class="media {cls}"{style} {extra}>{bg}<img src="{img_src(key, R)}"{srcset(key, R, sizes)}{wh} data-orig="{ORIG + IMG[key]}" '
+    return (f'<div class="media {cls}"{style} {extra}>{bg}<img src="{img_src(key, R)}"{srcset(key, R, sizes)}{wh} data-orig="{orig(key)}" '
             f'alt="{E(alt)}" {load} decoding="async"></div>')
 
 DIR_IC = {
@@ -215,7 +234,7 @@ def footer(R):
 <li><a href="tel:{CONTACTS["tel"]}">{CONTACTS["phone"]}</a></li><li>{L(CONTACTS["address"], ADDRESS_EN)}</li>
 </ul>{socials()}</div>
 </div>
-<div class="ftr-bot"><span>© 2024–2027 {L("ГО «Альянс Ветеранів»", "NGO Veterans Alliance")}</span>
+<div class="ftr-bot"><span>© {E(YEARS)} {L("ГО «Альянс Ветеранів»", "NGO Veterans Alliance")}</span>
 <span class="made">{L("Сайт розроблено за підтримки", "Website developed with the support of")} <a class="isy" href="https://isychenko.com/" rel="noopener" aria-label="Isychenko">{ISY}</a></span></div>
 </div></footer>'''
 
@@ -277,18 +296,18 @@ def paras(lst): return "".join(f"<p>{E(clean(p))}</p>" for p in lst)
 # ================= PAGES =================
 def p_home():
     R = ""
-    leaders = list(zip(PEOPLE["Наші ветерани"][:2], PEOPLE_EN["Наші ветерани"][1][:2]))
+    leaders = HOME_VETS
     lh = "".join(vet_card(p, pe, R, i*100) for i, (p, pe) in enumerate(leaders))
     def fsrc(f):
         kind, slug = f["src"].split("/")
         return f'{R}{"novyny" if kind == "news" else "napryamky"}/{slug}.html'
     facts = "".join(f'''<div class="fact"><b><span data-n="{f["n"]}">{f["n"]}</span>{L(f["suf"], FACTS_SUF_EN[i])}</b><p>{LE(f["t"], FACTS_EN[i])}</p>
-<a href="{fsrc(f)}">{L("Джерело", "Source")}</a></div>''' for i, f in enumerate(FACTS))
+{f'<a href="{fsrc(f)}">' + L("Джерело", "Source") + "</a>" if "/" in f.get("src", "") else ""}</div>''' for i, f in enumerate(FACTS))
     dirs = "".join(f'''<a class="dir rv" data-i="{i}" data-d="{i*60}" href="{u_dir(dd, R)}">{media(dd["cover"], R, dd["title"], mode="natural")}
 <div class="dir-txt"><h3><span>{LE(dd["title"], den(dd)["title"])}</span>{ic("arrow")}</h3><p>{LE(dd["short"], den(dd)["short"])}</p></div></a>''' for i, dd in enumerate(DIRECTIONS))
     stage = "".join(media(dd["cover"], R, "") for dd in DIRECTIONS)
-    gal = "".join(f'''<a class="g-item" href="{u_news(n, R)}" draggable="false" style="--r:{ratio(n["slide"]):.4f}">{media(n["slide"], R, n["title"])}
-<div class="g-cap"><time>{DT(n["date"])}</time><b>{LE(n["title"], nen(n)["title"])}</b></div><span class="g-go">{ic("arrow")}</span></a>''' for n in NEWS if n.get("slide"))
+    gal = "".join(f'''<a class="g-item" href="{R + g["href"] if g.get("href") and not g["href"].startswith(("http", "mailto")) else (g.get("href") or "#")}" draggable="false" style="--r:{ratio(g["img"]):.4f}">{media(g["img"], R, g["title"]["uk"])}
+<div class="g-cap"><time>{DT(g["date"])}</time><b>{LE(g["title"]["uk"], g["title"].get("en") or g["title"]["uk"])}</b></div><span class="g-go">{ic("arrow")}</span></a>''' for g in GALLERY)
     f0 = NEWS[0]
     rows = "".join(f'''<a class="nrow rv" data-d="{i*80}" href="{u_news(n, R)}"><div class="nrow-ph">{media(n["img"], R, n["title"], mode="auto")}</div>
 <div class="nrow-b"><span class="ncat">{LE(CATS[n["cats"][0]], CATS_EN[n["cats"][0]])}</span><h3>{LE(n["title"], nen(n)["title"])}</h3><time datetime="{n["date"]}">{ic("cal")}{DT(n["date"])}</time></div></a>''' for i, n in enumerate(NEWS[1:4]))
@@ -296,7 +315,7 @@ def p_home():
 <div class="nf-b"><span class="tag">{LE(CATS[f0["cats"][0]], CATS_EN[f0["cats"][0]])}</span><h3>{LE(f0["title"], nen(f0)["title"])}</h3><p>{LE(lead_of(f0), lead_of(f0, True))}</p>
 <div class="nf-f"><time datetime="{f0["date"]}">{ic("cal")}{DT(f0["date"])}</time><span class="more">{L("Читати", "Read")}{ic("arrow")}</span></div></div></a>
 <div class="nlist">{rows}</div></div>'''
-    partners = "".join(f'''<a class="partner" href="{url}" rel="noopener"><div class="logo-img"><img src="{img_src(k, R)}" data-orig="{ORIG+IMG[k]}" alt="" loading="lazy"></div><span>{LE(name, PARTNERS_EN[i])}</span></a>''' for i, (name, url, k) in enumerate(PARTNERS))
+    partners = "".join(f'''<a class="partner" href="{p["url"] or "#"}" rel="noopener"><div class="logo-img"><img src="{img_src(p["img"], R)}" data-orig="{orig(p["img"])}" alt="{E(p["name"]["uk"])}" loading="lazy"></div><span>{LE(p["name"]["uk"], p["name"].get("en") or p["name"]["uk"])}</span></a>''' for p in PARTNERS)
     body = f'''
 <section class="hero" aria-label="{SLOGAN}">
 <div class="hero-glow" aria-hidden="true"><i></i><i></i></div>
@@ -408,7 +427,7 @@ def p_about():
 <p class="t-lead">{LE(ABOUT_LEAD, ABOUT_LEAD_EN)}</p></div>
 {media("slide-hub", R, "Альянс Ветеранів", eager=True, mode="natural", cls="banner", sizes="(max-width: 1340px) 100vw, 1280px")}</div></section>
 <section class="band-tight"><div class="wrap mi">
-<div class="mi-card blue rv">{big}<span class="mi-k">{L("Місія", "Mission")}</span><p>{LE(MISSION, MISSION_EN)}</p></div>
+<div class="mi-card blue rv"><span class="mi-k">{L("Місія", "Mission")}</span><p>{LE(MISSION, MISSION_EN)}</p></div>
 <div class="mi-card rv" data-d="100"><span class="mi-k">{L("Наш вплив", "Our impact")}</span><p>{LE(IMPACT, IMPACT_EN)}</p>
 <a class="link" href="dialnist.html">{L("Напрями діяльності", "Areas of work")}{ic("arrow")}</a></div></div></section>
 <section class="band"><div class="wrap">{groups}</div></section>{cta(R)}'''
@@ -486,6 +505,10 @@ def p_support():
     def row(lbl, val, lang, mono=False, copy=True):
         cp = f'<button class="copy" data-copy="{E(val)}" aria-label="{"Копіювати" if lang == "uk" else "Copy"}">{ic("copy")}<span class="copy-t">{"Копіювати" if lang == "uk" else "Copy"}</span></button>' if copy else ""
         return f'<div class="row"><dt>{LBL[lbl][0 if lang == "uk" else 1]}</dt><dd class="{"mono" if mono else ""}"><span>{E(val)}</span>{cp}</dd></div>'
+    def paycard(c):
+        t, tx, bt = c["title"], c["text"], c["btn"]
+        return (f'''<div class="paybox{" blue" if c.get("color") == "blue" else ""}"><h3 class="t-h3">{LE(t["uk"], t.get("en") or t["uk"])}</h3><p>{LE(tx["uk"], tx.get("en") or tx["uk"])}</p>'''
+                f'''<a class="btn btn-white" href="{c["link"] or "#"}" rel="noopener">{LE(bt["uk"] or "Перейти", bt.get("en") or "Open")}{ic("out")}</a></div>''')
     panels = ""
     for i, o in enumerate(ORGS):
         name_en = ORGS_EN[o["id"]][0]
@@ -504,8 +527,7 @@ def p_support():
             curs += f'<div class="cur{" on" if c == "UAH" else ""}" id="c-{o["id"]}-{c}" role="tabpanel">{LB(rows("uk"), rows("en"), tag="dl", cls="rows")}</div>'
         panels += f'''<div class="org{" on" if i == 0 else ""}" id="o-{o["id"]}" role="tabpanel" aria-labelledby="t-{o["id"]}">
 <div class="req"><h2 class="t-h3" style="margin-bottom:16px">{L("Реквізити " + E(o["name"]), "Bank details, " + E(name_en))}</h2><div class="seg" role="tablist" aria-label="Currency">{curtabs}</div>{curs}</div>
-<div class="paybox"><h3 class="t-h3">{L("Онлайн-переказ карткою", "Online card payment")}</h3><p>{L("Оплата в гривнях через захищену платіжну сторінку PayHub для " + E(o["name"]) + ".", "Payment in UAH via the secure PayHub page of " + E(name_en) + ".")}</p>
-<a class="btn btn-white" href="{o["pay"]}" rel="noopener">{L("Перейти до оплати", "Go to payment")}{ic("out")}</a></div></div>'''
+<div class="payboxes">{"".join(paycard(c) for c in o["cards"])}</div></div>'''
     body = f'''<section class="phero"><div class="wrap">
 {crumbs(R, L("Підтримати", "Donate"))}
 <h1 class="t-h1">{L("Ми будемо вдячні за будь-яку підтримку", "We would appreciate any support you can give")}</h1>
@@ -544,6 +566,24 @@ def p_contacts():
 </div></section>'''
     return page(R, "Контакти, Альянс Ветеранів", "Contacts, Veterans Alliance", "Контакти ГО «Альянс Ветеранів»", body, "kontakty.html")
 
+def reports_html(R):
+    if not REPORTS:
+        return f'''<div class="empty rv"><h2 class="t-h3">{L("Звіти зʼявляться тут", "Reports will appear here")}</h2>
+<p>{L("Як тільки команда опублікує звіт, він зʼявиться тут окремою карткою з роком і файлом.", "As soon as the team publishes a report, it will appear here as a card with the year and the file.")}</p>
+<a class="btn btn-line" href="{R}pidtrymaty.html">{L("Реквізити організацій", "Bank details")}{ic("arrow")}</a></div>'''
+    out = []
+    for i, r in enumerate(REPORTS):
+        f = r.get("file", "")
+        ext = f.rsplit(".", 1)[-1].upper() if "." in f else ""
+        href = (R + f) if f and not f.startswith("http") else (f or "#")
+        size = r.get("size", "")
+        t, d = r["title"], r.get("desc", {"uk": "", "en": ""})
+        open_btn = f'<a class="btn btn-blue" href="{href}" target="_blank" rel="noopener">{L("Відкрити", "Open")}{ic("out")}</a>' if ext == "PDF" else ""
+        out.append(f'''<article class="rep rv" data-d="{(i % 3) * 80}"><div class="rep-top"><span class="rep-year">{E(str(r.get("year", "")))}</span><span class="rep-ext">{ext}{(" " + E(size)) if size else ""}</span></div>
+<span class="rep-ic">{ic("file")}</span><h3>{LE(t["uk"], t.get("en") or t["uk"])}</h3>{f"<p>{LE(d['uk'], d.get('en') or d['uk'])}</p>" if d.get("uk") else ""}
+<div class="rep-act">{open_btn}<a class="btn btn-line" href="{href}" download>{L("Завантажити", "Download")}</a></div></article>''')
+    return '<div class="reps">' + "".join(out) + "</div>"
+
 def p_reports():
     R = ""
     body = f'''<section class="phero"><div class="wrap">
@@ -551,9 +591,7 @@ def p_reports():
 <h1 class="t-h1">{L("Звітність", "Reports")}</h1>
 <p class="t-lead">{L("Річні та фінансові звіти ГО «Альянс Ветеранів» і БО «МБФ «Альянс Ветеранів».", "Annual and financial reports of NGO Veterans Alliance and the charitable foundation Veterans Alliance.")}</p></div></section>
 <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap">
-<div class="empty rv"><h2 class="t-h3">{L("Звіти зʼявляться тут", "Reports will appear here")}</h2>
-<p>{L("Розділ готовий до публікації документів: кожен звіт буде карткою з роком, коротким підсумком і файлом для завантаження.", "This section is ready for documents: each report will be a card with the year, a short summary and a file to download.")}</p>
-<a class="btn btn-line" href="pidtrymaty.html">{L("Реквізити організацій", "Bank details")}{ic("arrow")}</a></div></div></section>'''
+{reports_html(R)}</div></section>'''
     return page(R, "Звітність, Альянс Ветеранів", "Reports, Veterans Alliance", "Звітність ГО «Альянс Ветеранів»", body, "zvitnist.html")
 
 # ================= SEO =================
@@ -639,9 +677,9 @@ def seo_meta():
             crumbs=[(UE("Діяльність", "Our work"), "dialnist.html"), (UE(dd["title"], de["title"]), None)])
     for n in NEWS:
         ne = nen(n); cat = n["cats"][0]
-        M[f"novyny/{n['slug']}.html"] = dict(kind="article", t=UE(clean(n["title"]), ne["title"]), st=UE(*SHORT[n["img"]]),
+        M[f"novyny/{n['slug']}.html"] = dict(kind="article", t=UE(clean(n["title"]), ne["title"]), st=UE(*SHORT.get(n["img"], (clean(n["title"]), ne["title"]))),
             d=UE(seo.cut(desc_src(n)), seo.cut(desc_src(n, True))), og=n["img"], date=n["date"],
-            section=UE(CATS[cat], CATS_EN[cat]), img_full=f"img/{n['img']}.webp", words=words(n["body"]),
+            section=UE(CATS[cat], CATS_EN[cat]), img_full=rel(n["img"]), words=words(n["body"]),
             crumbs=[(UE("Новини", "News"), "novyny.html"), (UE(clean(n["title"]), ne["title"]), None)])
     for path, m in M.items():
         m["og_path_uk"] = f"img/og/{m['og']}.jpg" if m.get("og") else D("uk")
@@ -653,7 +691,7 @@ def og_crop(key):
     from PIL import Image
     out = os.path.join(DIST, "img", "og", key + ".jpg")
     if os.path.exists(out): return
-    src = os.path.join(DIST, "img", key + ".webp")
+    src = abs_path(key)
     im = Image.open(src).convert("RGB"); w, h = im.size
     tw, th = 1200, 630
     if w / h > tw / th:
@@ -702,6 +740,13 @@ def build():
               "pidtrymaty.html": p_support, "kontakty.html": p_contacts, "zvitnist.html": p_reports}
     for dd in DIRECTIONS: makers[f"napryamky/{dd['slug']}.html"] = (lambda dd=dd: p_direction(dd))
     for i, n in enumerate(NEWS): makers[f"novyny/{n['slug']}.html"] = (lambda i=i, n=n: p_article(i, n))
+    # прибрати сторінки новин, яких більше немає або які приховали в панелі
+    import glob
+    keep = {f"novyny/{n['slug']}.html" for n in NEWS}
+    for sub in ("", "en/"):
+        for f in glob.glob(os.path.join(DIST, sub + "novyny", "*.html")):
+            if os.path.relpath(f, os.path.join(DIST, sub)).replace(os.sep, "/") not in keep:
+                os.remove(f)
     count = 0
     for lang in ("uk", "en"):
         LANG = lang

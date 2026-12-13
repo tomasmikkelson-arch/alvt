@@ -1,0 +1,1400 @@
+{
+ "_about": "Контент сайту. Редагується через панель керування; build.py збирає з нього сторінки.",
+ "texts": {
+  "slogan": {
+   "uk": "Обʼєднані заради життя",
+   "en": "United for life"
+  },
+  "about_lead": {
+   "uk": "Ми спільнота людей, які на власному досвіді пережили всі жахіття наймасштабнішої війни ХХІ століття. Ми як ніхто розуміємо цінність кожного людського життя, кожної людської долі.",
+   "en": "We are a community of people who have personally experienced all the horrors of the largest war of the 21st century. We understand like no one else the value of every human life, every human destiny."
+  },
+  "mission": {
+   "uk": "Ми прагнемо допомогти постраждалим унаслідок військових конфліктів в Україні та інших країнах повернутися до повноцінного, фізичного, ментального та соціального життя, а також запобігти повторенню подібних трагедій у майбутньому.",
+   "en": "We strive to help victims of military conflicts in Ukraine and other countries return to a full life, physically, mentally, and socially, and to prevent the recurrence of similar tragedies in the future."
+  },
+  "impact": {
+   "uk": "Наша діяльність охоплює як надання благодійної допомоги ветеранам, колишнім військовополоненим та цивільним особам, так і системну роботу на міжнародному рівні, спрямовану на розвиток міжнародного права з метою запобігання воєнним злочинам, актам агресії, геноциду та злочинам проти людяності.",
+   "en": "Our work encompasses both charitable assistance to war veterans, former prisoners of war, and civilians, and systematic work in the international arena to develop international law to prevent war crimes, acts of aggression, genocide, and crimes against humanity."
+  }
+ },
+ "contacts": {
+  "general": "info@veterans-alliance.org",
+  "media": "media@veterans-alliance.org",
+  "partnership": "partnership@veterans-alliance.org",
+  "phone": "+38 098 265 90 51",
+  "tel": "+380982659051",
+  "instagram": "https://www.instagram.com/veterans__alliance",
+  "facebook": "https://www.facebook.com/profile.php?id=61566555586932",
+  "linkedin": "https://www.linkedin.com/company/veterans-alliance-ukraine",
+  "youtube": "https://www.youtube.com/watch?v=4ZjQpsnVt4k",
+  "address": {
+   "uk": "вул. Басейна, 5Б, Київ, 01024",
+   "en": "01024, 5B Baseina St, Kyiv, Ukraine"
+  }
+ },
+ "footer": {
+  "years": "2024–2027"
+ },
+ "people": [
+  {
+   "group": {
+    "uk": "Наші ветерани",
+    "en": "Our veterans"
+   },
+   "items": [
+    {
+     "name": {
+      "uk": "Олександр Швачка",
+      "en": "Oleksandr Shvachka"
+     },
+     "role": {
+      "uk": "Президент",
+      "en": "President"
+     },
+     "about": {
+      "uk": [
+       "Ветеран російсько-української війни",
+       "Рекордсмен світу з адаптивного стронгмену",
+       "Телеведучий «Ранок у Великому Місті» на ICTV2"
+      ],
+      "en": [
+       "Veteran of the Russian-Ukrainian War",
+       "World record holder in adaptive strongman",
+       "TV host of “Morning in the Big City” on ICTV2"
+      ]
+     },
+     "img": "p-shvachka",
+     "hidden": false,
+     "home": true
+    },
+    {
+     "name": {
+      "uk": "Анастасія Савка",
+      "en": "Anastasiia Savka"
+     },
+     "role": {
+      "uk": "Віцепрезидентка",
+      "en": "Vice President"
+     },
+     "about": {
+      "uk": [
+       "Ветеранка російсько-української війни"
+      ],
+      "en": [
+       "Veteran of the Russian-Ukrainian War"
+      ]
+     },
+     "img": "p-savka",
+     "hidden": false,
+     "home": true
+    },
+    {
+     "name": {
+      "uk": "Артем Погорілий",
+      "en": "Artem Pohorilyi"
+     },
+     "role": {
+      "uk": "Співзасновник",
+      "en": "Co-founder"
+     },
+     "about": {
+      "uk": [
+       "Ветеран російсько-української війни",
+       "Золотий медаліст United States Air Force and Marine Corps Trials 2024",
+       "Рекордсмен світу з адаптивного стронгмену"
+      ],
+      "en": [
+       "Veteran of the Russian-Ukrainian War",
+       "Gold medalist, United States Air Force and Marine Corps Trials 2024",
+       "World record holder in adaptive strongman"
+      ]
+     },
+     "img": "p-pohorilyi",
+     "hidden": false,
+     "home": false
+    }
+   ]
+  },
+  {
+   "group": {
+    "uk": "Команда",
+    "en": "Team"
+   },
+   "items": [
+    {
+     "name": {
+      "uk": "Олена Мальована",
+      "en": "Olena Malovana"
+     },
+     "role": {
+      "uk": "Голова",
+      "en": "Executive Director"
+     },
+     "about": {
+      "uk": [],
+      "en": []
+     },
+     "img": "p-malovana",
+     "hidden": false,
+     "home": false
+    },
+    {
+     "name": {
+      "uk": "Дмитро Бачевський",
+      "en": "Dmytro Bachevskyi"
+     },
+     "role": {
+      "uk": "Директор із стратегічного розвитку, міжнародних відносин та комунікацій",
+      "en": "Director of Strategic Development, International Relations and Communications"
+     },
+     "about": {
+      "uk": [],
+      "en": []
+     },
+     "img": "p-bachevskyi",
+     "hidden": false,
+     "home": false
+    },
+    {
+     "name": {
+      "uk": "Анастасія Кисіль",
+      "en": "Anastasiia Kysil"
+     },
+     "role": {
+      "uk": "Директорка з розвитку партнерств",
+      "en": "Director of Partnership Development"
+     },
+     "about": {
+      "uk": [],
+      "en": []
+     },
+     "img": "p-kysil",
+     "hidden": false,
+     "home": false
+    },
+    {
+     "name": {
+      "uk": "Олена Юркіна",
+      "en": "Olena Yurkina"
+     },
+     "role": {
+      "uk": "Фінансовий консультант",
+      "en": "Financial consultant"
+     },
+     "about": {
+      "uk": [],
+      "en": []
+     },
+     "img": "p-yurkina",
+     "hidden": false,
+     "home": false
+    }
+   ]
+  },
+  {
+   "group": {
+    "uk": "Члени організації",
+    "en": "Members of the organization"
+   },
+   "items": [
+    {
+     "name": {
+      "uk": "Ребека Бун Вольф",
+      "en": "Rebecca Boone Wolf"
+     },
+     "role": {
+      "uk": "Фахівчиня з психічного здоров’я та підтримки ветеранів, ветеранка резерву армії США",
+      "en": "Specialist in mental health and veterans support, veteran of the U.S. Armed Forces"
+     },
+     "about": {
+      "uk": [],
+      "en": []
+     },
+     "img": "p-wolf",
+     "hidden": false,
+     "home": false
+    },
+    {
+     "name": {
+      "uk": "Девон Майкл Хазелетт",
+      "en": "Devon Michael Hazelett"
+     },
+     "role": {
+      "uk": "Ветеран російсько-української війни",
+      "en": "Veteran of the Russian-Ukrainian War"
+     },
+     "about": {
+      "uk": [],
+      "en": []
+     },
+     "img": "p-hazelett",
+     "hidden": false,
+     "home": false
+    }
+   ]
+  },
+  {
+   "group": {
+    "uk": "Консультативна рада та амбасадори",
+    "en": "Advisory board and ambassadors"
+   },
+   "items": [
+    {
+     "name": {
+      "uk": "Всеволод Ченцов",
+      "en": "Vsevolod Chentsov"
+     },
+     "role": {
+      "uk": "Віцепрем’єр-міністр з питань європейської та євроатлантичної інтеграції України",
+      "en": "Deputy Prime Minister for European and Euro-Atlantic Integration of Ukraine"
+     },
+     "about": {
+      "uk": [],
+      "en": []
+     },
+     "img": "p-chentsov",
+     "hidden": false,
+     "home": false
+    },
+    {
+     "name": {
+      "uk": "Дмитро Штейнгауз",
+      "en": "Dmytro Shteinhaus"
+     },
+     "role": {
+      "uk": "Управлінець із понад 10-річним досвідом у будівництві, консалтингу, державному та банківському секторах. Доктор філософії в галузі фінансів, банківської справи та страхування",
+      "en": "Manager with over 10 years of experience in construction, consulting, government and banking. PhD in Finance, Banking and Insurance"
+     },
+     "about": {
+      "uk": [],
+      "en": []
+     },
+     "img": "p-shteinhauz",
+     "hidden": false,
+     "home": false
+    },
+    {
+     "name": {
+      "uk": "Фабріціо Фіорі",
+      "en": "Fabrizio Fiori"
+     },
+     "role": {
+      "uk": "Консультант віцепрезидента Комісії з питань закордонних справ Палати депутатів італійського парламенту",
+      "en": "Consultant to the Vice President of the Foreign Affairs Committee of the Chamber of Deputies, Italian Parliament"
+     },
+     "about": {
+      "uk": [],
+      "en": []
+     },
+     "img": "p-fiori",
+     "hidden": false,
+     "home": false
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "n": 160,
+   "suf": {
+    "uk": "+",
+    "en": "+"
+   },
+   "text": {
+    "uk": "ветеранів і цивільних пройшли програму «Вершини мужності»",
+    "en": "veterans and civilians took part in the Peaks of Courage programme"
+   },
+   "src": "news/proyekt-vershyny-muzhnosti-zaversheno",
+   "hidden": false
+  },
+  {
+   "n": 60,
+   "suf": {
+    "uk": "+",
+    "en": "+"
+   },
+   "text": {
+    "uk": "дітей повернуто на підконтрольну Україні територію за підтримки організації",
+    "en": "children returned to Ukrainian-controlled territory with the organization's support"
+   },
+   "src": "directions/humanitarna-dopomoha",
+   "hidden": false
+  },
+  {
+   "n": 28,
+   "suf": {
+    "uk": "",
+    "en": ""
+   },
+   "text": {
+    "uk": "навчально-тренувальних заходів на гірських трасах Прикарпаття",
+    "en": "training sessions on the mountain trails of the Carpathians"
+   },
+   "src": "news/proyekt-vershyny-muzhnosti-zaversheno",
+   "hidden": false
+  },
+  {
+   "n": 1,
+   "suf": {
+    "uk": "-й",
+    "en": "st"
+   },
+   "text": {
+    "uk": "в Україні хаб адаптивного гірськолижного спорту для ветеранів, у Бориславі",
+    "en": "Adaptive Skiing Hub for veterans in Ukraine, in Boryslav"
+   },
+   "src": "news/ho-alyans-veteraniv-stvoryla-pershyy-v-ukrayini-khab-adaptyvnoho-hirskolyzhnoho-sportu-dlya-veteraniv",
+   "hidden": false
+  }
+ ],
+ "gallery": [
+  {
+   "img": "slide-savka",
+   "title": {
+    "uk": "Віцепрезидентку Обʼєднання «Альянс Ветеранів» Анастасію Савку нагороджено орденом «За мужність»",
+    "en": "Veterans Alliance Vice President Anastasiia Savka awarded the Order of Courage"
+   },
+   "date": "2026-10-01",
+   "href": "novyny/vitseprezydentku-obyednannya-alyans-veteraniv-anastasiyu-savku-nahorodzheno-ordenom-za-muzhnist.html",
+   "hidden": false
+  },
+  {
+   "img": "slide-vershyny",
+   "title": {
+    "uk": "Проєкт «Вершини мужності» завершено",
+    "en": "The Peaks of Courage project has been completed"
+   },
+   "date": "2026-09-04",
+   "href": "novyny/proyekt-vershyny-muzhnosti-zaversheno.html",
+   "hidden": false
+  },
+  {
+   "img": "slide-reintegration",
+   "title": {
+    "uk": "ГО «Альянс Ветеранів» продовжує розбудову системи реінтеграції ветеранів",
+    "en": "Veterans Alliance continues to develop a veterans reintegration system"
+   },
+   "date": "2026-06-20",
+   "href": "novyny/ho-alyans-veteraniv-prodovzhuye-rozbudovu-systemy-reintehratsiyi-veteraniv.html",
+   "hidden": false
+  },
+  {
+   "img": "slide-season",
+   "title": {
+    "uk": "ГО «Альянс Ветеранів» завершила перший сезон програми адаптивного гірськолижного спорту для ветеранів",
+    "en": "Veterans Alliance completes its first adaptive skiing season"
+   },
+   "date": "2026-03-13",
+   "href": "novyny/ho-alyans-veteraniv-zavershyla-pershyy-sezon-prohramy-adaptyvnoho-hirskolyzhnoho-sportu-dlya-veteraniv.html",
+   "hidden": false
+  },
+  {
+   "img": "slide-hub",
+   "title": {
+    "uk": "ГО «Альянс Ветеранів» створила перший в Україні Хаб адаптивного гірськолижного спорту для ветеранів",
+    "en": "Veterans Alliance launches Ukraine’s first Adaptive Skiing Hub for veterans"
+   },
+   "date": "2026-02-17",
+   "href": "novyny/ho-alyans-veteraniv-stvoryla-pershyy-v-ukrayini-khab-adaptyvnoho-hirskolyzhnoho-sportu-dlya-veteraniv.html",
+   "hidden": false
+  },
+  {
+   "img": "slide-usa",
+   "title": {
+    "uk": "Українські та американські ветерани об'єднали зусилля для реабілітації важко поранених захисників України",
+    "en": "Ukrainian and American veterans join efforts to support the rehabilitation of severely wounded defenders"
+   },
+   "date": "2026-01-14",
+   "href": "novyny/ukrayinski-ta-amerykanski-veterany-obyednaly-zusyllya-dlya-reabilitatsiyi-vazhko-poranenykh-zakhysnykiv-ukrayiny.html",
+   "hidden": false
+  }
+ ],
+ "news": [
+  {
+   "slug": "vitseprezydentku-obyednannya-alyans-veteraniv-anastasiyu-savku-nahorodzheno-ordenom-za-muzhnist",
+   "cats": [
+    "general"
+   ],
+   "date": "2026-10-01",
+   "img": "n-savka",
+   "title": {
+    "uk": "Віцепрезидентку Обʼєднання «Альянс Ветеранів» Анастасію Савку нагороджено орденом «За мужність»",
+    "en": "Veterans Alliance Vice President Anastasiia Savka awarded the Order of Courage"
+   },
+   "lead": {
+    "uk": "Відзнаку ІІІ ступеня Анастасія отримала з рук Президента України напередодні Дня захисників і захисниць України",
+    "en": "Anastasiia received the Order of Courage, Third Class, from the President of Ukraine ahead of the Day of Defenders"
+   },
+   "body": {
+    "uk": [
+     "Відзнаку ІІІ ступеня за мужність і відданість захисту України Анастасія Савка отримала з рук Президента України Володимира Зеленського напередодні Дня захисників і захисниць України.",
+     "Анастасія Савка – віцепрезидентка Обʼєднання «Альянс Ветеранів», яка продовжує службу в Силах оборони України. Вона брала участь у бойових діях як снайпер, а після важкого поранення опанувала новий напрям: роботу оператором дронів на одному з найскладніших напрямків фронту.",
+     "Орден «За мужність» ІІІ ступеня Анастасії особисто вручив Президент України Володимир Зеленський.",
+     "Для «Альянсу Ветеранів» ця нагорода – привід для особливої гордості за нашу віцепрезидентку, її службу, стійкість і внесок у захист України.",
+     "Пишаємося Анастасією та щиро вітаємо з заслуженою державною нагородою!"
+    ],
+    "en": [
+     "Anastasiia Savka received the Order of Courage, Third Class, from President of Ukraine Volodymyr Zelenskyy ahead of Ukraine’s Day of Defenders and Defendresses.",
+     "Anastasiia Savka, Vice President of Veterans Alliance, continues to serve in Ukraine’s Defense Forces. She previously served as a sniper and, after sustaining a serious injury, retrained as a drone operator and now serves on one of the most challenging areas of the frontline.",
+     "President Volodymyr Zelenskyy personally presented Anastasiia with the Order of Courage, Third Class, in recognition of her courage and dedication to defending Ukraine.",
+     "For Veterans Alliance, this award is a source of great pride and recognition of Anastasiia’s service, resilience, and contribution to Ukraine’s defense.",
+     "We are proud of Anastasiia and sincerely congratulate her on this well-deserved state award!"
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "proyekt-vershyny-muzhnosti-zaversheno",
+   "cats": [
+    "resilience"
+   ],
+   "date": "2026-09-04",
+   "img": "n-vershyny",
+   "title": {
+    "uk": "Проєкт «Вершини мужності» завершено",
+    "en": "The Peaks of Courage project has been completed"
+   },
+   "lead": {
+    "uk": "Громадська організація «Альянс Ветеранів» реалізувала його у партнерстві з Бориславською міською радою та гірськолижним комплексом «Буковиця»",
+    "en": "Veterans Alliance implemented it in partnership with Boryslav City Council and Bukovytsia Ski Resort"
+   },
+   "body": {
+    "uk": [
+     "Громадська організація «Альянс Ветеранів» реалізувала його у партнерстві з Бориславською міською радою та гірськолижним комплексом «Буковиця».",
+     "Понад 160 ветеранів та постраждалих від війни цивільних осіб, які проходили лікування та реабілітацію у Львівській області, взяли участь у програмі адаптивного велоспорту та кар'єрних консультаціях у форматі «Career Hour» за участі Бориславського центру зайнятості.",
+     "Для учасників провели 28 навчально-тренувальних заходів на гірських трасах Прикарпаття, а також вони отримали інформацію про можливості на ринку праці, програми перекваліфікації та грантову підтримку для відкриття власної справи.",
+     "За відгуками учасників, багатьом вдалося подолати психологічні бар'єри та повірити у власні сили після травм. Для частини з них це стало першим кроком до усвідомлення свого подальшого професійного шляху та повернення до активного цивільного життя.",
+     "Дякуємо партнерам за допомогу, а учасникам бажаємо швидкого відновлення та подальших досягнень!",
+     "Ініціативу було реалізовано у межах проєкту «Пілотування рішень на рівні громад для соціально-економічної реінтеграції у Львівській області», який імплементує ГО «SiLab Ukraine» за дорученням Уряду Німеччини в межах проєкту REYOIN «Сприяння соціально-економічній інтеграції українців, які повертаються з-за кордону, внутрішньо переміщених осіб та населення приймаючих громад в Україні», що впроваджується Deutsche Gesellschaft für Internationale Zusammenarbeit GIZ Ukraine: Sustainable Economic Development."
+    ],
+    "en": [
+     "Veterans Alliance implemented it in partnership with Boryslav City Council and Bukovytsia Ski Resort.",
+     "More than 160 veterans and war-affected civilians undergoing treatment and rehabilitation in Lviv Oblast participated in an adaptive cycling programme combined with career counselling sessions in the “Career Hour” format, conducted in partnership with the Boryslav Employment Centre.",
+     "Participants took part in 28 training sessions on mountain trails in the Prykarpattia region. They also received information on labour market opportunities, retraining programmes and grant support for starting their own businesses.",
+     "According to participant feedback, many were able to overcome psychological barriers and regain confidence in their own abilities after injury. For some, this became the first step towards defining their professional path and returning to active civilian life.",
+     "We thank our partners for their support and wish all participants a swift recovery and continued success.",
+     "This initiative was implemented under the project “Piloting Community-Level Solutions for Socio-Economic Reintegration in Lviv Oblast”, implemented by SILab Ukraine NGO on behalf of the German Government under the REYOIN project “Promoting the Socio-Economic Integration of Ukrainians Returning from Abroad, Internally Displaced Persons and Host Community Members in Ukraine”, carried out by Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH: Sustainable Economic Development."
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "ho-alyans-veteraniv-prodovzhuye-rozbudovu-systemy-reintehratsiyi-veteraniv",
+   "cats": [
+    "resilience"
+   ],
+   "date": "2026-06-20",
+   "img": "n-reintegration",
+   "title": {
+    "uk": "ГО «Альянс Ветеранів» продовжує розбудову системи реінтеграції ветеранів",
+    "en": "Veterans Alliance continues to develop a veterans reintegration system"
+   },
+   "lead": {
+    "uk": "За підтримки проєкту REYOIN, у партнерстві з Бориславською міською радою та гірськолижним комплексом «Буковиця», організація реалізує ініціативу «Вершини мужності»",
+    "en": "With the support of REYOIN and in partnership with Boryslav City Council and Bukovytsia Ski Resort, the organization is implementing the Peaks of Courage initiative"
+   },
+   "body": {
+    "uk": [
+     "За підтримки проєкту REYOIN, у партнерстві з Бориславською міською радою та гірськолижним комплексом «Буковиця», організація реалізує ініціативу «Вершини мужності».",
+     "Проєкт спрямований на створення цілісної моделі підтримки ветеранів та вразливих груп громадян: від фізичного та психологічного відновлення до розвитку нових навичок, кар’єрного консультування та сприяння працевлаштуванню.",
+     "У межах співпраці з Бориславською громадою взимку було створено перший в Україні хаб адаптивного гірськолижного спорту для ветеранів. Сьогодні співпраця виходить на новий етап розвитку: ветерани зможуть продовжувати реабілітацію та підтримувати активний спосіб життя в літній період завдяки програмі адаптивного велоспорту.",
+     "Ключовою метою проєкту є створення цілорічного інклюзивного хабу, який об'єднає адаптивний спорт, навчальні можливості та соціальну взаємодію. Такий простір має стати місцем, де ветерани та інші люди, які постраждали від наслідків війни, зможуть відновлювати фізичне здоров’я, зміцнювати соціальні зв’язки та знаходити нові можливості для особистого й професійного розвитку.",
+     "Для запуску програми вже закуплено 14 велосипедів, зокрема електровелосипеди та спеціалізовані моделі для учасників із різним рівнем фізичної підготовки. Наразі триває підготовка та налаштування обладнання, після чого розпочнуться перші тренувальні велозаїзди маршрутами Прикарпаття.",
+     "Окрім спортивної складової, учасники програми отримають доступ до кар’єрного консультування. Ветерани зможуть дізнатися про можливості працевлаштування, професійної перекваліфікації, розвитку власної справи та доступні інструменти підтримки економічної самостійності.",
+     "Проєкт «Вершини мужності» є черговим кроком до створення сталої системи підтримки ветеранів в Україні, де фізичне відновлення поєднується із соціальною адаптацією, професійним розвитком та активною участю в житті громади.",
+     "Ініціатива реалізується в межах проєкту «Пілотування рішень на рівні громад для соціально-економічної реінтеграції у Львівській області», який імплементує ГО «SiLab Ukraine» за дорученням Уряду Німеччини в межах проєкту «REYOIN: Сприяння соціально-економічній інтеграції українців, які повертаються з-за кордону, внутрішньо переміщених осіб та населення приймаючих громад в Україні», що впроваджується Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH."
+    ],
+    "en": [
+     "With the support of the REYOIN project and in partnership with the Boryslav City Council and Bukovytsia Ski Resort, Veterans Alliance is implementing the Peaks of Courage (Vershyny Muzhnosti) initiative.",
+     "The initiative is aimed at creating a comprehensive support model for veterans and vulnerable groups, covering the entire journey from physical and psychological recovery to skills development, career guidance, and employment support.",
+     "As part of the partnership with the Boryslav community, the first Adaptive Skiing Hub for veterans in Ukraine was established during the winter season. Today, this cooperation is entering a new stage, enabling veterans to continue their rehabilitation and maintain an active lifestyle throughout the summer through an adaptive cycling programme.",
+     "The long-term goal is to create a year-round inclusive hub that combines adaptive sports, educational opportunities, and social engagement. This space will give veterans and other people affected by the war opportunities to improve their physical well-being, strengthen social connections, and pursue new pathways for personal and professional growth.",
+     "To launch the programme, 14 bicycles have already been purchased, including e-bikes and specialized models for participants with different levels of physical ability. Preparations and equipment adjustments are underway, with the first training rides along the routes of the Carpathian region to follow.",
+     "In addition to sports activities, participants will have access to career counselling. Veterans will be able to explore employment opportunities, vocational retraining, entrepreneurship pathways, and resources that support long-term economic independence.",
+     "The Peaks of Courage initiative is another step toward building a sustainable support system for veterans in Ukraine, where physical recovery is combined with social reintegration, professional development, and active participation in community life.",
+     "The initiative is carried out within the project “Community-Driven Solutions Piloting for Socio-Economic Reintegration in Lviv Region”, implemented by the NGO SiLab Ukraine on behalf of the Federal Ministry for Economic Cooperation and Development (BMZ) within the project “REYOIN: Promoting socio-economic integration of returnees, internally displaced persons, and the population of host communities in Ukraine”, carried out by Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH."
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "ho-alyans-veteraniv-zavershyla-pershyy-sezon-prohramy-adaptyvnoho-hirskolyzhnoho-sportu-dlya-veteraniv",
+   "cats": [
+    "resilience"
+   ],
+   "date": "2026-03-13",
+   "img": "n-season",
+   "title": {
+    "uk": "ГО «Альянс Ветеранів» завершила перший сезон програми адаптивного гірськолижного спорту для ветеранів",
+    "en": "Veterans Alliance completes its first adaptive skiing season"
+   },
+   "lead": {
+    "uk": "За підтримки благодійного фонду Razom for Ukraine",
+    "en": "Supported by the Razom for Ukraine charitable foundation"
+   },
+   "body": {
+    "uk": [
+     "За підтримки благодійного фонду Razom for Ukraine у сезоні 2025–2026 команда пройшла сертифіковане навчання у США, спільно з гірськолижним комплексом «Буковиця» та Бориславською міською радою заснувала перший в Україні Хаб адаптивного гірськолижного спорту та провела дві навчально-тренувальні програми за участі ветеранів з різних регіонів України.",
+     "Пілотний сезон підтвердив попит серед ветеранів та заклав міцну основу для масштабування програми.",
+     "Дякуємо учасникам та партнерам, попереду ще більше."
+    ],
+    "en": [
+     "Supported by the Razom for Ukraine charitable foundation, during the 2025–2026 season the team completed certified training in the United States, co-founded Ukraine's first Adaptive Alpine Skiing Hub together with Bukovytsia Ski Resort and Boryslav City Council, and delivered two training programmes engaging veterans from across Ukraine.",
+     "The pilot season confirmed strong demand among veterans and established a solid foundation for programme expansion.",
+     "Thank you to all participants and partners, more to come."
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "ho-alyans-veteraniv-stvoryla-pershyy-v-ukrayini-khab-adaptyvnoho-hirskolyzhnoho-sportu-dlya-veteraniv",
+   "cats": [
+    "resilience"
+   ],
+   "date": "2026-02-17",
+   "img": "n-hub",
+   "title": {
+    "uk": "ГО «Альянс Ветеранів» створила перший в Україні Хаб адаптивного гірськолижного спорту для ветеранів",
+    "en": "Veterans Alliance launches Ukraine’s first Adaptive Skiing Hub for veterans"
+   },
+   "lead": {
+    "uk": "Хаб створено у партнерстві з гірськолижним комплексом «Буковиця» за підтримки благодійного фонду Razom for Ukraine та Бориславської міської ради",
+    "en": "The Hub was created in partnership with Bukovytsia Ski Resort with the support of Razom for Ukraine and Boryslav City Council"
+   },
+   "body": {
+    "uk": [
+     "Хаб створено у партнерстві з гірськолижним комплексом «Буковиця» за підтримки благодійного фонду Razom for Ukraine та Бориславської міської ради. Його мета – дати можливість ветеранам повернутися до активного життя, відновити фізичну форму та психологічну стійкість через заняття адаптивним гірськолижним спортом.",
+     "Під час перших відкритих тренувань ветерани навчалися техніці Three-Track Skiing, катанню на одній лижі з використанням двох аутригерів, під наставництвом інструкторів з гірськолижного спорту, фізичних терапевтів та ветеранів, які пройшли сертифіковане навчання у США.",
+     "Надалі у межах хабу ветерани на постійній основі отримають безкоштовний доступ до гірськолижної інфраструктури ГК «Буковиця», сучасного адаптивного обладнання, уроків з адаптивного катання від професійних інструкторів та наставництво з боку ветеранів за принципом «рівний–рівному».",
+     "Наша мета – розбудова масштабної інфраструктури для фізичної та психологічної реабілітації українських ветеранів та ветеранок через адаптивний гірськолижний спорт. І створення Хабу у Бориславі – лише один з етапів на цьому шляху."
+    ],
+    "en": [
+     "The Hub was created in partnership with Bukovytsia Ski Resort with the support of the Razom for Ukraine charitable foundation and Boryslav City Council. It is designed to help veterans return to active life, restore physical capacity, and strengthen psychological resilience through adaptive skiing.",
+     "During the first open training sessions, participants practised the Three-Track Skiing technique, skiing on one ski with the support of two outriggers, under the supervision of certified ski instructors, physical therapists, and veterans who completed specialized training in the United States.",
+     "On a permanent basis, veterans will receive free access to the Bukovytsia Ski Resort infrastructure, adaptive skiing equipment, professional instruction in adaptive techniques, and peer-to-peer mentorship from fellow veterans.",
+     "The project aims to build a sustainable national model for the physical and psychological rehabilitation of Ukrainian veterans through adaptive winter sports, and the Hub in Boryslav is one of the steps on this path."
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "ukrayinski-ta-amerykanski-veterany-obyednaly-zusyllya-dlya-reabilitatsiyi-vazhko-poranenykh-zakhysnykiv-ukrayiny",
+   "cats": [
+    "intl",
+    "resilience"
+   ],
+   "date": "2026-01-14",
+   "img": "n-usa-vets",
+   "title": {
+    "uk": "Українські та американські ветерани об'єднали зусилля для реабілітації важко поранених захисників України",
+    "en": "Ukrainian and American veterans join efforts to support the rehabilitation of severely wounded defenders"
+   },
+   "lead": {
+    "uk": "Таке рішення було прийняте за результатами круглого столу «Ukraine–Virginia Adaptive Sports & Veteran Rehabilitation Exchange», який відбувся у м. Річмонд штату Вірджинія",
+    "en": "The decision followed the roundtable “Ukraine–Virginia Adaptive Sports & Veteran Rehabilitation Exchange” in Richmond, Virginia"
+   },
+   "body": {
+    "uk": [
+     "Таке рішення було прийняте за результатами круглого столу «Ukraine–Virginia Adaptive Sports & Veteran Rehabilitation Exchange», який відбувся у м. Річмонд штату Вірджинія за ініціативи об'єднання «Альянс Ветеранів» та за підтримки американських ветеранських організацій.",
+     "Зокрема домовилися про організацію спільних українсько-американських спортивних заходів для ветеранів, про обмін досвідом у сфері адаптивного спорту та про подальшу підтримку ветеранських ініціатив в Україні з боку партнерів у США.",
+     "У зустрічі з американського боку взяли участь представники Military Order of the Purple Heart (Вірджинія), організації VAU Veterans and Athletes United та Paralyzed Veterans of America, американські ветерани-атлети, ветерани з інвалідністю та фахівці з адаптивного спорту і реабілітації.",
+     "Українську сторону представляло керівництво об'єднання «Альянс Ветеранів», ветерани ЗСУ та фахівці з України, які проходять навчання з адаптивного гірськолижного спорту у межах програми Adaptive Skiing for Veterans за підтримки благодійного фонду Razom for Ukraine."
+    ],
+    "en": [
+     "This decision was reached following the roundtable “Ukraine–Virginia Adaptive Sports & Veteran Rehabilitation Exchange”, held in Richmond, Virginia, at the initiative of Veterans Alliance and with the support of American veteran organizations.",
+     "The parties agreed to organize joint Ukrainian–American sporting events for veterans, to exchange experience in adaptive sports, and to continue supporting veteran initiatives in Ukraine through partnerships with U.S.-based organizations.",
+     "On the American side, participants included representatives of the Military Order of the Purple Heart (Virginia), Veterans and Athletes United (VAU), and Paralyzed Veterans of America, as well as American veteran-athletes, veterans with disabilities, and specialists in adaptive sports and rehabilitation.",
+     "The Ukrainian delegation was represented by the leadership of Veterans Alliance, veterans of the Armed Forces of Ukraine, and Ukrainian professionals training in adaptive alpine skiing within the Adaptive Skiing for Veterans programme, implemented with the support of Razom for Ukraine."
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "u-ssha-startuvav-reabilitatsiynyy-proyekt-dlya-ukrayinskykh-veteraniv-z-amputatsiyeyu-nyzhnoyi-kintsivky",
+   "cats": [
+    "resilience"
+   ],
+   "date": "2026-01-14",
+   "img": "n-usa-start",
+   "title": {
+    "uk": "У США стартував реабілітаційний проєкт для українських ветеранів з ампутацією нижньої кінцівки",
+    "en": "Rehabilitation programme for Ukrainian veterans with lower-limb amputations launches in the U.S."
+   },
+   "lead": {
+    "uk": "",
+    "en": ""
+   },
+   "body": {
+    "uk": [
+     "Громадська організація «Альянс Ветеранів» за підтримки американського благодійного фонду Razom for Ukraine розпочала реалізацію навчально-тренувальної програми з адаптивного катання на лижах для українських захисників, які втратили нижні кінцівки внаслідок поранень.",
+     "Програма проходить у штаті Вірджинія під керівництвом сертифікованих інструкторів з адаптивного спорту. Учасники опановують техніку Three-Track Skiing, спеціальний метод катання для людей з ампутацією однієї ноги, що включає використання однієї повнорозмірної лижі та двох аутригерів (підпірок із міні-лижами).",
+     "Метою програми є не лише фізична та психологічна реабілітація ветеранів, а й підготовка українських фахівців, які після повернення в Україну навчатимуть ветеранів та інструкторів з гірськолижного спорту.",
+     "Після завершення навчання учасники привезуть в Україну спеціалізоване обладнання та долучаться до запуску перших тренувальних програм на базі гірськолижного комплексу «Буковиця» у Львівській області. Програма стане основою для створення системи зимового адаптивного спорту в Україні."
+    ],
+    "en": [
+     "Veterans Alliance, with the support of the American charitable foundation Razom for Ukraine, has launched a training and rehabilitation programme in adaptive skiing for Ukrainian defenders who lost lower limbs due to combat injuries.",
+     "The programme takes place in Virginia under the guidance of certified adaptive sports instructors. Participants are learning Three-Track Skiing, a technique for people with a single-leg amputation that uses one full-size ski and two outriggers (forearm crutches with small skis attached).",
+     "The goal is not only to support the physical and psychological recovery of veterans but also to train Ukrainian professionals who will go on to teach other veterans and ski instructors in Ukraine.",
+     "After completing the programme, participants will bring specialized equipment back to Ukraine and help launch the first training camps at Bukovytsia Ski Resort in Lviv region. The initiative will lay the groundwork for a national system of adaptive winter sports in Ukraine."
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "komanda-obyednannya-alyans-veteraniv-ta-uchasnykiv-proyektu-adaptive-skiing-for-veterans-prybula-do-ssha",
+   "cats": [
+    "intl",
+    "resilience"
+   ],
+   "date": "2026-01-12",
+   "img": "n-usa-arrive",
+   "title": {
+    "uk": "Команда обʼєднання «Альянс Ветеранів» та учасників проєкту Adaptive Skiing for Veterans прибула до США",
+    "en": "The Veterans Alliance team and Adaptive Skiing for Veterans participants arrive in the United States"
+   },
+   "lead": {
+    "uk": "",
+    "en": ""
+   },
+   "body": {
+    "uk": [
+     "Напередодні старту навчальної програми з адаптивного катання на лижах українська делегація перебуває з робочим візитом у Вашингтоні.",
+     "Попереду навчання у штаті Вірджинія, яке стане стартом довгострокового проєкту з розвитку зимового адаптивного спорту для ветеранів з ампутаціями в Україні.",
+     "Проєкт реалізується за підтримки благодійного фонду Razom for Ukraine."
+    ],
+    "en": [
+     "Ahead of the start of the adaptive skiing training programme, the Ukrainian delegation is on a working visit to Washington, D.C.",
+     "Next, the team continues to Virginia, where the training will mark the launch of a long-term initiative to develop adaptive winter sports for veterans with amputations in Ukraine.",
+     "The project is implemented with the support of the charitable foundation Razom for Ukraine."
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "vidbir-veteraniv-ta-veteranok-na-navchannya-u-ssha-startuvav",
+   "cats": [
+    "resilience"
+   ],
+   "date": "2025-10-07",
+   "img": "n-selection",
+   "title": {
+    "uk": "Відбір ветеранів та ветеранок на навчання у США стартував",
+    "en": "Selection of veterans for training in the U.S. has begun"
+   },
+   "lead": {
+    "uk": "",
+    "en": ""
+   },
+   "body": {
+    "uk": [
+     "Громадська організація «Альянс Ветеранів» за підтримки Благодійного фонду Razom for Ukraine оголосила відбір ветеранів та ветеранок з ампутацією нижньої кінцівки для участі в програмі навчання техніці адаптивного катання на лижах Three-Track Skiing.",
+     "Тренування відбудуться у штаті Вірджинія, США, попередні дати поїздки: 9–22 січня 2026 року. Участь у відборі наразі доступна для ветеранів та ветеранок, які проживають у Бориславі, Дрогобичі, Трускавці, Східниці, Стебнику, Стрию та прилеглих громадах поблизу гірськолижного комплексу «Буковиця» (м. Борислав, Львівська область).",
+     {
+      "list": "Вимоги до кандидатів",
+      "items": [
+       "наявність посвідчення особи з інвалідністю внаслідок війни",
+       "звільнення з військової служби та виключення з військового обліку",
+       "наявність діючого закордонного паспорту",
+       "рекомендація від фізичного терапевта для занять адаптивним спортом",
+       "готовність після повернення із США долучитися до розвитку зимового адаптивного спорту в Україні"
+      ]
+     },
+     "Для подання заявки на участь у програмі кандидатам необхідно до 13 жовтня заповнити реєстраційну форму та пройти онлайн-інтерв'ю з організаторами. Кількість місць обмежена.",
+     "Програма є повністю безкоштовною для учасників і реалізується ГО «Альянс Ветеранів» за підтримки благодійного фонду Razom for Ukraine."
+    ],
+    "en": [
+     "Veterans Alliance, with the support of the charitable foundation Razom for Ukraine, has announced an open call for veterans with lower-limb amputations to take part in a training programme in adaptive skiing using the Three-Track Skiing technique.",
+     "The training will take place in Virginia, USA, with preliminary travel dates of January 9–22, 2026. At this stage, selection is open to veterans living in Boryslav, Drohobych, Truskavets, Skhidnytsia, Stebnyk, Stryi, and nearby communities close to Bukovytsia Ski Resort (Boryslav, Lviv region).",
+     {
+      "list": "Eligibility requirements",
+      "items": [
+       "official status of a person with a war-related disability",
+       "discharge from military service and removal from the military register",
+       "a valid international passport",
+       "a recommendation from a physical therapist confirming suitability for adaptive sports",
+       "willingness to contribute to the development of adaptive winter sports in Ukraine after returning from the U.S."
+      ]
+     },
+     "To apply, candidates had to complete the registration form by October 13 and take part in an online interview with the organizers. The number of places is limited.",
+     "The programme is fully funded for participants and is implemented by Veterans Alliance with the support of Razom for Ukraine."
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "obyednannya-alyans-veteraniv-ta-boryslavska-miska-rada-stvoryuyut-na-lvivshchyni-khab-adaptyvnoho-hirskolyzhnoho-sportu-dlya-veteraniv",
+   "cats": [
+    "resilience"
+   ],
+   "date": "2025-08-26",
+   "img": "n-memorandum",
+   "title": {
+    "uk": "Обʼєднання «Альянс Ветеранів» та Бориславська міська рада створюють на Львівщині хаб адаптивного гірськолижного спорту для ветеранів",
+    "en": "Veterans Alliance and Boryslav City Council establish an Adaptive Skiing Hub for veterans in Lviv region"
+   },
+   "lead": {
+    "uk": "",
+    "en": ""
+   },
+   "body": {
+    "uk": [
+     "Відповідний Меморандум про співпрацю сьогодні підписали голова об'єднання «Альянс Ветеранів» Олена Мальована та міський голова Борислава Ігор Яворський.",
+     "Відповідно до укладеної угоди, на базі гірськолижного комплексу «Буковиця» буде створено перший в Україні Хаб адаптивного гірськолижного спорту для ветеранів з інвалідністю. У межах партнерства передбачено підготовку сертифікованих інструкторів з адаптивних технік катання, закупівлю спеціалізованого адаптивного обладнання та облаштування інклюзивної інфраструктури за підтримки міжнародних донорів та партнерів.",
+     "ГО «Альянс Ветеранів» визначає розвиток та популяризацію адаптивного гірськолижного спорту в Україні одним із пріоритетних напрямів своєї діяльності. Підписання цього Меморандуму є першим кроком у реалізації довгострокової стратегії розбудови національної системи зимового адаптивного спорту для ветеранів.",
+     "Організація запрошує до співпраці представників бізнесу, ветеранів, тренерів та спортсменів, зацікавлених у підтримці та розвитку цієї ініціативи."
+    ],
+    "en": [
+     "The Memorandum of Cooperation was signed by Olena Malovana, Head of Veterans Alliance, and Ihor Yavorskyi, Mayor of Boryslav.",
+     "Under the agreement, Ukraine’s first Adaptive Skiing Hub for veterans with disabilities will be established at Bukovytsia Ski Resort. The partnership includes training certified adaptive skiing instructors, procuring specialized adaptive equipment, and developing inclusive infrastructure with the support of international donors and partners.",
+     "Veterans Alliance has identified the development and promotion of adaptive alpine skiing in Ukraine as one of its core strategic priorities. The signing of this Memorandum is the first step in a long-term strategy to build a national system of adaptive winter sports for veterans.",
+     "The organization welcomes cooperation from business representatives, veterans, coaches, and athletes interested in supporting this initiative."
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "zbirna-komanda-alyans-veteraniv-vyborola-sriblo-na-vseukrayinskykh-zmagannyakh-z-adaptyvnoho-peyntbolu",
+   "cats": [
+    "resilience"
+   ],
+   "date": "2025-06-23",
+   "img": "n-paintball",
+   "title": {
+    "uk": "Збірна команда «Альянс Ветеранів» виборола «срібло» на Всеукраїнських змаганнях з адаптивного пейнтболу",
+    "en": "Veterans Alliance team wins silver at the All-Ukrainian Adaptive Paintball Championship"
+   },
+   "lead": {
+    "uk": "",
+    "en": ""
+   },
+   "body": {
+    "uk": [
+     "Збірна команда об'єднання «Альянс Ветеранів» посіла 2-ге місце на перших Всеукраїнських змаганнях з адаптивного пейнтболу для ветеранів та діючих військовослужбовців.",
+     "Спортивний захід було організовано ГО «Сила Захисників» та ДУ «Агенція масового спорту України» за підтримки Міністерства молоді та спорту України. Змагалося 16 команд з різних регіонів України, але у відчайдушній боротьбі нашим вдалося таки вибороти срібло!",
+     "Вітаємо!"
+    ],
+    "en": [
+     "The Veterans Alliance team took 2nd place at the first All-Ukrainian adaptive paintball competition for veterans and active military personnel.",
+     "The event was organized by the NGO Defenders’ Power and the Agency of Mass Sports of Ukraine with the support of the Ministry of Youth and Sports of Ukraine. Sixteen teams from different regions of Ukraine competed, and after a tough fight our team won silver!",
+     "Congratulations!"
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "obyednannya-alyans-veteraniv-rozvyvaye-adaptyvnyy-hirskolyzhnyy-sport-v-ukrayini",
+   "cats": [
+    "resilience"
+   ],
+   "date": "2025-06-18",
+   "img": "n-ski",
+   "title": {
+    "uk": "Обʼєднання «Альянс Ветеранів» розвиває адаптивний гірськолижний спорт в Україні",
+    "en": "Veterans Alliance develops adaptive skiing in Ukraine"
+   },
+   "lead": {
+    "uk": "",
+    "en": ""
+   },
+   "body": {
+    "uk": [
+     "Об'єднання «Альянс Ветеранів» бере на себе місію розвитку в Україні адаптивного гірськолижного спорту Three-Track Skiing для ветеранів з ампутацією однієї нижньої кінцівки та Mono-skiing для ветеранів з ампутованими двома нижніми кінцівками чи травмою спини.",
+     "Про це заявив президент об'єднання «Альянс Ветеранів» Олександр Швачка під час круглого столу за участі ветеранів, представників уряду, громадських організацій та бізнесу.",
+     "Захід, організований ДУ «Агенція масового спорту України» за підтримки Міністерства молоді та спорту України та ГО «Сила Захисників», започаткував процес налагодження тісного звʼязку між державою, бізнесом та ветеранами для співпраці в підтримці та розвитку існуючих та нових напрямів адаптивного спорту. За результатами засідання представники держави, бізнесу та ветеранської спільноти вирішили скоординувати зусилля та спільно впроваджувати та розвивати адаптивний спорт в Україні.",
+     "Дякуємо Міністерству молоді та спорту України та НОК України за залученість та щире бажання допомагати, а також нашим побратимам з ГО «Сила Захисників» за важливу ініціативу проведення круглого столу!"
+    ],
+    "en": [
+     "Veterans Alliance takes on the mission of developing adaptive skiing in Ukraine: Three-Track Skiing for veterans with an amputation of one lower limb, and Mono-skiing for veterans with two amputated lower limbs or back injuries.",
+     "This was announced by Veterans Alliance President Oleksandr Shvachka during a roundtable with veterans, government representatives, public organizations and businesses.",
+     "The event, organized by the Agency of Mass Sports of Ukraine with the support of the Ministry of Youth and Sports and the NGO Defenders’ Power, started building close ties between the state, business and veterans to support and develop existing and new areas of adaptive sports. Following the meeting, representatives of the state, business and the veteran community agreed to coordinate efforts and jointly develop adaptive sports in Ukraine.",
+     "We thank the Ministry of Youth and Sports of Ukraine and the National Olympic Committee of Ukraine for their involvement, and our comrades from Defenders’ Power for initiating the roundtable!"
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "ukrayinski-veterany-zvernulysya-do-henseka-nato-marka-rutte-naperedodni-samitu-u-gaazi",
+   "cats": [
+    "intl"
+   ],
+   "date": "2025-06-11",
+   "img": "n-nato",
+   "title": {
+    "uk": "Українські ветерани звернулися до генсека НАТО Марка Рютте напередодні Саміту у Гаазі",
+    "en": "Ukrainian veterans appeal to NATO Secretary General Mark Rutte ahead of The Hague Summit"
+   },
+   "lead": {
+    "uk": "",
+    "en": ""
+   },
+   "body": {
+    "uk": [
+     "Українські ветеранські організації за ініціативи об'єднання «Альянс Ветеранів» звернулися з офіційним листом до генсека НАТО Марка Рютте та лідерів країн-членів Альянсу.",
+     "Вони закликали підтвердити на наступному саміті у Гаазі незворотність шляху України до НАТО, збільшити військову допомогу Києву та впровадити повне ембарго на торгівлю та фінансові операції з РФ.",
+     "Українські ветерани також закликали продемонструвати Росії на саміті, що вона не має права вето на рішення Альянсу, та дати чіткий сигнал Україні та іншим союзникам щодо надійності НАТО у якості партнера.",
+     {
+      "quote": "Ми хочемо, щоб голос тих, хто проливав власну кров за ідеали свободи та демократії, був почутий у високих кабінетах у Брюсселі, Вашингтоні та Гаазі",
+      "who": "Олександр Швачка, президент ГО «Альянс Ветеранів»"
+     },
+     "Звернення підписали представники: ГО «Альянс Ветеранів», ГО «Сила Захисників», рух VETERANKA, ГО «Ветеранська спільнота України «Серцевір», ГО «Спілка поранених військових України «Міцні 300», ГО «Незламний Харків», Відокремлений підрозділ ГО «Федерація спорту ветеранів війни» у Чернігівській області, ГО «Сила.Захист.Честь», ГО «Реабілітація ветеранів АТО через спорт», ГО «Всеукраїнська спілка ветеранів ССО», ГО «СУВІАТО»."
+    ],
+    "en": [
+     "Ukrainian veterans’ organizations, at the initiative of Veterans Alliance, have sent an official letter to NATO Secretary General Mark Rutte and the leaders of the Alliance’s member states.",
+     "They called for the summit in The Hague to confirm the irreversibility of Ukraine’s path to NATO, increase military assistance to Kyiv, and introduce a full embargo on trade and financial transactions with the Russian Federation.",
+     "Ukrainian veterans also called for showing Russia at the summit that it has no right to veto Alliance decisions, and for sending a clear signal to Ukraine and other allies about NATO’s reliability as a partner.",
+     {
+      "quote": "We want the voice of those who shed their blood for the ideals of freedom and democracy to be heard in high offices in Brussels, Washington, and The Hague",
+      "who": "Oleksandr Shvachka, President of Veterans Alliance"
+     },
+     "The appeal was signed by representatives of: Veterans Alliance, Defenders’ Power, the VETERANKA movement, Veteran Community of Ukraine “Sertsevir”, Union of Wounded Military of Ukraine “Strong 300”, Indestructible Kharkiv, the Chernihiv branch of the Federation of Sports of War Veterans, Power.Defense.Honor, Rehabilitation of ATO Veterans through Sports, All-Ukrainian Union of SSO Veterans, and SUVIATO."
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "obiednannya-alyans-veteraniv-navchaye-ukrayinskykh-ditey-ta-pidlitkiv-navychkam-taktychnoyi-medytsyny",
+   "cats": [
+    "capital"
+   ],
+   "date": "2025-05-26",
+   "img": "n-medicine",
+   "title": {
+    "uk": "Обʼєднання «Альянс Ветеранів» навчає українських дітей та підлітків навичкам тактичної медицини",
+    "en": "Veterans Alliance teaches Ukrainian children and teens tactical medicine skills"
+   },
+   "lead": {
+    "uk": "",
+    "en": ""
+   },
+   "body": {
+    "uk": [
+     "Об'єднання «Альянс Ветеранів» розпочало масштабну програму навчання українських дітей та підлітків навичкам тактичної медицини та надання першої домедичної допомоги: Resilient Generation.",
+     "Ракетний терор та обстріли цивільних об'єктів вимагають сьогодні від кожного елементарних знань з порятунку себе та ближнього, адже нелюди не розбирають, куди стріляти.",
+     "Пілотний проєкт стартував у Києві за сприяння Управління освіти Оболонської районної в місті Києві державної адміністрації. За перший тиждень ми провели 6 тренінгів у 3 школах столиці для понад 100 дітей та підлітків. Заняття проводив член об'єднання «Альянс Ветеранів», сертифікований спеціаліст, ветеран армії США та учасник бойових дій в Україні Девон Майкл Хазелетт.",
+     "За відгуками учнів та педагогічних колективів, наші тренінги виявилися найкращими з того, що колись проводилося в них з цієї тематики.",
+     "Тож, натхненні добрими відгуками та щирими посмішками дітей, ми продовжуємо нашу працю на благо суспільства. Працюємо заради життя."
+    ],
+    "en": [
+     "Veterans Alliance has launched a large-scale programme to train Ukrainian children and teenagers in tactical medicine and first aid: Resilient Generation.",
+     "Missile terror and the shelling of civilian targets today require everyone to have basic knowledge of how to save themselves and others.",
+     "The pilot project was launched in Kyiv with the assistance of the Department of Education of the Obolon District State Administration. During the first week, we held 6 trainings in 3 schools in the capital for over 100 children and teenagers. The classes were led by Devon Michael Hazelett, a member of Veterans Alliance, certified specialist, U.S. Army veteran and combat participant in Ukraine.",
+     "According to students and teachers, our trainings were the best they had ever had on this topic.",
+     "Inspired by the good feedback and the sincere smiles of children, we continue our work for the benefit of society. We work for life."
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "prezydent-obiednannya-alyans-veteraniv-vystupyv-na-naukovo-praktychniy-konferenciyi-povernennya-shlyakh-do-mentalnoho-vidnovlennya",
+   "cats": [
+    "resilience"
+   ],
+   "date": "2025-05-15",
+   "img": "n-conference",
+   "title": {
+    "uk": "Президент обʼєднання «Альянс Ветеранів» виступив на науково-практичній конференції «Повернення. Шлях до ментального відновлення»",
+    "en": "Veterans Alliance President speaks at the conference “Return: Path to Mental Recovery”"
+   },
+   "lead": {
+    "uk": "",
+    "en": ""
+   },
+   "body": {
+    "uk": [
+     "Президент об'єднання «Альянс Ветеранів» Олександр Швачка взяв участь у Першій щорічній науково-практичній конференції «Повернення. Шлях до ментального відновлення».",
+     "Захід, який відкрили Перша леді України Олена Зеленська, бізнесмен і меценат Віктор Пінчук, заступниця голови Офісу Президента Ірина Верещук та керівниця всеукраїнського проєкту «Повернення» Світлана Гриценко, зібрав понад 200 учасників.",
+     "Делегати від медичних закладів, професійних асоціацій, громадських організацій, а також гості із США, Канади, Ізраїлю та українські військові, ветерани і посадовці спільно шукали ефективні рішення для ментального відновлення ветеранів та цивільних після травм війни.",
+     "Олександр Швачка поділився з присутніми власним досвідом психологічного відновлення в умовах війни та розповів про перевірену ефективність методу «рівний–рівному», який використовує у своїй роботі «Альянс Ветеранів».",
+     "Він закликав ветеранів не боятися звертатися по допомогу до фахівців з ментального здоров'я та долучатися до допомоги побратимам, яким самотужки важко впоратися з травмами війни."
+    ],
+    "en": [
+     "Veterans Alliance President Oleksandr Shvachka took part in the First Annual Scientific and Practical Conference “Return. The Path to Mental Recovery”.",
+     "The event, opened by the First Lady of Ukraine Olena Zelenska, businessman and philanthropist Viktor Pinchuk, Deputy Head of the Office of the President Iryna Vereshchuk, and head of the national project “Return” Svitlana Hrytsenko, gathered over 200 participants.",
+     "Delegates from medical institutions, professional associations and public organizations, guests from the USA, Canada and Israel, as well as Ukrainian military personnel, veterans and officials, jointly sought effective solutions for the mental recovery of veterans and civilians after war trauma.",
+     "Oleksandr Shvachka shared his own experience of psychological recovery during the war and spoke about the proven effectiveness of the peer-to-peer method that Veterans Alliance uses in its work.",
+     "He urged veterans not to be afraid to seek help from mental health professionals and to join in helping fellow veterans who struggle to cope with war trauma on their own."
+    ]
+   },
+   "hidden": false
+  },
+  {
+   "slug": "prezydent-ukrayiny-nahorodyv-vitceprezydenta-obiednannya-alyans-veteraniv-artema-pohoriloho-ordenom-za-zasluhy-iii-stupenyu",
+   "cats": [
+    "general"
+   ],
+   "date": "2024-11-19",
+   "img": "n-pohorilyi",
+   "title": {
+    "uk": "Президент України нагородив віцепрезидента обʼєднання «Альянс Ветеранів» Артема Погорілого орденом «За заслуги» ІІІ ступеня",
+    "en": "President of Ukraine awards Veterans Alliance Vice President Artem Pohorilyi the Order of Merit, Third Class"
+   },
+   "lead": {
+    "uk": "",
+    "en": ""
+   },
+   "body": {
+    "uk": [
+     "Президент України у Верховній Раді вручив віцепрезиденту об'єднання «Альянс Ветеранів» Артему Погорілому високу державну нагороду, орден «За заслуги» ІІІ ступеня.",
+     "Цю заслужену відзнаку наш побратим отримав за самовіддану роботу на благо суспільства та держави, своєю щоденною роботою втілюючи головний принцип нашої Організації: «Ветерани для людей».",
+     "Пишаємося!"
+    ],
+    "en": [
+     "In the Verkhovna Rada, the President of Ukraine presented Veterans Alliance Vice President Artem Pohorilyi with a high state award, the Order of Merit, Third Class.",
+     "Our comrade received this well-deserved award for his selfless work for the benefit of society and the state, embodying in his daily work the main principle of our organization: “Veterans for people”.",
+     "We are proud!"
+    ]
+   },
+   "hidden": false
+  }
+ ],
+ "partners": [
+  {
+   "name": {
+    "uk": "Омбудсман України",
+    "en": "Ombudsman of Ukraine"
+   },
+   "url": "https://ombudsman.gov.ua/",
+   "img": "pt-ombudsman",
+   "hidden": false
+  },
+  {
+   "name": {
+    "uk": "Razom for Ukraine",
+    "en": "Razom for Ukraine"
+   },
+   "url": "https://www.razomforukraine.org/ua/home_ua/",
+   "img": "pt-razom",
+   "hidden": false
+  },
+  {
+   "name": {
+    "uk": "Corvallis Uzhgorod Sister Cities Association",
+    "en": "Corvallis Uzhgorod Sister Cities Association"
+   },
+   "url": "https://sistercities.corvallis.or.us/uzhhorod-ukraine/",
+   "img": "pt-corvallis",
+   "hidden": false
+  },
+  {
+   "name": {
+    "uk": "Madrina",
+    "en": "Madrina"
+   },
+   "url": "https://madrina.org/",
+   "img": "pt-madrina",
+   "hidden": false
+  },
+  {
+   "name": {
+    "uk": "Група компаній Caspit",
+    "en": "Caspit Group"
+   },
+   "url": "https://caspit.group/ua/",
+   "img": "pt-caspit",
+   "hidden": false
+  },
+  {
+   "name": {
+    "uk": "Asper Lawyers",
+    "en": "Asper Lawyers"
+   },
+   "url": "https://www.instagram.com/asper_lawyers/",
+   "img": "pt-asper",
+   "hidden": false
+  },
+  {
+   "name": {
+    "uk": "ГК «Буковиця»",
+    "en": "Bukovytsia Ski Resort"
+   },
+   "url": "https://bukovytsia.com/",
+   "img": "pt-bukovytsia",
+   "hidden": false
+  },
+  {
+   "name": {
+    "uk": "Golosiyv Ski Park",
+    "en": "Golosiyv Ski Park"
+   },
+   "url": "https://golosiyvskipark.com/",
+   "img": "pt-golosiyv",
+   "hidden": false
+  },
+  {
+   "name": {
+    "uk": "АПГІУ",
+    "en": "APSI"
+   },
+   "url": "http://apsi.com.ua/",
+   "img": "pt-apsi",
+   "hidden": false
+  }
+ ],
+ "orgs": [
+  {
+   "id": "fund",
+   "name": {
+    "uk": "БО «МБФ «Альянс Ветеранів»",
+    "en": "CO “ICF “Veterans Alliance”"
+   },
+   "short": {
+    "uk": "Благодійний фонд",
+    "en": "Charitable foundation"
+   },
+   "iban": "UA89 3348 5100 0000 0026 0002 64680",
+   "edrpou": "45585167",
+   "note": "Гуманітарна допомога цивільним і дітям, повернення депортованих дітей, Recovery Camp",
+   "pay_cards": [
+    {
+     "title": {
+      "uk": "Онлайн-переказ карткою",
+      "en": "Online card payment"
+     },
+     "text": {
+      "uk": "Оплата в гривнях через захищену платіжну сторінку PayHub для БО «МБФ «Альянс Ветеранів».",
+      "en": "Payment in hryvnias through the secure PayHub page of CO “ICF “Veterans Alliance”."
+     },
+     "btn": {
+      "uk": "Перейти до оплати",
+      "en": "Go to payment"
+     },
+     "link": "https://qp.payhub.com.ua/#/payment/c-103457",
+     "color": "ink",
+     "hidden": false
+    }
+   ]
+  },
+  {
+   "id": "ngo",
+   "name": {
+    "uk": "ГО «Альянс Ветеранів»",
+    "en": "NGO “Veterans Alliance”"
+   },
+   "short": {
+    "uk": "Громадська організація",
+    "en": "Non-governmental organization"
+   },
+   "iban": "UA24 3348 5100 0000 0026 0062 73545",
+   "edrpou": "45679464",
+   "note": "Реабілітація та адаптивний спорт, підтримка «рівний–рівному», міжнародна співпраця",
+   "pay_cards": [
+    {
+     "title": {
+      "uk": "Онлайн-переказ карткою",
+      "en": "Online card payment"
+     },
+     "text": {
+      "uk": "Оплата в гривнях через захищену платіжну сторінку PayHub для ГО «Альянс Ветеранів».",
+      "en": "Payment in hryvnias through the secure PayHub page of NGO “Veterans Alliance”."
+     },
+     "btn": {
+      "uk": "Перейти до оплати",
+      "en": "Go to payment"
+     },
+     "link": "https://qp.payhub.com.ua/#/payment/c-103403",
+     "color": "ink",
+     "hidden": false
+    }
+   ]
+  }
+ ],
+ "bank": {
+  "name": "Перший Український Міжнародний Банк",
+  "addr": "вул. Андріївська, 4, м. Київ, 04070, Україна",
+  "swift": "FUIBUA2X",
+  "en": "First Ukrainian International Bank, 4 Andriivska St, Kyiv, 04070, Ukraine"
+ },
+ "corr": {
+  "EUR": {
+   "uk": "Commerzbank AG, Kaiserplatz, 60261, Frankfurt am Main, Німеччина",
+   "swift": "COBADEFF",
+   "en": "Commerzbank AG, Kaiserplatz, 60261, Frankfurt am Main, Germany"
+  },
+  "USD": {
+   "uk": "JPMorgan Chase Bank N.A., 270 Park Avenue, NY 10017, Нью-Йорк",
+   "swift": "CHASUS33",
+   "en": "JPMorgan Chase Bank N.A., 270 Park Avenue, New York, NY 10017"
+  },
+  "GBP": {
+   "uk": "Raiffeisen Bank International AG, Am Stadtpark 9, A-1030 Vienna",
+   "swift": "RZBAATWW",
+   "en": "Raiffeisen Bank International AG, Am Stadtpark 9, A-1030 Vienna"
+  }
+ },
+ "reports": [],
+ "cats": {
+  "uk": {
+   "resilience": "Стійкість та відновлення",
+   "intl": "Міжнародна співпраця",
+   "capital": "Розвиток людського капіталу",
+   "humanitarian": "Гуманітарна допомога",
+   "general": "Загальні новини"
+  },
+  "en": {
+   "resilience": "Resilience and recovery",
+   "intl": "International cooperation",
+   "capital": "Human capital development",
+   "humanitarian": "Humanitarian aid",
+   "general": "General news"
+  }
+ },
+ "img": {
+  "slide-savka": "news/slider/8bLPUeBiRH44lUfwFvcZ.jpg",
+  "slide-vershyny": "news/slider/r2rYzS9QwHbNXMYbJzo3.jpg",
+  "slide-reintegration": "news/slider/55SdDPy6YQNKdq3hQ7l4.jpg",
+  "slide-season": "news/slider/UWcEGxj9cVfGdMF7eux0.jpg",
+  "slide-hub": "news/slider/zIJhIz1zX8MBKhUagbDM.jpg",
+  "slide-usa": "news/slider/THWMo0Y2F77baR9P8HIP.jpg",
+  "p-shvachka": "team-members/person/lgsTvcbpz5KTRdops6D4.jpg",
+  "p-savka": "team-members/person/MHidRy47nsbkQYvN9Mdo.jpg",
+  "p-pohorilyi": "team-members/person/4EQ9odD93bAmezr4JpL1.jpg",
+  "p-malovana": "team-members/person/yBWjSUsfliFkZWQdNxMd.jpg",
+  "p-bachevskyi": "team-members/person/RMSt4gBva0EFkr8CXKXA.jpg",
+  "p-kysil": "team-members/person/HD9tkzZinbevyQuHiPAR.jpg",
+  "p-yurkina": "team-members/person/bTAzsgODqu5UMYuWcWFL.png",
+  "p-wolf": "team-members/person/EFczl2P0hPFgsAhxE27y.jpg",
+  "p-hazelett": "team-members/person/xZP0yGcsySqVdd9CXvVQ.jpg",
+  "p-chentsov": "team-members/person/MmfOmX1UdrWZnHYSyVnL.jpg",
+  "p-shteinhauz": "team-members/person/E6FQnPPwoOXh0aZqrdDv.jpeg",
+  "p-fiori": "team-members/person/H47zKwgvU1GcCBDVn3g2.jpg",
+  "d-hero": "media_content/media_image_directions/pzau8Gw5yTaoLjpG9ed7.jpg",
+  "d-intl": "directions/cover/HjHXDXTdDB2MMtOFLAMo.jpg",
+  "d-resil": "directions/cover/Lbvh3LP3krYVflF5Bc0y.jpg",
+  "d-capital": "directions/cover/3j07hu4wDi7ZG7AE4Q6T.jpg",
+  "d-human": "directions/cover/Mn74qqk1Aa65OhUIm7Ap.jpg",
+  "dp-intl": "directions/page/LTuZwJQorURmiiHgIMmy.jpg",
+  "dp-resil": "directions/page/Loac2sHuKJk4Mgar7FNz.jpg",
+  "dp-capital": "directions/page/4C6D872WObL7a2l0XTx6.jpg",
+  "dp-human": "directions/page/JOgdQT3R2Jbi2r5QUCd1.jpg",
+  "db-law": "directions/blocks/bApUWtBekLUu8SSIoUpx.jpg",
+  "db-peer": "directions/blocks/QYWsLdW2TXLW68GwOb12.jpg",
+  "db-sport": "directions/blocks/KQWD5mHVY6s5Adx2EXJV.jpg",
+  "db-jobs": "directions/blocks/cOYkheYla8W2rvPzf6ZF.jpg",
+  "db-children": "directions/blocks/HRvjaWO8F9tm6Co9SLRX.jpg",
+  "db-camp": "directions/blocks/8tUMW1g5x6UN4xAQeRLJ.jpg",
+  "n-savka": "news/cover/pacsxj0iHHXKtM0ZzfKG.jpg",
+  "n-vershyny": "news/cover/RXazFMgJwiNQzML8yvSa.jpg",
+  "n-reintegration": "news/cover/cR6TktymtxfQ3xOOk2md.jpg",
+  "n-season": "news/cover/kAOi33OXOh586UpDscz5.jpg",
+  "n-hub": "news/cover/RLY8PxC2nPdiYkTmaNeR.jpg",
+  "n-usa-vets": "news/cover/tYLQJpQhbndxl8GGmA6j.jpg",
+  "n-usa-start": "news/cover/ChXSrQOahX4ucmzwNAcw.jpg",
+  "n-usa-arrive": "news/cover/OKPJMZvw52ViQhec09H9.jpg",
+  "n-selection": "news/cover/OJWjcvBatBiEhOfvuvav.jpg",
+  "n-memorandum": "news/cover/yW28FkqLKCJPvThBicZi.jpg",
+  "n-paintball": "news/cover/news-10.jpg",
+  "n-ski": "news/cover/news-4.jpg",
+  "n-nato": "news/cover/news-9.jpg",
+  "n-medicine": "news/cover/news-1.jpg",
+  "n-conference": "news/cover/x9IhXDHiOyAn4Ny6pPvI.jpg",
+  "n-pohorilyi": "news/cover/0s7XKKHaQvmExL1Xnkgt.jpg",
+  "video": "media_content/media_preview_external/HfXua8ku3mLxwCHFW8JU.jpg",
+  "pt-ombudsman": "partners/logo/hrVktRPl99XaUojanUQm.jpg",
+  "pt-corvallis": "partners/logo/XBDzRwo3SDdDL56WyE8Z.jpg",
+  "pt-razom": "partners/logo/aEFiW3XoJJQChoTskNJX.jpg",
+  "pt-madrina": "partners/logo/mnhAlQUpccLi043ueLHz.jpg",
+  "pt-caspit": "partners/logo/1yJ0NixdfBCcKVn1V8S4.jpg",
+  "pt-asper": "partners/logo/Z2Etpq8IxUz1eNA65mBh.jpg",
+  "pt-bukovytsia": "partners/logo/W09uJSCJzncnceNKmSXC.jpg",
+  "pt-golosiyv": "partners/logo/px8U71CzPri0zOThGGua.png",
+  "pt-apsi": "partners/logo/A5E19ej3TU1qEsu41CEV.png"
+ },
+ "raw": {
+  "ORIG": "https://veterans-alliance.org/images/",
+  "DIRECTIONS_INTRO": [
+   "ГО «Альянс Ветеранів» об'єднує на міжнародному рівні ветеранів бойових дій з України, країн-членів НАТО та країн-партнерів для допомоги урядам у вирішенні ключових проблем у галузі міжнародної безпеки, міжнародного гуманітарного права та у сфері ветеранської політики.",
+   "Основна мета – сприяти розвитку правової бази та обізнаності громадян у різних країнах для запобігання агресивним війнам та воєнним злочинам, а також надання всебічної підтримки жертвам війни."
+  ],
+  "DIRECTIONS_INTRO_EN": [
+   "Veterans Alliance unites combat veterans from Ukraine, NATO member states, and partner countries at the international level to assist governments in addressing key issues in international security, international humanitarian law, and veterans' policy.",
+   "The main goal is to promote the development of the legal framework and awareness of citizens in different countries to prevent aggressive wars and war crimes, as well as provide comprehensive support to victims of war."
+  ],
+  "DIRECTIONS": [
+   {
+    "slug": "mizhnarodna-spivpracya",
+    "cat": "intl",
+    "title": "Міжнародна співпраця",
+    "cover": "d-intl",
+    "hero": "dp-intl",
+    "short": "Норми міжнародного права, що запобігають агресивним війнам і воєнним злочинам. Разом з українськими та європейськими юристами.",
+    "intro": [
+     "Громадська організація «Альянс Ветеранів» об'єднує на міжнародному рівні ветеранів бойових дій з України, країн-членів НАТО та країн-партнерів для допомоги урядам у вирішенні ключових проблем у галузі міжнародної безпеки, міжнародного гуманітарного права та ветеранської політики.",
+     "Наша головна мета – сприяти розвитку правової бази та підвищенню обізнаності громадян у різних країнах для запобігання агресивним війнам і воєнним злочинам, а також забезпечувати всебічну підтримку жертвам війни."
+    ],
+    "blocks": [
+     {
+      "title": "Вдосконалення норм міжнародного права",
+      "img": "db-law",
+      "p": [
+       "Громадська організація «Альянс Ветеранів» у співпраці з провідними українськими та європейськими юристами працює над розробкою та імплементацією у міжнародне право норм, що мають врегулювати актуальні питання міжнародної безпеки та міжнародної гуманітарної політики.",
+       "Ключовими напрямками роботи є врегулювання механізмів запобігання агресивним війнам, контролю над дотриманням правил ведення війни та норм міжнародного гуманітарного права, питання утримання та обміну військовополоненими, притягнення до відповідальності винних у воєнних злочинах та злочинах проти людяності."
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "stiykist-ta-vidnovlennya",
+    "cat": "resilience",
+    "title": "Стійкість та відновлення",
+    "cover": "d-resil",
+    "hero": "dp-resil",
+    "short": "Фізичне та ментальне відновлення важкопоранених ветеранів: підтримка «рівний–рівному», адаптивний спорт, працевлаштування.",
+    "intro": [
+     "Програма спрямована на допомогу важкопораненим ветеранам у відновленні їхнього фізичного та ментального здоров'я, а також зміцнення їх стійкості перед майбутніми викликами."
+    ],
+    "blocks": [
+     {
+      "title": "Military Veteran Peer Support",
+      "img": "db-peer",
+      "p": [
+       "У межах програми ветерани проходять спеціалізоване навчання для надання психосоціальної підтримки своїм побратимам у стресових ситуаціях за принципом «рівний–рівному».",
+       "Під керівництвом сертифікованих інструкторів з ментального здоров'я, реабілітації та підтримки ветеранів з бойовим досвідом (Ізраїль, США, Україна) ветерани отримують необхідні навички для наставництва, подолання психологічних труднощів, роботи з травмами, а також розвитку позитивного мислення та емоційної стійкості.",
+       "Члени ГО «Альянс Ветеранів» регулярно здійснюють візити до медичних закладів для надання підтримки пораненим."
+      ]
+     },
+     {
+      "title": "Відновлення та адаптивний спорт",
+      "img": "db-sport",
+      "p": [
+       "ГО «Альянс ветеранів» популяризує та розвиває адаптивний спорт як один із найефективніших методів фізичного та психологічного відновлення ветеранів, сприяючи їхній повноцінній інтеграції в суспільне життя."
+      ]
+     },
+     {
+      "title": "Працевлаштування ветеранів",
+      "img": "db-jobs",
+      "p": [
+       "ГО «Альянс Ветеранів» у співпраці з українським бізнесом допомагає ветеранам знайти професійне покликання після служби. Наші експерти забезпечують підбір кандидатів, готують до співбесід та надають консультаційну, організаційну і моральну підтримку на всіх етапах працевлаштування.",
+       "Ми також допомагаємо бізнесу розробляти та впроваджувати ефективні політики підтримки ветеранів."
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "rozvytok-lyudskoho-kapitalu",
+    "cat": "capital",
+    "title": "Розвиток людського капіталу",
+    "cover": "d-capital",
+    "hero": "dp-capital",
+    "short": "Тренінги та навчальні програми для ветеранів: IT, юриспруденція, міжнародне право, політологія.",
+    "intro": [
+     "ГО «Альянс Ветеранів» сприяє всебічному розвитку, професійному зростанню та активній участі ветеранів у громадсько-політичному житті.",
+     "З цією метою організовуються тренінги та навчальні програми у різних галузях, зокрема в IT, юриспруденції, міжнародному праві та політології."
+    ],
+    "blocks": []
+   },
+   {
+    "slug": "humanitarna-dopomoha",
+    "cat": "humanitarian",
+    "title": "Гуманітарна допомога",
+    "cover": "d-human",
+    "hero": "dp-human",
+    "short": "Допомога цивільним, які постраждали від війни, дітям загиблих військових, депортованим і пораненим дітям.",
+    "intro": [
+     "БО «МБФ «Альянс Ветеранів» надає гуманітарну допомогу постраждалим від війни цивільним особам, дітям загиблих військовослужбовців, а також дітям, які були поранені, примусово переміщені та депортовані державою-агресором."
+    ],
+    "blocks": [
+     {
+      "title": "Повернення примусово переміщених та депортованих дітей",
+      "img": "db-children",
+      "p": [
+       "БО «МБФ «Альянс Ветеранів» у співпраці з Офісом Омбудсмена України працює над поверненням українських дітей, що опинилися на окупованих територіях, були примусово переміщені або депортовані на територію держави-агресора.",
+       "За час роботи за підтримки нашої Організації вдалося повернути на підконтрольну територію України понад 60 дітей, і робота продовжується щодня.",
+       "Примусове переміщення дітей з однієї людської групи в іншу, згідно зі ст. ІІ Конвенції ООН про попередження злочину геноциду та покарання за нього, визначено як геноцид. ГО «Альянс Ветеранів» у рамках міжнародного співробітництва піднімає питання притягнення до відповідальності винних у геноциді українського народу, а також вдосконалення норм міжнародного права для запобігання подібним злочинам у майбутньому."
+      ]
+     },
+     {
+      "title": "Відпочинок та реабілітація дітей за кордоном",
+      "img": "db-camp",
+      "p": [
+       "Як організація, очолювана ветеранами, ми розуміємо довгострокові наслідки травм для дітей, які пережили депортацію, довгий час провели в зоні бойових дій чи втратили батьків, та прагнемо допомогти їм подолати цю травму війни.",
+       "Для дітей, які потребують психологічного відновлення, ми створили тижневий Recovery Camp в Іспанії та інших країнах Європи за підтримки наших партнерів та меценатів."
+      ]
+     }
+    ]
+   }
+  ],
+  "DIRECTIONS_EN": {
+   "mizhnarodna-spivpracya": {
+    "title": "International cooperation",
+    "short": "International law that prevents aggressive wars and war crimes, developed with Ukrainian and European lawyers.",
+    "intro": [
+     "Veterans Alliance unites combat veterans from Ukraine, NATO member states, and partner countries at the international level to assist governments in addressing key issues in international security, international humanitarian law, and veterans' policy.",
+     "Our main goal is to promote the development of the legal framework and raise public awareness in different countries to prevent aggressive wars and war crimes, as well as provide comprehensive support to victims of war."
+    ],
+    "blocks": [
+     {
+      "title": "Improving international law",
+      "p": [
+       "Veterans Alliance, in cooperation with leading Ukrainian and European lawyers, is working on the development and implementation of norms into international law that should regulate current issues of international security and international humanitarian policy.",
+       "Key areas of work include mechanisms for preventing aggressive wars, monitoring compliance with the rules of warfare and international humanitarian law, the detention and exchange of prisoners of war, and bringing to justice those guilty of war crimes and crimes against humanity."
+      ]
+     }
+    ]
+   },
+   "stiykist-ta-vidnovlennya": {
+    "title": "Resilience and recovery",
+    "short": "Physical and mental recovery of severely injured veterans: peer-to-peer support, adaptive sports, employment.",
+    "intro": [
+     "The programme aims to help severely injured veterans restore their physical and mental health and strengthen their resilience to future challenges."
+    ],
+    "blocks": [
+     {
+      "title": "Military Veteran Peer Support",
+      "p": [
+       "As part of the programme, veterans undergo specialized training to provide psychological support to their peers in stressful situations using the peer-to-peer method.",
+       "Under the guidance of certified instructors in mental health, rehabilitation, and support for veterans with combat experience (Israel, the United States, Ukraine), veterans gain the skills they need for mentoring, overcoming psychological difficulties, working with trauma, and developing positive thinking and emotional resilience.",
+       "Members of Veterans Alliance regularly visit medical facilities to support the wounded."
+      ]
+     },
+     {
+      "title": "Recovery and adaptive sports",
+      "p": [
+       "Veterans Alliance popularizes and develops adaptive sports as one of the most effective methods of physical and psychological recovery for veterans, contributing to their full integration into social life."
+      ]
+     },
+     {
+      "title": "Employment of veterans",
+      "p": [
+       "Veterans Alliance, in cooperation with Ukrainian business, helps veterans find a professional calling after service. Our experts select candidates, prepare them for interviews and provide consulting, organizational and moral support at all stages of employment.",
+       "We also help businesses develop and implement effective policies to support veterans."
+      ]
+     }
+    ]
+   },
+   "rozvytok-lyudskoho-kapitalu": {
+    "title": "Human capital development",
+    "short": "Trainings and educational programmes for veterans: IT, law, international law, political science.",
+    "intro": [
+     "Veterans Alliance promotes the comprehensive development, professional growth, and active participation of veterans in public and political life.",
+     "To this end, trainings and educational programmes are organized in various fields, including IT, jurisprudence, international law, and political science."
+    ],
+    "blocks": []
+   },
+   "humanitarna-dopomoha": {
+    "title": "Humanitarian aid",
+    "short": "Help for war-affected civilians, children of fallen service members, and injured, displaced and deported children.",
+    "intro": [
+     "The charitable foundation Veterans Alliance provides humanitarian assistance to civilians affected by the war, children of fallen service members, and children who were injured, forcibly displaced, and deported by the aggressor state."
+    ],
+    "blocks": [
+     {
+      "title": "Return of forcibly displaced and deported children",
+      "p": [
+       "In cooperation with the Office of the Ombudsman of Ukraine, the charitable foundation Veterans Alliance works on the return of Ukrainian children who ended up in the occupied territories, were forcibly relocated or deported to the territory of the aggressor state.",
+       "With the support of our organization, more than 60 children have been returned to Ukrainian-controlled territory, and the work continues every day.",
+       "According to Article II of the UN Convention on the Prevention and Punishment of the Crime of Genocide, the forced transfer of children from one human group to another is defined as genocide. Within the framework of international cooperation, Veterans Alliance raises the issue of bringing to justice those guilty of the genocide of the Ukrainian people, and of improving international law to prevent similar crimes in the future."
+      ]
+     },
+     {
+      "title": "Rest and rehabilitation of children abroad",
+      "p": [
+       "As a veteran-led organization, we understand the long-term effects of trauma on children who have experienced deportation, spent extended periods in combat zones, or lost their parents, and we strive to help them overcome this trauma of war.",
+       "For children in need of psychological recovery, we have created a week-long Recovery Camp in Spain and other European countries with the support of our partners and donors."
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

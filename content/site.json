@@ -48,6 +48,16 @@
     "type": "youtube",
     "url": "https://tomasmikkelson-arch.github.io/alvt/pidtrymaty.html",
     "hidden": false
+   },
+   {
+    "type": "telegram",
+    "url": "https://tomasmikkelson-arch.github.io/alvt/novyny/vitseprezydentku-obyednannya-alyans-veteraniv-anastasiyu-savku-nahorodzheno-ordenom-za-muzhnist.html",
+    "hidden": false
+   },
+   {
+    "type": "tiktok",
+    "url": "https://tomasmikkelson-arch.github.io/alvt/novyny/vitseprezydentku-obyednannya-alyans-veteraniv-anastasiyu-savku-nahorodzheno-ordenom-za-muzhnist.html",
+    "hidden": false
    }
   ]
  },
@@ -2354,6 +2364,14 @@
  },
  "video": {
   "url": "https://www.youtube.com/watch?v=4ZjQpsnVt4k",
-  "img": "video"
+  "img": "video",
+  "img_alt": {
+   "uk": "",
+   "en": ""
+  }
+ },
+ "seo": {
+  "google": "",
+  "bing": ""
  }
 }

@@ -43,6 +43,11 @@
     "type": "linkedin",
     "url": "https://www.linkedin.com/company/veterans-alliance-ukraine",
     "hidden": false
+   },
+   {
+    "type": "youtube",
+    "url": "https://tomasmikkelson-arch.github.io/alvt/pidtrymaty.html",
+    "hidden": false
    }
   ]
  },

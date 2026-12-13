@@ -188,7 +188,6 @@ html.locked,html.locked body{overflow:hidden}
 .visbar.off .toggle b,.visbar.off .vis-t{color:#9B2C22}
 details.seo summary{list-style:none;display:flex;align-items:center;gap:10px}
 details.seo summary::-webkit-details-marker{display:none}
-details.seo summary::before{content:"";flex:none;width:28px;height:28px;border-radius:8px;background:var(--lav)}
-details.seo summary::after{content:"";position:absolute;width:7px;height:7px;margin-left:10px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg);transition:transform .18s cubic-bezier(.22,1,.36,1)}
-details.seo[open] summary::after{transform:translateY(-2px) rotate(45deg)}
-details.seo summary:hover::before{background:#E2DAFA}
+details.seo summary::before{content:"";flex:none;width:28px;height:28px;border-radius:8px;background:var(--lav) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 4.5 10 8l-3.5 3.5' fill='none' stroke='%233B4AF0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px 16px no-repeat;transition:transform .18s cubic-bezier(.22,1,.36,1)}
+details.seo[open] summary::before{transform:rotate(90deg)}
+details.seo summary:hover::before{background-color:#E2DAFA}

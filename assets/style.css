@@ -1044,3 +1044,6 @@ html[data-lang=en] .prose blockquote::before{content:"“"}
 .seg.orgs{grid-template-columns:repeat(var(--n,2),minmax(0,1fr));max-width:calc(var(--n,2) * 260px)}
 @media (max-width:599px){.seg.orgs{grid-template-columns:repeat(min(var(--n,2),2),minmax(0,1fr))}}
 @media (max-width:599px){.seg.orgs button:last-child:nth-child(odd){grid-column:1/-1}}
+/* соцмережі: не більше 4 в ряд, решта акуратно на наступному рядку */
+.soc{display:grid;grid-template-columns:repeat(4,40px);gap:8px;justify-content:start}
+.mm-foot .soc{grid-template-columns:repeat(4,40px)}

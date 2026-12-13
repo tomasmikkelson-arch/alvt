@@ -750,6 +750,13 @@ def build():
     shutil.copy(os.path.join(st, "site.js"), os.path.join(DIST, "assets", "site.js"))
     import hashlib
     ASSET_V = hashlib.sha1(open(os.path.join(DIST, "assets", "style.css"), "rb").read() + open(os.path.join(DIST, "assets", "site.js"), "rb").read()).hexdigest()[:8]
+    # панель: та сама версія у посиланнях на app.js і app.css, щоб після оновлення не відкривалась стара
+    zp = os.path.join(DIST, "zgraia-k7q2")
+    if os.path.isdir(zp):
+        zv = hashlib.sha1(open(os.path.join(zp, "app.js"), "rb").read() + open(os.path.join(zp, "app.css"), "rb").read()).hexdigest()[:8]
+        zi = os.path.join(zp, "index.html"); zh = open(zi, encoding="utf-8").read()
+        zh2 = re.sub(r'(href|src)="(app\.(?:css|js))(?:\?v=[0-9a-f]+)?"', lambda m: f'{m.group(1)}="{m.group(2)}?v={zv}"', zh)
+        if zh2 != zh: open(zi, "w", encoding="utf-8").write(zh2)
     META = seo_meta()
     for m in META.values():
         if m.get("og"): og_crop(m["og"])

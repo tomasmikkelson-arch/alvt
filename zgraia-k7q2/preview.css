@@ -4,3 +4,4 @@ body{min-height:100vh}
 .pv-ph{display:grid;place-items:center;min-height:240px;border-radius:24px;background:#EEE8FC;color:#434F7E;font-size:15px}
 .doc{cursor:default}
 .phero.art-hero{padding-top:40px}
+html,body{overscroll-behavior:contain}

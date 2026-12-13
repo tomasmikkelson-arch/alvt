@@ -276,13 +276,13 @@ function imagePicker(obj, key, folder, o = {}) {
 /* ---------- модальне підтвердження ---------- */
 function ask(title, msg, okText, danger) {
   return new Promise(res => {
-    const close = v => { bg.remove(); document.removeEventListener('keydown', key); res(v); };
+    const close = v => { bg.remove(); document.documentElement.classList.remove('locked'); document.removeEventListener('keydown', key); res(v); };
     const key = e => { if (e.key === 'Escape') close(false); };
     const ok = h('button', { class: 'btn ' + (danger ? 'danger' : 'primary'), onclick: () => close(true) }, okText);
     const bg = h('div', { class: 'modal-bg', onclick: e => { if (e.target === bg) close(false); } },
       h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true' }, h('h2', {}, title), h('p', {}, msg),
         h('div', { class: 'actions end' }, h('button', { class: 'btn ghost', onclick: () => close(false) }, 'Скасувати'), ok)));
-    document.addEventListener('keydown', key); document.body.append(bg); ok.focus();
+    document.addEventListener('keydown', key); document.documentElement.classList.add('locked'); document.body.append(bg); ok.focus();
   });
 }
 /* файли, на які більше ніщо не посилається, прибираються з репозиторію разом зі збереженням */
@@ -459,9 +459,9 @@ function card(id, head, body, off) {
   const isOpen = openSet.has(id);
   const b = h('div', { class: 'item-body' + (isOpen ? '' : ' hidden') });
   const el = h('div', { class: 'item' + (off ? ' off' : '') }, h('div', { class: 'item-head', onclick: () => {
-    const o = b.classList.toggle('hidden'); if (o) openSet.delete(id); else { openSet.add(id); if (!b.firstChild) b.append(...[].concat(body())); }
+    const o = b.classList.toggle('hidden'); if (o) openSet.delete(id); else { openSet.add(id); if (!b.firstChild) b.append(...[].concat(body()).flat(Infinity).filter(x => x !== null && x !== undefined && x !== false)); }
   } }, head), b);
-  if (isOpen) b.append(...[].concat(body()));
+  if (isOpen) b.append(...[].concat(body()).flat(Infinity).filter(x => x !== null && x !== undefined && x !== false));
   return el;
 }
 const head = (thumb, title, sub, item, extra, logo) => [
@@ -559,7 +559,7 @@ function renderNews(main) {
         const inGallery = data.gallery.some(g => g.href === 'novyny/' + n.slug + '.html');
         return [
           n._new ? h('div', { class: 'note' }, 'Нова новина спершу прихована. Заповніть поля, увімкніть «Показувати на сайті» і натисніть «Зберегти на сайті».') : null,
-          bi('Заголовок', n, 'title', { max: 90, hard: 140, hint: 'До 90 символів, так він повністю влазить у картку', on: () => { if (n._new) n.slug = slugify(n.title.uk); } }),
+          bi('Заголовок', n, 'title', { max: 300, hard: 300, hint: 'До 300 символів. Найкраще читаються заголовки до 120 символів', on: () => { if (n._new) n.slug = slugify(n.title.uk); } }),
           h('div', { class: 'row2' }, dateField('Дата', n, 'date'), h('div', { class: 'field' }, h('label', {}, 'Категорії'), catBox)),
           imagePicker(n, 'img', 'news', { orient: true, alt: true, on: re }),
           bi('Лід, коротко про головне', n, 'lead', { area: true, max: 220 }),
@@ -605,7 +605,7 @@ function openPreview(n) {
   window.addEventListener('message', onMsg);
   const seg = (items, cur, set) => { const w = h('div', { class: 'pvseg' }); const draw = () => w.replaceChildren(...items.map(([v, t]) => h('button', { class: v === cur() ? 'on' : '', onclick: () => { set(v); draw(); } }, t))); draw(); return w; };
   const wrap = h('div', { class: 'pvframe' }, frame);
-  const close = () => { window.removeEventListener('message', onMsg); document.removeEventListener('keydown', key); bg.remove(); };
+  const close = () => { window.removeEventListener('message', onMsg); document.removeEventListener('keydown', key); document.documentElement.classList.remove('locked'); bg.remove(); };
   const key = e => { if (e.key === 'Escape') close(); };
   const bg = h('div', { class: 'pv-bg' }, h('div', { class: 'pv' },
     h('div', { class: 'pv-bar' }, h('b', {}, 'Попередній перегляд'),
@@ -614,6 +614,7 @@ function openPreview(n) {
       h('button', { class: 'btn ghost small', onclick: close }, 'Закрити')),
     wrap));
   document.addEventListener('keydown', key);
+  document.documentElement.classList.add('locked');
   document.body.append(bg);
 }
 function docsBox(n, re) {

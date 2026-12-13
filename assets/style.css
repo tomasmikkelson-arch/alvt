@@ -1045,5 +1045,6 @@ html[data-lang=en] .prose blockquote::before{content:"“"}
 @media (max-width:599px){.seg.orgs{grid-template-columns:repeat(min(var(--n,2),2),minmax(0,1fr))}}
 @media (max-width:599px){.seg.orgs button:last-child:nth-child(odd){grid-column:1/-1}}
 /* соцмережі: не більше 4 в ряд, решта акуратно на наступному рядку */
-.soc{display:grid;grid-template-columns:repeat(4,40px);gap:8px;justify-content:start}
-.mm-foot .soc{grid-template-columns:repeat(4,40px)}
+.soc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.soc a{flex:none}
+@media (min-width:1024px){.soc{display:grid;grid-template-columns:repeat(4,40px);gap:8px;justify-content:start;overflow:visible}}

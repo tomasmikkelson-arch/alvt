@@ -207,3 +207,16 @@ details.seo summary:hover::before{background-color:#E2DAFA}
 input[type=file]{font:inherit;font-size:13px;color:var(--muted)}
 input[type=file]::file-selector-button{height:36px;margin-right:12px;padding:0 16px;border:0;border-radius:999px;background:var(--lav);color:var(--blue);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s cubic-bezier(.22,1,.36,1)}
 input[type=file]::file-selector-button:hover{background:#E2DAFA}
+/* бокове меню */
+.side{padding:12px 12px 24px}
+.side small{padding:20px 12px 8px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9AA0B8}
+.side small:first-child{padding-top:8px}
+.side button{position:relative;display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;margin:2px 0;font:inherit;font-size:15px;color:var(--ink);transition:background .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1)}
+.side .nic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg);color:var(--navy);transition:background .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1)}
+.side .nic svg{width:17px;height:17px;display:block}
+.side button:hover .nic{background:#fff;color:var(--blue)}
+.side button.on{background:var(--lav);color:var(--blue);font-weight:500}
+.side button.on .nic{background:var(--blue);color:#fff}
+.side button.on::before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--blue)}
+@media (max-width:860px){.side button.on::before{display:none}.side small{display:none}}
+.side button{height:auto;min-height:42px;padding:6px 12px;text-align:left;line-height:1.3}

@@ -852,10 +852,24 @@ function renderView() {
 }
 function renderShell() {
   clear($app);
+  const NAVI = {
+    home: ['M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z', 'M4 16l4.5-4.5 3 3L15 11l5 5', 'M9 9.5h.01'],
+    facts: ['M5 20V11', 'M12 20V4', 'M19 20v-6'],
+    video: ['M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z', 'M10.5 9.5l4 2.5-4 2.5z'],
+    partners: ['M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 'M2.5 19a5.5 5.5 0 0 1 11 0', 'M16 11a3 3 0 1 0 0-6', 'M18 13.6a5.5 5.5 0 0 1 3.5 5.4'],
+    news: ['M5 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H7a2 2 0 0 1-2-2z', 'M9 8h5', 'M9 12h5', 'M9 16h3'],
+    people: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M5 20a7 7 0 0 1 14 0'],
+    support: ['M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],
+    reports: ['M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z', 'M14 3v5h5', 'M9 13h6', 'M9 17h4'],
+    contacts: ['M4 6h16v12H4z', 'M4 7l8 6 8-6'],
+    texts: ['M6 7h12', 'M6 12h12', 'M8 17h8']
+  };
+  const navBtn = v => h('button', { 'data-v': v, onclick: () => { view = v; window.scrollTo(0, 0); renderView(); } },
+    h('span', { class: 'nic' }, svg(NAVI[v])), h('span', {}, VIEWS[v][0].replace('Головна: ', '')));
   const side = h('nav', { class: 'side', 'aria-label': 'Розділи' },
-    h('small', {}, 'Головна'), ...['home', 'facts', 'video', 'partners'].map(v => h('button', { 'data-v': v, onclick: () => { view = v; window.scrollTo(0, 0); renderView(); } }, VIEWS[v][0].replace('Головна: ', ''))),
-    h('small', {}, 'Сторінки'), ...['news', 'people', 'support', 'reports'].map(v => h('button', { 'data-v': v, onclick: () => { view = v; window.scrollTo(0, 0); renderView(); } }, VIEWS[v][0])),
-    h('small', {}, 'Загальне'), ...['contacts', 'texts'].map(v => h('button', { 'data-v': v, onclick: () => { view = v; window.scrollTo(0, 0); renderView(); } }, VIEWS[v][0])));
+    h('small', {}, 'Головна'), ...['home', 'facts', 'video', 'partners'].map(navBtn),
+    h('small', {}, 'Сторінки'), ...['news', 'people', 'support', 'reports'].map(navBtn),
+    h('small', {}, 'Загальне'), ...['contacts', 'texts'].map(navBtn));
   $app.append(
     h('header', { class: 'top' }, h('span', { class: 'brand' }, h('i'), 'Альянс Ветеранів'),
       h('span', { id: 'dirty', class: 'dirty' }, ''),

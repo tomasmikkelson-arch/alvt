@@ -469,7 +469,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Анастасію Савку нагороджено орденом «За мужність»",
+    "en": "Anastasiia Savka awarded the Order of Courage"
+   },
+   "seo_desc": {
+    "uk": "Віцепрезидентка «Альянсу Ветеранів» Анастасія Савка отримала орден «За мужність» ІІІ ступеня з рук Президента України напередодні Дня захисників.",
+    "en": "Veterans Alliance Vice President Anastasiia Savka received the Order of Courage, Third Class, from the President of Ukraine ahead of Defenders Day."
+   },
+   "img_alt": {
+    "uk": "Анастасія Савка у військовій формі тримає орден «За мужність» у футлярі",
+    "en": "Anastasiia Savka in military uniform holding the Order of Courage in its case"
+   }
   },
   {
    "slug": "proyekt-vershyny-muzhnosti-zaversheno",
@@ -505,7 +517,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "«Вершини мужності»: підсумки проєкту для ветеранів",
+    "en": "Peaks of Courage: results of the veterans project"
+   },
+   "seo_desc": {
+    "uk": "Як ветерани разом з «Альянсом Ветеранів», Бориславською міською радою та комплексом «Буковиця» завершили проєкт «Вершини мужності» у Карпатах.",
+    "en": "How veterans, Veterans Alliance, Boryslav City Council and the Bukovytsia resort completed the Peaks of Courage project in the Carpathians."
+   },
+   "img_alt": {
+    "uk": "Учасники проєкту на велосипедах з прапором України на вершині пагорба",
+    "en": "Project participants on bicycles with the Ukrainian flag on a hilltop"
+   }
   },
   {
    "slug": "ho-alyans-veteraniv-prodovzhuye-rozbudovu-systemy-reintehratsiyi-veteraniv",
@@ -545,7 +569,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Реінтеграція ветеранів: ініціатива «Вершини мужності»",
+    "en": "Veteran reintegration: the Peaks of Courage initiative"
+   },
+   "seo_desc": {
+    "uk": "За підтримки REYOIN «Альянс Ветеранів» разом з Бориславом і комплексом «Буковиця» запускає «Вершини мужності», програму активного відновлення ветеранів.",
+    "en": "With REYOIN support, Veterans Alliance, Boryslav and the Bukovytsia resort launch Peaks of Courage, an active recovery programme for veterans."
+   },
+   "img_alt": {
+    "uk": "Ветерани з велосипедами біля входу на гірськолижний комплекс «Буковиця»",
+    "en": "Veterans with bicycles at the entrance to the Bukovytsia ski resort"
+   }
   },
   {
    "slug": "ho-alyans-veteraniv-zavershyla-pershyy-sezon-prohramy-adaptyvnoho-hirskolyzhnoho-sportu-dlya-veteraniv",
@@ -575,7 +611,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Перший сезон адаптивного гірськолижного спорту",
+    "en": "First adaptive skiing season for veterans"
+   },
+   "seo_desc": {
+    "uk": "Підсумки першого сезону програми адаптивного гірськолижного спорту для ветеранів: навчання у США, хаб у Бориславі та підтримка Razom for Ukraine.",
+    "en": "Results of the first adaptive skiing season for veterans: training in the U.S., the hub in Boryslav and support from Razom for Ukraine."
+   },
+   "img_alt": {
+    "uk": "Учасники програми та команда біля банера «Альянс Ветеранів», Razom і «Буковиця»",
+    "en": "Programme participants and team by the Veterans Alliance, Razom and Bukovytsia banner"
+   }
   },
   {
    "slug": "ho-alyans-veteraniv-stvoryla-pershyy-v-ukrayini-khab-adaptyvnoho-hirskolyzhnoho-sportu-dlya-veteraniv",
@@ -607,7 +655,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Перший в Україні хаб адаптивних лиж для ветеранів",
+    "en": "Ukraine’s first adaptive skiing hub for veterans"
+   },
+   "seo_desc": {
+    "uk": "У Бориславі на комплексі «Буковиця» відкрився перший в Україні хаб адаптивного гірськолижного спорту, де ветерани з ампутаціями вчаться кататися.",
+    "en": "Ukraine’s first adaptive skiing hub opened at the Bukovytsia resort in Boryslav, where veterans with amputations learn to ski."
+   },
+   "img_alt": {
+    "uk": "Ветерани й інструктори з лижними палицями на засніженому схилі «Буковиці»",
+    "en": "Veterans and instructors with ski poles on the snowy Bukovytsia slope"
+   }
   },
   {
    "slug": "ukrayinski-ta-amerykanski-veterany-obyednaly-zusyllya-dlya-reabilitatsiyi-vazhko-poranenykh-zakhysnykiv-ukrayiny",
@@ -640,7 +700,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Ветерани України та Вірджинії разом у реабілітації",
+    "en": "Ukrainian and Virginia veterans unite on rehabilitation"
+   },
+   "seo_desc": {
+    "uk": "Після круглого столу в Річмонді українські та американські ветерани домовилися разом підтримувати реабілітацію важко поранених захисників України.",
+    "en": "After a round table in Richmond, Ukrainian and American veterans agreed to jointly support the rehabilitation of severely wounded Ukrainian defenders."
+   },
+   "img_alt": {
+    "uk": "Учасники круглого столу у Вірджинії: українські й американські ветерани",
+    "en": "Round table participants in Virginia: Ukrainian and American veterans"
+   }
   },
   {
    "slug": "u-ssha-startuvav-reabilitatsiynyy-proyekt-dlya-ukrayinskykh-veteraniv-z-amputatsiyeyu-nyzhnoyi-kintsivky",
@@ -672,7 +744,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "У США стартувала програма для ветеранів з ампутацією",
+    "en": "U.S. programme for veterans with amputations begins"
+   },
+   "seo_desc": {
+    "uk": "За підтримки Razom for Ukraine українські ветерани з ампутацією нижньої кінцівки почали навчання адаптивного катання на лижах у США.",
+    "en": "With support from Razom for Ukraine, Ukrainian veterans with lower-limb amputations began adaptive ski training in the United States."
+   },
+   "img_alt": {
+    "uk": "Українські ветерани в гірськолижному спорядженні на схилі у США",
+    "en": "Ukrainian veterans in ski gear on a slope in the United States"
+   }
   },
   {
    "slug": "komanda-obyednannya-alyans-veteraniv-ta-uchasnykiv-proyektu-adaptive-skiing-for-veterans-prybula-do-ssha",
@@ -703,7 +787,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Команда Adaptive Skiing for Veterans прибула до США",
+    "en": "Adaptive Skiing for Veterans team arrives in the U.S."
+   },
+   "seo_desc": {
+    "uk": "Перед стартом навчання з адаптивного катання на лижах делегація «Альянсу Ветеранів» провела робочі зустрічі у Вашингтоні.",
+    "en": "Before adaptive ski training began, the Veterans Alliance delegation held working meetings in Washington."
+   },
+   "img_alt": {
+    "uk": "Делегація «Альянсу Ветеранів» з прапором організації біля Капітолію у Вашингтоні",
+    "en": "Veterans Alliance delegation with the organisation’s flag at the U.S. Capitol"
+   }
   },
   {
    "slug": "vidbir-veteraniv-ta-veteranok-na-navchannya-u-ssha-startuvav",
@@ -755,7 +851,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Відбір ветеранів на навчання адаптивних лиж у США",
+    "en": "Selection of veterans for adaptive ski training in the U.S."
+   },
+   "seo_desc": {
+    "uk": "«Альянс Ветеранів» і Razom for Ukraine відбирають ветеранів і ветеранок з ампутацією нижньої кінцівки для навчання адаптивного катання у США.",
+    "en": "Veterans Alliance and Razom for Ukraine are selecting veterans with lower-limb amputations for adaptive ski training in the U.S."
+   },
+   "img_alt": {
+    "uk": "Ветерани з прапором України на гірськолижному схилі",
+    "en": "Veterans with the Ukrainian flag on a ski slope"
+   }
   },
   {
    "slug": "obyednannya-alyans-veteraniv-ta-boryslavska-miska-rada-stvoryuyut-na-lvivshchyni-khab-adaptyvnoho-hirskolyzhnoho-sportu-dlya-veteraniv",
@@ -787,7 +895,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Борислав і «Альянс Ветеранів» створюють хаб адаптивних лиж",
+    "en": "Boryslav and Veterans Alliance create an adaptive skiing hub"
+   },
+   "seo_desc": {
+    "uk": "Олена Мальована та міський голова Борислава Ігор Яворський підписали меморандум про хаб адаптивного гірськолижного спорту для ветеранів на Львівщині.",
+    "en": "Olena Malovana and Boryslav Mayor Ihor Yavorskyi signed a memorandum on an adaptive skiing hub for veterans in Lviv region."
+   },
+   "img_alt": {
+    "uk": "Підписання меморандуму між «Альянсом Ветеранів» і Бориславською міською радою",
+    "en": "Signing of the memorandum between Veterans Alliance and Boryslav City Council"
+   }
   },
   {
    "slug": "zbirna-komanda-alyans-veteraniv-vyborola-sriblo-na-vseukrayinskykh-zmagannyakh-z-adaptyvnoho-peyntbolu",
@@ -817,7 +937,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "«Срібло» на змаганнях з адаптивного пейнтболу",
+    "en": "Silver at the adaptive paintball championship"
+   },
+   "seo_desc": {
+    "uk": "Збірна «Альянсу Ветеранів» посіла друге місце на перших Всеукраїнських змаганнях з адаптивного пейнтболу для ветеранів і військовослужбовців.",
+    "en": "The Veterans Alliance team took second place at the first All-Ukrainian adaptive paintball championship for veterans and service members."
+   },
+   "img_alt": {
+    "uk": "Збірна команда з медалями тримає прапор «Альянс Ветеранів»",
+    "en": "The team with medals holding the Veterans Alliance flag"
+   }
   },
   {
    "slug": "obyednannya-alyans-veteraniv-rozvyvaye-adaptyvnyy-hirskolyzhnyy-sport-v-ukrayini",
@@ -849,7 +981,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Адаптивний гірськолижний спорт для ветеранів в Україні",
+    "en": "Adaptive skiing for veterans in Ukraine"
+   },
+   "seo_desc": {
+    "uk": "«Альянс Ветеранів» розвиває Three-Track Skiing і Mono-skiing для ветеранів з ампутацією однієї чи двох нижніх кінцівок.",
+    "en": "Veterans Alliance develops Three-Track Skiing and Mono-skiing for veterans with one or both lower limbs amputated."
+   },
+   "img_alt": {
+    "uk": "Ветерани з адаптивними лижними палицями на гірському схилі",
+    "en": "Veterans with adaptive ski outriggers on a mountain slope"
+   }
   },
   {
    "slug": "ukrayinski-veterany-zvernulysya-do-henseka-nato-marka-rutte-naperedodni-samitu-u-gaazi",
@@ -889,7 +1033,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Звернення ветеранів до генсека НАТО перед Самітом",
+    "en": "Veterans’ appeal to NATO Secretary General before the Summit"
+   },
+   "seo_desc": {
+    "uk": "Українські ветеранські організації за ініціативи «Альянсу Ветеранів» звернулися до Марка Рютте та лідерів НАТО напередодні Саміту в Гаазі.",
+    "en": "Ukrainian veteran organisations, led by Veterans Alliance, appealed to Mark Rutte and NATO leaders ahead of The Hague Summit."
+   },
+   "img_alt": {
+    "uk": "Емблема НАТО на синьому тлі",
+    "en": "NATO emblem on a blue background"
+   }
   },
   {
    "slug": "obiednannya-alyans-veteraniv-navchaye-ukrayinskykh-ditey-ta-pidlitkiv-navychkam-taktychnoyi-medytsyny",
@@ -923,7 +1079,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Тактична медицина для дітей і підлітків",
+    "en": "Tactical medicine training for children and teens"
+   },
+   "seo_desc": {
+    "uk": "Програма Resilient Generation від «Альянсу Ветеранів» вчить дітей і підлітків тактичної медицини та першої домедичної допомоги.",
+    "en": "Resilient Generation by Veterans Alliance teaches children and teenagers tactical medicine and first aid."
+   },
+   "img_alt": {
+    "uk": "Інструктор показує підліткам прийоми домедичної допомоги на заняттях",
+    "en": "An instructor demonstrates first aid techniques to teenagers"
+   }
   },
   {
    "slug": "prezydent-obiednannya-alyans-veteraniv-vystupyv-na-naukovo-praktychniy-konferenciyi-povernennya-shlyakh-do-mentalnoho-vidnovlennya",
@@ -957,7 +1125,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Олександр Швачка на конференції «Повернення»",
+    "en": "Oleksandr Shvachka at the Return conference"
+   },
+   "seo_desc": {
+    "uk": "Президент «Альянсу Ветеранів» Олександр Швачка виступив на першій конференції «Повернення. Шлях до ментального відновлення».",
+    "en": "Veterans Alliance President Oleksandr Shvachka spoke at the first conference “Return: Path to Mental Recovery”."
+   },
+   "img_alt": {
+    "uk": "Олександр Швачка з мікрофоном на панельній дискусії конференції «Повернення»",
+    "en": "Oleksandr Shvachka speaking at a panel of the Return conference"
+   }
   },
   {
    "slug": "prezydent-ukrayiny-nahorodyv-vitceprezydenta-obiednannya-alyans-veteraniv-artema-pohoriloho-ordenom-za-zasluhy-iii-stupenyu",
@@ -987,7 +1167,19 @@
     ]
    },
    "hidden": false,
-   "docs": []
+   "docs": [],
+   "seo_title": {
+    "uk": "Артема Погорілого нагороджено орденом «За заслуги»",
+    "en": "Artem Pohorilyi awarded the Order of Merit"
+   },
+   "seo_desc": {
+    "uk": "Президент України у Верховній Раді вручив віцепрезиденту «Альянсу Ветеранів» Артему Погорілому орден «За заслуги» ІІІ ступеня.",
+    "en": "In the Verkhovna Rada, the President of Ukraine presented Veterans Alliance Vice President Artem Pohorilyi with the Order of Merit, Third Class."
+   },
+   "img_alt": {
+    "uk": "Президент України вручає Артему Погорілому орден у Верховній Раді",
+    "en": "The President of Ukraine presents the order to Artem Pohorilyi in the Verkhovna Rada"
+   }
   }
  ],
  "partners": [

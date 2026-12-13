@@ -139,6 +139,7 @@ def media(key, R, alt="", cls="", eager=False, extra="", mode=None, sizes="(max-
     """mode: None (css box, cover), "natural" (box takes the photo's own ratio, no crop),
     "fit" (css box, whole photo shown over a blurred copy), "auto" (fit for portrait-ish photos, else cover)"""
     if key in ALT: alt = (ALT[key].get("uk") if LANG == "uk" else ALT[key].get("en")) or ALT[key].get("uk") or alt
+    elif LANG == "en" and alt in ALT_EN: alt = ALT_EN[alt]
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     r = ratio(key); style = ""; bg = ""
     if mode == "natural":
@@ -181,6 +182,12 @@ def u_news(n, R): return f"{R}novyny/{n['slug']}.html"
 def u_dir(dd, R): return f"{R}napryamky/{dd['slug']}.html"
 def den(dd): return DIRECTIONS_EN[dd["slug"]]
 def nen(n): return NEWS_EN[n["slug"]]
+# англійські відповідники для alt, які за замовчуванням беруться з українських назв
+ALT_EN = {n["title"]: NEWS_EN[n["slug"]]["title"] for n in NEWS}
+ALT_EN.update({"Альянс Ветеранів": "Veterans Alliance", "Ветерани-учасники програми адаптивного гірськолижного спорту на схилі": "Veterans in the adaptive skiing programme on the slope"})
+ALT_EN.update({dd["title"]: DIRECTIONS_EN[dd["slug"]]["title"] for dd in DIRECTIONS})
+for _g, _ppl in PEOPLE.items():
+    for _p, _pe in zip(_ppl, PEOPLE_EN[_g][1]): ALT_EN[_p["name"]] = _pe[0]
 
 NAV = [("dialnist.html", "Діяльність", "Our work"), ("pro-nas.html", "Про нас", "About us"), ("novyny.html", "Новини", "News")]
 DONATE = L("Підтримати", "Donate")
@@ -327,7 +334,7 @@ def p_home():
 <div class="nf-b"><span class="tag">{LE(CATS[f0["cats"][0]], CATS_EN[f0["cats"][0]])}</span><h3>{LE(f0["title"], nen(f0)["title"])}</h3><p>{LE(lead_of(f0), lead_of(f0, True))}</p>
 <div class="nf-f"><time datetime="{f0["date"]}">{ic("cal")}{DT(f0["date"])}</time><span class="more">{L("Читати", "Read")}{ic("arrow")}</span></div></div></a>
 <div class="nlist">{rows}</div></div>'''
-    partners = "".join(f'''<a class="partner" href="{p["url"] or "#"}" rel="noopener"><div class="logo-img"><img src="{img_src(p["img"], R)}" data-orig="{orig(p["img"])}" alt="{E(p["name"]["uk"])}" loading="lazy"></div><span>{LE(p["name"]["uk"], p["name"].get("en") or p["name"]["uk"])}</span></a>''' for p in PARTNERS)
+    partners = "".join(f'''<a class="partner" href="{p["url"] or "#"}" rel="noopener"><div class="logo-img"><img src="{img_src(p["img"], R)}" data-orig="{orig(p["img"])}" alt="{E(p["name"]["uk"] if LANG == "uk" else (p["name"].get("en") or p["name"]["uk"]))}" loading="lazy"></div><span>{LE(p["name"]["uk"], p["name"].get("en") or p["name"]["uk"])}</span></a>''' for p in PARTNERS)
     body = f'''
 <section class="hero" aria-label="{SLOGAN}">
 <div class="hero-glow" aria-hidden="true"><i></i><i></i></div>
@@ -623,6 +630,7 @@ SEO_C = {
     "street_uk": "вул. Басейна, 5Б", "city_uk": "Київ", "street_en": "5B Baseina St", "city_en": "Kyiv", "zip": "01024",
     "mission": {"uk": MISSION, "en": MISSION_EN},
     "same_as": [x["url"] for x in SOCIALS],
+    "verify": S.get("seo", {}) if isinstance(S.get("seo"), dict) else {},
 }
 
 def UE(uk, en): return {"uk": uk, "en": en}

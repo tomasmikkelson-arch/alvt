@@ -191,6 +191,10 @@ def head(m, path, lang, A, c):
         f'<link rel="apple-touch-icon" href="{A}assets/apple-touch-icon.png"><link rel="manifest" href="{A}site.webmanifest">',
         f'<link rel="alternate" type="application/rss+xml" title="{BRAND[lang]}" href="{SITE}/{"en/" if lang == "en" else ""}rss.xml">',
     ]
+    if m["kind"] == "home":
+        v = c.get("verify") or {}
+        if v.get("google"): out.append(f'<meta name="google-site-verification" content="{E(v["google"])}">')
+        if v.get("bing"): out.append(f'<meta name="msvalidate.01" content="{E(v["bing"])}">')
     if m.get("jsonld", True):
         out.append(f'<script type="application/ld+json">{graph(m, path, lang, c)}</script>')
     return "\n".join(out)
@@ -198,16 +202,21 @@ def head(m, path, lang, A, c):
 
 # ---------------- files ----------------
 def sitemap(metas):
+    newest = max((m["date"] for m in metas.values() if m.get("date")), default=TODAY)
     rows = []
     for path, m in metas.items():
         if not m.get("index", True):
             continue
-        last = m.get("date") or TODAY
+        last = m.get("date") or (newest if m["kind"] in ("home", "collection") else None)
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{url(path, l)}"/>' for h, l in (("uk", "uk"), ("en", "en"), ("x-default", "uk")))
+        imgs = []
+        for k in ("og_path_uk", "img_full"):
+            if m.get(k) and asset(m[k]) not in imgs: imgs.append(asset(m[k]))
+        img = "".join(f"<image:image><image:loc>{i}</image:loc></image:image>" for i in imgs)
         for lang in ("uk", "en"):
-            rows.append(f"<url><loc>{url(path, lang)}</loc><lastmod>{last}</lastmod>{alts}</url>")
+            rows.append(f"<url><loc>{url(path, lang)}</loc>{f'<lastmod>{last}</lastmod>' if last else ''}{alts}{img}</url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
             + "\n".join(rows) + "\n</urlset>\n")
 
 

@@ -241,8 +241,17 @@ function toggle(label, obj, key, on) {
 }
 function showToggle(obj, rerender) {
   const c = h('input', { type: 'checkbox', checked: !obj.hidden });
-  c.addEventListener('change', () => { obj.hidden = !c.checked; markDirty(); rerender && rerender(); });
-  return h('label', { class: 'toggle' }, c, 'Показувати на сайті');
+  const txt = h('span', { class: 'vis-t' });
+  const box = h('div', { class: 'visbar' }, h('label', { class: 'toggle' }, c, h('b', {}, 'Показувати на сайті')), txt);
+  const draw = () => {
+    box.classList.toggle('off', !!obj.hidden);
+    txt.textContent = obj.hidden
+      ? 'Зараз приховано: після збереження цього не буде на сайті. Поставте галочку, щоб показати.'
+      : 'Після натискання «Зберегти на сайті» це зʼявиться на сайті. Щоб тимчасово сховати, зніміть галочку.';
+  };
+  c.addEventListener('change', () => { obj.hidden = !c.checked; draw(); markDirty(); rerender && rerender(); });
+  draw();
+  return box;
 }
 function select(label, obj, key, options, on) {
   const s = h('select', {}, options.map(([v, t]) => h('option', { value: v }, t)));
@@ -264,7 +273,7 @@ function imagePicker(obj, key, folder, o = {}) {
     } catch (e) { toast(e.message, 'bad'); }
     file.value = '';
   });
-  const altBox = o.alt ? bi('Опис фото для незрячих', obj, key + '_alt', { max: 160, ph: 'Що на фото: хто, де, що відбувається', hint: 'Його читають програми екранного доступу і пошукові системи. Якщо порожньо, буде заголовок' }) : null;
+  const altBox = o.alt ? bi('Опис фото для незрячих', obj, key + '_alt', { max: 160, ph: 'Що на фото: хто, де, що відбувається', hint: 'На сайті не показується. Його читають пошукові системи й програми для незрячих, а ще він видний на місці фото, якщо те не завантажилось. Якщо порожньо, буде заголовок' }) : null;
   return h('div', { class: 'field' }, h('label', {}, o.label || 'Зображення'),
     h('div', { class: 'imgpick' }, img, h('div', { class: 'meta' }, file,
       h('label', { class: 'toggle' }, webp, 'Перетворити у WebP'),
@@ -455,13 +464,15 @@ function moveButtons(arr, i, rerender) {
     h('button', { class: 'iconbtn', title: 'Нижче', 'aria-label': 'Нижче', onclick: e => { e.stopPropagation(); if (i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; markDirty(); rerender(); } } }, svg(ICON.down)));
 }
 const openSet = new Set();
+// перемикач «Показувати на сайті» завжди першим у картці, щоб його було видно одразу
+function liftVis(b) { const v = [...b.querySelectorAll('.visbar')].find(x => x.closest('.item-body') === b); if (v) b.prepend(v); }
 function card(id, head, body, off) {
   const isOpen = openSet.has(id);
   const b = h('div', { class: 'item-body' + (isOpen ? '' : ' hidden') });
   const el = h('div', { class: 'item' + (off ? ' off' : '') }, h('div', { class: 'item-head', onclick: () => {
-    const o = b.classList.toggle('hidden'); if (o) openSet.delete(id); else { openSet.add(id); if (!b.firstChild) b.append(...[].concat(body()).flat(Infinity).filter(x => x !== null && x !== undefined && x !== false)); }
+    const o = b.classList.toggle('hidden'); if (o) openSet.delete(id); else { openSet.add(id); if (!b.firstChild) { b.append(...[].concat(body()).flat(Infinity).filter(x => x !== null && x !== undefined && x !== false)); liftVis(b); } }
   } }, head), b);
-  if (isOpen) b.append(...[].concat(body()).flat(Infinity).filter(x => x !== null && x !== undefined && x !== false));
+  if (isOpen) { b.append(...[].concat(body()).flat(Infinity).filter(x => x !== null && x !== undefined && x !== false)); liftVis(b); }
   return el;
 }
 const head = (thumb, title, sub, item, extra, logo) => [
@@ -539,7 +550,7 @@ function renderNews(main) {
   const search = h('input', { type: 'text', placeholder: 'Пошук за заголовком' });
   main.append(h('h1', {}, 'Новини'), h('p', { class: 'lead' }, 'Нова новина зʼявляється на головній і в списку новин, з власною сторінкою українською та англійською. Вертикальне фото на сторінці новини стає поруч із текстом, горизонтальне під заголовком: це визначається автоматично.'),
     h('div', { class: 'toolbar' }, h('button', { class: 'btn primary', onclick: () => {
-      data.news.unshift({ slug: '', cats: ['general'], date: iso(), img: '', title: U(), lead: U(), body: U([], []), hidden: true, _new: true });
+      data.news.unshift({ slug: '', cats: ['general'], date: iso(), img: '', title: U(), lead: U(), body: U([], []), hidden: false, _new: true });
       openSet.add('n0'); markDirty(); re();
     } }, '+ Нова новина'), search));
   const list = h('div', { class: 'list' });
@@ -558,7 +569,6 @@ function renderNews(main) {
         }));
         const inGallery = data.gallery.some(g => g.href === 'novyny/' + n.slug + '.html');
         return [
-          n._new ? h('div', { class: 'note' }, 'Нова новина спершу прихована. Заповніть поля, увімкніть «Показувати на сайті» і натисніть «Зберегти на сайті».') : null,
           bi('Заголовок', n, 'title', { max: 300, hard: 300, hint: 'До 300 символів. Найкраще читаються заголовки до 120 символів', on: () => { if (n._new) n.slug = slugify(n.title.uk); } }),
           h('div', { class: 'row2' }, dateField('Дата', n, 'date'), h('div', { class: 'field' }, h('label', {}, 'Категорії'), catBox)),
           imagePicker(n, 'img', 'news', { orient: true, alt: true, on: re }),
@@ -734,6 +744,11 @@ function renderContacts(main) {
     text('Роки в підвалі', data.footer, 'years', { hint: 'Наприклад 2024–2027. Між роками коротке тире', ph: '2024–2027' })
   ))));
   renderSocials(main);
+  data.seo = data.seo || { google: '', bing: '' };
+  main.append(h('h2', { class: 'sec' }, 'Пошукові системи'), h('p', { class: 'lead' }, 'Коди підтвердження з Google Search Console і Bing Webmaster Tools. Вони доводять, що сайт ваш, і відкривають статистику пошуку. Вставте лише сам код, без тегу. Нічого не видно відвідувачам.'),
+    h('div', { class: 'item' }, h('div', { class: 'item-body flat' }, h('div', { class: 'row2' },
+      text('Google Search Console', data.seo, 'google', { ph: 'наприклад, aBcD1234…', check: v => !v || /^[\w-]{10,100}$/.test(v), hint: 'Search Console → Додати ресурс → Тег HTML → значення content' }),
+      text('Bing Webmaster Tools', data.seo, 'bing', { ph: 'наприклад, 1A2B3C…', check: v => !v || /^[\w-]{10,100}$/.test(v), hint: 'Bing → Add site → HTML Meta Tag → значення content' })))));
 }
 
 const SOC_TYPES = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['youtube', 'YouTube'], ['telegram', 'Telegram'], ['tiktok', 'TikTok'], ['x', 'X (Twitter)'], ['threads', 'Threads'], ['whatsapp', 'WhatsApp']];
@@ -814,6 +829,7 @@ function validateAll() {
   ['general', 'partnership', 'media'].forEach(k => { if (!okEmail(c[k] || '')) e.push('неправильна пошта'); });
   (c.socials || []).forEach(x => { if (!x.hidden && (!x.url || !okUrl(x.url))) e.push('соцмережа без правильного посилання'); });
   if (data.video && data.video.url && !/(?:v=|youtu\.be\/|shorts\/|embed\/)[\w-]{11}/.test(data.video.url)) e.push('посилання на відео не з YouTube');
+  if (data.seo) ['google', 'bing'].forEach(k => { if (data.seo[k] && !/^[\w-]{10,100}$/.test(data.seo[k])) e.push('неправильний код підтвердження ' + k); });
   return [...new Set(e)];
 }
 

@@ -699,12 +699,32 @@ function renderPeople(main) {
 
 function renderSupport(main) {
   const re = () => renderView();
-  main.append(h('h1', {}, 'Підтримати'), h('p', { class: 'lead' }, 'Реквізити обох організацій і картки онлайн-оплати поруч з ними. Картку можна додати, змінити посилання, колір або сховати. Пошта для партнерств змінюється в розділі «Контакти і підвал».'));
+  main.append(h('h1', {}, 'Підтримати'), h('p', { class: 'lead' }, 'Реквізити організацій і картки онлайн-оплати поруч з ними. Організацію можна додати, перейменувати, сховати або видалити, на сайті кожна стає окремою вкладкою. Картку можна додати, змінити посилання, колір або сховати. Пошта для партнерств змінюється в розділі «Контакти і підвал».'));
+  main.append(h('div', { class: 'toolbar' }, h('button', { class: 'btn primary', onclick: () => {
+    const ids = new Set(data.orgs.map(o => o.id)); let k = data.orgs.length + 1; while (ids.has('org' + k)) k++;
+    data.orgs.push({ id: 'org' + k, name: U('Нова організація', 'New organization'), short: U('Нова організація', 'New organization'), note: '', hidden: false, pay_cards: [],
+      accounts: [{ cur: 'UAH', hidden: false, rows: [
+        { label: U('Номер рахунку, IBAN', 'Account number, IBAN'), value: U(), mono: true, copy: true },
+        { label: U('Отримувач', 'Beneficiary'), value: U(), mono: false, copy: true },
+        { label: U('Код ЄДРПОУ', 'EDRPOU code'), value: U(), mono: true, copy: true },
+        { label: U('Юридична адреса', 'Legal address'), value: U(), mono: false, copy: true }] }] });
+    openSet.add('o' + (data.orgs.length - 1)); markDirty(); re();
+    setTimeout(() => main.querySelectorAll('h2.sec')[data.orgs.length - 1]?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  } }, '+ Додати організацію')));
   data.orgs.forEach((o, oi) => {
-    main.append(h('h2', { class: 'sec' }, o.name.uk));
-    main.append(h('div', { class: 'list' }, card('o' + oi, head(undefined, 'Назва організації', o.short.uk), () => [
-      bi('Повна назва', o, 'name'), bi('Коротка назва на вкладці', o, 'short')
-    ])));
+    const delOrg = async () => {
+      if (!await ask('Видалити організацію?', '«' + (o.name.uk || 'Без назви') + '» разом з реквізитами й картками оплати зникне зі сторінки «Підтримати» після збереження. Якщо хочете лише тимчасово прибрати, вимкніть «Показувати на сайті».', 'Видалити', true)) return;
+      data.orgs.splice(oi, 1); openSet.clear(); markDirty(); re();
+    };
+    const mv = d => { const j = oi + d; if (j < 0 || j >= data.orgs.length) return; [data.orgs[j], data.orgs[oi]] = [data.orgs[oi], data.orgs[j]]; openSet.clear(); markDirty(); re(); };
+    main.append(h('div', { class: 'sechead' }, h('h2', {}, (o.name.uk || 'Без назви') + (o.hidden ? ' (приховано)' : '')),
+      h('span', { class: 'actions' },
+        h('button', { class: 'iconbtn', title: 'Вище', 'aria-label': 'Вище', onclick: () => mv(-1) }, svg(ICON.up)),
+        h('button', { class: 'iconbtn', title: 'Нижче', 'aria-label': 'Нижче', onclick: () => mv(1) }, svg(ICON.down)),
+        h('button', { class: 'iconbtn del', title: 'Видалити організацію', 'aria-label': 'Видалити організацію', onclick: delOrg }, svg(ICON.trash)))));
+    main.append(h('div', { class: 'list' }, card('o' + oi, head(undefined, 'Назва організації', o.short.uk, o), () => [
+      showToggle(o, re), bi('Повна назва', o, 'name', { hint: 'Так організацію підписано в заголовку реквізитів' }), bi('Коротка назва на вкладці', o, 'short', { max: 30, hint: 'Наприклад, «Благодійний фонд» або «Громадська організація»' })
+    ], o.hidden)));
     accountsBox(main, o, oi, re);
     main.append(h('div', { class: 'toolbar mt12' }, h('button', { class: 'btn', onclick: () => { o.pay_cards.push({ title: U('Онлайн-переказ карткою', 'Online card payment'), text: U(), btn: U('Перейти до оплати', 'Go to payment'), link: '', color: 'blue', hidden: false }); openSet.add('pc' + oi + '-' + (o.pay_cards.length - 1)); markDirty(); re(); } }, '+ Додати картку оплати')));
     const list = h('div', { class: 'list' });
@@ -833,6 +853,9 @@ function validateAll() {
   data.news.forEach(n => { if ((n.body && (bodyLen(n.body.uk) > BODY_MAX || bodyLen(n.body.en) > BODY_MAX))) e.push('текст новини «' + (n.title.uk || '').slice(0, 30) + '» довший за 15 000 знаків'); (n.docs || []).forEach(d => req(d.name.uk, 'документ без назви в новині «' + (n.title.uk || '').slice(0, 30) + '»')); });
   data.news.forEach(n => { if (n.seo_title && ((n.seo_title.uk || '').length > 90 || (n.seo_title.en || '').length > 90)) e.push('заголовок для пошуку задовгий'); });
   data.orgs.forEach(o => (o.accounts || []).forEach(a => { if (!a.hidden) { req(a.cur, 'вкладка реквізитів без назви'); a.rows.forEach(r => { if ((r.value.uk || r.value.en) && !r.label.uk) e.push('поле реквізитів без назви (' + a.cur + ')'); }); } }));
+  data.orgs.forEach(o => { req(o.name.uk, 'організація без назви'); req(o.short.uk, 'організація без короткої назви'); });
+  { const sh = data.orgs.filter(o => !o.hidden).map(o => (o.short.uk || '').trim().toLowerCase()); if (new Set(sh).size !== sh.length) e.push('у двох організацій однакова коротка назва, на сайті вкладки не розрізнити'); }
+  if (!data.orgs.some(o => !o.hidden)) e.push('на сторінці «Підтримати» не лишилося жодної організації');
   data.orgs.forEach(o => o.pay_cards.forEach(c => { if (!c.hidden && (!c.link || !okUrl(c.link))) e.push('картка оплати без правильного посилання'); }));
   data.reports.forEach(r => { if (!r.hidden) { req(r.file, 'звіт без файлу'); req(r.title.uk, 'звіт без назви'); } });
   const c = data.contacts;

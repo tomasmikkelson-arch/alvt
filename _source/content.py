@@ -85,9 +85,10 @@ GALLERY = vis(S.get("gallery", []))
 PARTNERS = vis(S["partners"])
 
 ORGS, ORGS_EN = [], {}
-for o in S["orgs"]:
+for o in vis(S["orgs"]):
     cards = vis(o.get("pay_cards", []))
     accounts = [a for a in vis(o.get("accounts", [])) if a.get("rows")]
+    o["id"] = re.sub(r"[^a-z0-9-]", "", str(o.get("id", "")).lower()) or f"org{len(ORGS) + 1}"
     ORGS.append({"id": o["id"], "name": uk(o["name"]), "short": uk(o["short"]), "accounts": accounts,
                  "note": o.get("note", ""), "pay": cards[0]["link"] if cards else "", "cards": cards})
     ORGS_EN[o["id"]] = (en(o["name"]), en(o["short"]))

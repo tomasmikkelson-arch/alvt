@@ -556,14 +556,14 @@ def p_support():
             curs += f'<div class="cur{" on" if k == 0 else ""}" id="c-{o["id"]}-{k}" role="tabpanel">{LB(rows("uk"), rows("en"), tag="dl", cls="rows")}</div>'
         if len(accs) < 2: curtabs = ""
         panels += f'''<div class="org{" on" if i == 0 else ""}" id="o-{o["id"]}" role="tabpanel" aria-labelledby="t-{o["id"]}">
-<div class="req"><h2 class="t-h3" style="margin-bottom:16px">{L("Реквізити " + E(o["name"]), "Bank details, " + E(name_en))}</h2>{f'<div class="seg" role="tablist" aria-label="Currency">{curtabs}</div>' if curtabs else ""}{curs}</div>
+<div class="req"><h2 class="t-h3" style="margin-bottom:16px">{L("Реквізити " + E(o["name"]), "Bank details, " + E(name_en))}</h2>{f'<div class="seg" role="tablist" aria-label="Currency">{curtabs}</div>' if curtabs else ""}{curs or f'<p class="t-small">{L("Реквізити зʼявляться найближчим часом.", "Bank details will be added soon.")}</p>'}</div>
 <div class="payboxes">{"".join(paycard(c) for c in o["cards"])}</div></div>'''
     body = f'''<section class="phero"><div class="wrap">
 {crumbs(R, L("Підтримати", "Donate"))}
 <h1 class="t-h1">{L("Ми будемо вдячні за будь-яку підтримку", "We would appreciate any support you can give")}</h1>
 <p class="t-lead">{L("Оберіть організацію, валюту і скопіюйте потрібні поля. Для переказу в гривнях карткою є онлайн-оплата.", "Choose the organization and currency, then copy the fields you need. Card payments in UAH can be made online.")}</p></div></section>
 <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap">
-<div class="seg orgs" role="tablist" aria-label="Organization">{orgtabs}</div>{panels}
+{f'<div class="seg orgs" role="tablist" aria-label="Organization" style="--n:{len(ORGS)}">{orgtabs}</div>' if len(ORGS) > 1 else ""}{panels}
 <p class="t-small" style="margin-top:24px">{L("Хочете підтримати конкретну програму або стати партнером? Напишіть на", "Want to support a specific programme or become a partner? Write to")} <a class="link" href="mailto:{CONTACTS["partnership"]}">{CONTACTS["partnership"]}</a></p>
 </div></section>'''
     return page(R, "Підтримати, Альянс Ветеранів", "Donate, Veterans Alliance", "Реквізити для підтримки ГО «Альянс Ветеранів» та БО «МБФ «Альянс Ветеранів»", body, "pidtrymaty.html")

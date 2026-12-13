@@ -191,3 +191,4 @@ details.seo summary::-webkit-details-marker{display:none}
 details.seo summary::before{content:"";flex:none;width:28px;height:28px;border-radius:8px;background:var(--lav) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 4.5 10 8l-3.5 3.5' fill='none' stroke='%233B4AF0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px 16px no-repeat;transition:transform .18s cubic-bezier(.22,1,.36,1)}
 details.seo[open] summary::before{transform:rotate(90deg)}
 details.seo summary:hover::before{background-color:#E2DAFA}
+.iconbtn svg,.docic svg,.cal-ic{display:block}

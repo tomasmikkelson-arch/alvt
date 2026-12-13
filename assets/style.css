@@ -1037,3 +1037,7 @@ html[data-lang=en] .prose blockquote::before{content:"“"}
 .doc-t b{font-weight:500;line-height:1.35;overflow-wrap:anywhere}
 .doc-t small{font-size:13px;color:var(--muted)}
 .doc-go{flex:none;color:var(--blue)}
+.doc-ic svg{width:24px;height:24px;display:block}
+.doc-go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.9;transition:background .18s cubic-bezier(.22,1,.36,1),color .18s cubic-bezier(.22,1,.36,1)}
+.doc-go svg{width:18px;height:18px;display:block}
+.doc:hover .doc-go{background:var(--blue);color:#fff;box-shadow:none;opacity:1}
